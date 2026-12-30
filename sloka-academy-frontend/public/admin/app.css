@@ -381,11 +381,6 @@ label.check input[type="checkbox"] { margin-top: 2px; }
 .cert-log { margin-top: 8px; }
 .cert-log > summary { cursor: pointer; }
 .cert-log .timeline { margin-top: 6px; font-size: 13px; }
-/* Settings → Completion certificates: the signature images */
-.signature-box { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.signature-img { display: block; width: 100%; max-width: 260px; height: 72px; object-fit: contain; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 6px; }
-.file-btn { position: relative; cursor: pointer; }
-.file-btn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 tfoot td { border-top: 1px solid var(--border-strong); font-variant-numeric: tabular-nums; }
 tr.inactive td { color: var(--muted); }
 

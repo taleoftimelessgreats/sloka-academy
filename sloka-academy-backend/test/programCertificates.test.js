@@ -1,13 +1,11 @@
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
 const { test, describe, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const { startApp, addUser, login, client } = require('./helpers');
 const { localDate } = require('../src/util');
 const { certificateDate } = require('../src/programCertificatePdf');
-const { parsePrintedDate, letterStartDate, sniffImage } = require('../src/programCertificates');
+const { parsePrintedDate, letterStartDate } = require('../src/programCertificates');
 const { normalizeCertificateId } = require('../src/certIds');
 
 const day = (n) => {
@@ -46,12 +44,6 @@ describe('completion certificates: dates and IDs', () => {
     assert.equal(normalizeCertificateId(' slk-cc-2026-7k4m9q2x '), 'SLK-CC-2026-7K4M9Q2X');
     assert.equal(normalizeCertificateId('SLK-IC-2026-OOIL9Q2X'), 'SLK-IC-2026-00119Q2X');
     assert.equal(normalizeCertificateId('slk-2026-7k4m9q2o'), 'SLK-2026-7K4M9Q20');
-  });
-
-  test('signature images are recognised from their bytes', () => {
-    assert.equal(sniffImage(fs.readFileSync(path.join(__dirname, '..', 'assets', 'certificate-mark.png'))), 'png');
-    assert.equal(sniffImage(Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0])), 'jpeg');
-    assert.equal(sniffImage(Buffer.from('%PDF-1.7 not an image')), null);
   });
 });
 
@@ -144,6 +136,9 @@ describe('completion certificates', () => {
     const c = (await apis.admin.get(`/api/registrations/${reg.id}/certificates`)).data.certificates.items.course;
     for (const v of ['Aadhya Sharma', 'Data Science', 'commenced the Internship Course Program on', certificateDate(day(0)), c.certificateId]) assert.ok(text.includes(v), v);
     assert.ok(!text.includes('PREVIEW') && !text.includes('REVOKED'));
+    // The e-signature marks (no signature images): signed electronically, verified on the issue date.
+    assert.equal(text.split('ELECTRONICALLY SIGNED').length - 1, 2, 'one above each signature line');
+    assert.ok(text.includes(`Verified · ${certificateDate(localDate(new Date(c.issuedAt)))}`));
   });
 
   test('BD and Accounts see and download certificates within their scope; only Admins issue', async () => {
@@ -179,7 +174,7 @@ describe('completion certificates', () => {
     assert.ok(mail.text.includes(`verify/?id=${c.certificateId}`));
     assert.equal(mail.attachments[0].filename, `Sloka-Academy-Internship-Completion-Certificate-${c.certificateId}.pdf`);
     const text = await pdfText(mail.attachments[0].content);
-    for (const v of ['INTERNSHIP CERTIFICATE', 'Aadhya Sharma', '“Data Science”', 'having commenced the Short-Term Internship on', certificateDate(day(0)), c.certificateId]) {
+    for (const v of ['INTERNSHIP CERTIFICATE', 'Aadhya Sharma', '“Data Science”', 'having commenced the Short-Term Internship on', certificateDate(day(0)), c.certificateId, 'ELECTRONICALLY SIGNED']) {
       assert.ok(text.includes(v), v);
     }
     // A failed email is kept with the reason; sending again works.
@@ -255,9 +250,9 @@ describe('completion certificates', () => {
     assert.deepEqual(log.slice().sort(), ['create', 'create', 'reinstate', 'revoke', 'revoke']);
   });
 
-  test('Settings: the signatories and their signatures, printed on both certificates; previews', async () => {
-    let s = (await apis.admin.get('/api/program-certificates')).data;
-    assert.deepEqual(s.signatories.map((x) => [x.designation, x.name, x.signature]), [['Director', '', null], ['Authorized Signatory', '', null]]);
+  test('Settings: the signatories, printed as text on both certificates (no signature images); previews', async () => {
+    const s = (await apis.admin.get('/api/program-certificates')).data;
+    assert.deepEqual(s.signatories, [{ slot: 1, name: '', designation: 'Director' }, { slot: 2, name: '', designation: 'Authorized Signatory' }]);
     assert.equal((await apis.bhavana.get('/api/program-certificates')).status, 403);
     assert.equal((await apis.bhavana.put('/api/program-certificates/signatories', { signatories: [] })).status, 403);
 
@@ -268,20 +263,11 @@ describe('completion certificates', () => {
     assert.equal(ok.status, 200);
     assert.equal(ok.data.signatories[0].name, 'Sanjay Kumar Surya');
 
-    // A signature image: PNG or JPEG only, read from its bytes.
+    // There are no signature images to upload; the table that held them is gone (migration 10).
     const cookie = cookies.admin;
-    const put = (bytes, type = 'image/png') => fetch(`${ctx.base}/api/program-certificates/signatures/1`, { method: 'PUT', headers: { Cookie: cookie, 'Content-Type': type }, body: bytes });
-    const junk = await put(Buffer.from('%PDF-1.7 definitely not a picture'));
-    assert.equal(junk.status, 400);
-    assert.match((await junk.json()).fields.file, /PNG/);
-    const png = fs.readFileSync(path.join(__dirname, '..', 'assets', 'certificate-mark.png'));
-    const uploaded = await put(png);
-    assert.equal(uploaded.status, 200);
-    assert.equal((await uploaded.json()).signatories[0].signature.type, 'png');
-    const back = await fetch(`${ctx.base}/api/program-certificates/signatures/1`, { headers: { Cookie: cookie } });
-    assert.equal(back.headers.get('content-type'), 'image/png');
-    assert.equal(Buffer.from(await back.arrayBuffer()).length, png.length);
-    assert.equal((await fetch(`${ctx.base}/api/program-certificates/signatures/3`, { headers: { Cookie: cookie } })).status, 404);
+    const upload = await fetch(`${ctx.base}/api/program-certificates/signatures/1`, { method: 'PUT', headers: { Cookie: cookie, 'Content-Type': 'image/png' }, body: Buffer.from('png') });
+    assert.equal(upload.status, 404);
+    assert.equal((await ctx.db.all("SHOW TABLES LIKE 'certificate_signatures'")).length, 0);
 
     // Issued certificates print the signatories as they are now.
     for (const kind of ['course', 'internship']) {
@@ -295,11 +281,8 @@ describe('completion certificates', () => {
     assert.ok(previewText.includes('PREVIEW') && previewText.includes('SLK-CC-'));
     assert.equal((await apis.admin.post('/api/program-certificates/preview', { kind: 'diploma' })).status, 400);
 
-    s = (await apis.admin.del('/api/program-certificates/signatures/1')).data;
-    assert.equal(s.signatories[0].signature, null);
     const audit = (await apis.owner.get('/api/audit?entity=settings')).data.items.map((a) => a.summary);
     assert.ok(audit.some((t) => /signatories of the completion certificates/.test(t)));
-    assert.ok(audit.some((t) => /Uploaded the signature of signatory 1/.test(t)));
   });
 
   test('deleting the registration removes its certificates', async () => {

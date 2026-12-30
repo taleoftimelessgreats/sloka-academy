@@ -584,6 +584,11 @@ const MIGRATIONS = [
       }
     },
   },
+  {
+    // Completion certificates print their signatories as text only, as the offer letter does: no signature images.
+    version: 10,
+    statements: ['DROP TABLE IF EXISTS certificate_signatures'],
+  },
 ];
 
 // The website's internship domains (sloka-academy-frontend/src/data/domains.ts) when the course master was added.

@@ -256,24 +256,50 @@ function drawOnCircle(page, text, { cx, cy, r, size, font, color, tracking = 0, 
 
 // ------------------------------------------------------------------ shared parts
 
-/** An image fitted inside a box (bottom-centred), keeping its proportions. */
-function drawFitted(page, image, { cx, bottom, maxW, maxH }) {
-  const s = Math.min(maxW / image.width, maxH / image.height);
-  const w = image.width * s;
-  const h = image.height * s;
-  page.drawImage(image, { x: cx - w / 2, y: H - bottom, width: w, height: h });
+// The e-signature mark: green as the "Genuine certificate" check on the website's Verify page; the signer in pen ink.
+const VERIFIED_GREEN = '#1f8a5b';
+const PEN_INK = '#1d2c5e';
+
+/**
+ * An electronic signature mark above a signature line (no handwritten image): a green check badge and
+ * "ELECTRONICALLY SIGNED", the signer in an italic like a pen signature, and "Verified · <issue date>".
+ * line: the y of the signature line (from the top); fonts: { label (bold sans), pen (italic serif), small (sans) }.
+ */
+function drawESignature(paint, page, fonts, { cx, line, signer, date, maxWidth, scale = 1 }) {
+  const green = hex(VERIFIED_GREEN);
+  // From the line up: "Verified · date", the signer (as large as fits), the badge and label.
+  const verifiedY = line - 4 * scale;
+  const penSize = fitSize(signer, fonts.pen, 15 * scale, 9, maxWidth);
+  const penY = line - 14 * scale;
+  page.drawText(signer, { x: cx - fonts.pen.widthOfTextAtSize(signer, penSize) / 2, y: H - penY, size: penSize, font: fonts.pen, color: hex(PEN_INK) });
+  const label = 'ELECTRONICALLY SIGNED';
+  const labelSize = 5.8 * scale;
+  const tracking = 0.085; // under a tenth of the size, so the label copies as words
+  const r = 4.1 * scale;
+  const gap = 4 * scale;
+  const labelW = spacedWidth(label, fonts.label, labelSize, tracking);
+  const total = 2 * r + gap + labelW;
+  const labelY = penY - penSize * 0.75 - 6 * scale;
+  const bx = cx - total / 2 + r;
+  const by = labelY - labelSize * 0.36;
+  paint.fill(circle(bx, by, r), VERIFIED_GREEN);
+  page.drawSvgPath(`M ${-r * 0.45} 0 L ${-r * 0.1} ${r * 0.38} L ${r * 0.5} ${-r * 0.36}`, {
+    x: bx, y: H - by, borderColor: rgb(1, 1, 1), borderWidth: 1.05 * scale, borderLineCap: 1,
+  });
+  drawSpacedText(page, label, { x: bx + r + gap, y: labelY, size: labelSize, font: fonts.label, color: green, tracking });
+  // Below the signer: verified, with the date it was signed (issued).
+  const verified = `Verified · ${date}`;
+  const vSize = 6.6 * scale;
+  page.drawText(verified, { x: cx - fonts.small.widthOfTextAtSize(verified, vSize) / 2, y: H - verifiedY, size: vSize, font: fonts.small, color: hex('#6b6b73') });
 }
 
-async function embedSignature(doc, sig) {
-  if (!sig || !sig.image || !sig.image.bytes) return null;
-  try {
-    return sig.image.type === 'jpeg' ? await doc.embedJpg(sig.image.bytes) : await doc.embedPng(sig.image.bytes);
-  } catch {
-    return null; // a damaged image: the line is left for the signature, as without one
-  }
-}
+/** Who an e-signature names: the signatory's name, or the academy when none is set. */
+const signerOf = (sig) => printable((sig && sig.name) || '').trim() || 'Sloka Academy';
 
-/** The texts of a signature block: [first line (bold), second line]. Without a name: the designation, "Sloka Academy". */
+/**
+ * The texts of a signatory block (printed as text, as on the offer letter): [first line (bold), second line].
+ * Without a name: the designation, then "Sloka Academy".
+ */
 function signatureLines(sig) {
   const name = printable((sig && sig.name) || '').trim();
   const designation = printable((sig && sig.designation) || '').trim() || 'Authorised Signatory';
@@ -505,14 +531,15 @@ async function renderInternship(doc, data, config, { signatories }) {
   ];
   para.forEach((t, i) => page.drawText(t, { x: (W - serif.widthOfTextAtSize(t, 12.9)) / 2, y: H - P(890 + i * 40), size: 12.9, font: serif, color: TEXT }));
 
-  // Signatures either side of the seal.
+  // The signatories either side of the seal: an e-signature mark above each line, the signatory below it.
   const sigs = [
     { cx: P(518), sig: signatories[0] },
     { cx: P(1541), sig: signatories[1] },
   ];
+  const issued = certificateDate(localDate(new Date(data.issuedAt)));
+  const sansBold = await doc.embedFont(StandardFonts.HelveticaBold);
   for (const { cx, sig } of sigs) {
-    const image = await embedSignature(doc, sig);
-    if (image) drawFitted(page, image, { cx, bottom: P(1186), maxW: P(330), maxH: P(125) });
+    drawESignature(paint, page, { label: sansBold, pen: serifItalic, small: sans }, { cx, line: P(1192), signer: signerOf(sig), date: issued, maxWidth: P(360) });
     paint.linear(rect(cx - P(190), P(1192), P(380), P(2.6)), [cx - P(190), 0], [cx + P(190), 0], GOLD_LINE);
     const [first, second] = signatureLines(sig);
     const s1 = fitSize(first, serifBold, 13.6, 8, P(420));
@@ -643,14 +670,15 @@ async function renderCourse(doc, data, config, { signatories }) {
   y += 26;
   page.drawText("Awarded for completing the program's structured learning and practical project work.", { x: left, y: H - y, size: 10, font: sans, color: MUTED });
 
-  // Signatures, with the medallion between them.
+  // The signatories, with the medallion between them: an e-signature mark above each line, the signatory below it.
   const sigY = H - 92;
   const sigW = 158;
   const blocks = [left + sigW / 2, right - sigW / 2];
+  const pen = await doc.embedFont(StandardFonts.TimesRomanItalic);
+  const issued = certificateDate(localDate(new Date(data.issuedAt)));
   for (const [i, cx] of blocks.entries()) {
     const sig = signatories[i];
-    const image = await embedSignature(doc, sig);
-    if (image) drawFitted(page, image, { cx, bottom: sigY - 4, maxW: sigW, maxH: 52 });
+    drawESignature(paint, page, { label: bold, pen, small: sans }, { cx, line: sigY, signer: signerOf(sig), date: issued, maxWidth: sigW });
     paint.fill(rect(cx - sigW / 2, sigY, sigW, 0.8), '#1b1b20');
     const [first, second] = signatureLines(sig);
     const s1 = fitSize(first, bold, 10, 6.5, sigW + 30);
@@ -667,7 +695,7 @@ async function renderCourse(doc, data, config, { signatories }) {
 /**
  * Render a program certificate. data: { kind ('course' | 'internship'), certificateId, name, domain, startDate
  * (YYYY-MM-DD: the offer letter's commencement date), issuedAt, revoked?, preview? }.
- * signatories: two { name?, designation, image?: { type: 'png' | 'jpeg', bytes } }, left then right.
+ * signatories: two { name?, designation }, left then right, printed as text.
  * A revoked certificate is stamped REVOKED; a preview is stamped PREVIEW.
  */
 async function renderProgramCertificatePdf(data, config, { signatories = [] } = {}) {

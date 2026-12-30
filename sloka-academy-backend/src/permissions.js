@@ -96,7 +96,7 @@ const MODULES = [
     actions: {
       view: 'See certificate designs',
       create: 'Upload designs',
-      edit: "Edit layouts, archive, set the default; set the completion certificates' signatories and signatures",
+      edit: "Edit layouts, archive, set the default; set the completion certificates' signatories",
       delete: 'Delete unused designs',
     },
   },

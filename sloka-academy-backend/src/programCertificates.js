@@ -24,9 +24,9 @@ const { isDuplicate } = require('./db');
 const KIND_IDS = Object.keys(KINDS);
 const ID_CODES = { course: 'CC', internship: 'IC' };
 const SIGNATORY_SLOTS = [1, 2];
-// What the sample internship certificate prints under its two signatures.
+// What the sample internship certificate prints under its two signature lines. Printed as text only, as the offer
+// letter prints its signatory: no signature images.
 const SIGNATORY_DEFAULTS = { 1: { name: '', designation: 'Director' }, 2: { name: '', designation: 'Authorized Signatory' } };
-const SIGNATURE_MAX_BYTES = 1024 * 1024;
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 const pad = (n) => String(n).padStart(2, '0');
@@ -50,14 +50,6 @@ function letterStartDate(letter) {
   } catch {
     return null;
   }
-}
-
-/** What kind of image an upload is (its first bytes): 'png' | 'jpeg' | null. */
-function sniffImage(buf) {
-  if (!Buffer.isBuffer(buf) || buf.length < 8) return null;
-  if (buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'png';
-  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return 'jpeg';
-  return null;
 }
 
 const SELECT = `
@@ -201,21 +193,15 @@ function createProgramCertificates({ db, config, settings, notifier, audit }) {
     return id ? get(enrollmentId, kind) : null;
   }
 
-  // ---- signatories: printed under the two signatures of both certificates
+  // ---- signatories: printed as text under the two signature lines of both certificates
 
-  async function signatories({ withImages = false } = {}) {
+  async function signatories() {
     const s = await settings.all();
-    const images = await db.all(`SELECT slot, file_type, ${withImages ? 'data,' : ''} LENGTH(data) AS size, updated_at FROM certificate_signatures`);
-    return SIGNATORY_SLOTS.map((slot) => {
-      const img = images.find((i) => i.slot === slot);
-      return {
-        slot,
-        name: s[`program_cert_signatory${slot}_name`] ?? SIGNATORY_DEFAULTS[slot].name,
-        designation: s[`program_cert_signatory${slot}_designation`] ?? SIGNATORY_DEFAULTS[slot].designation,
-        signature: img ? { type: img.file_type, size: img.size, updatedAt: img.updated_at } : null,
-        image: withImages && img ? { type: img.file_type, bytes: Buffer.from(img.data) } : undefined,
-      };
-    });
+    return SIGNATORY_SLOTS.map((slot) => ({
+      slot,
+      name: s[`program_cert_signatory${slot}_name`] ?? SIGNATORY_DEFAULTS[slot].name,
+      designation: s[`program_cert_signatory${slot}_designation`] ?? SIGNATORY_DEFAULTS[slot].designation,
+    }));
   }
 
   /** Validate { signatories: [{ name, designation }, { name, designation }] }. Returns { values, errors }. */
@@ -257,41 +243,6 @@ function createProgramCertificates({ db, config, settings, notifier, audit }) {
     return signatories();
   }
 
-  /** Store a signature image (PNG or JPEG, up to 1 MB) for a slot. Throws HttpError 400 for anything else. */
-  async function setSignature(slot, bytes, actorId) {
-    const type = sniffImage(bytes);
-    if (!type) throw new HttpError(400, { error: 'validation', fields: { file: 'Upload the signature as a PNG (ideally with a transparent background) or JPEG image.' } });
-    if (bytes.length > SIGNATURE_MAX_BYTES) throw new HttpError(400, { error: 'validation', fields: { file: 'The image is larger than 1 MB. Crop it to the signature and save it smaller.' } });
-    // The image must be one pdf-lib can embed (some PNG variants cannot be).
-    try {
-      await renderProgramCertificatePdf(sample('internship'), config, { signatories: [{ designation: 'Test', image: { type, bytes } }] });
-    } catch {
-      throw new HttpError(400, { error: 'validation', fields: { file: 'This image could not be read. Save it again as PNG or JPEG.' } });
-    }
-    await db.transaction(async () => {
-      await db.run(
-        `INSERT INTO certificate_signatures (slot, file_type, data, updated_by, updated_at) VALUES (?, ?, ?, ?, ?)
-        ON DUPLICATE KEY UPDATE file_type = VALUES(file_type), data = VALUES(data), updated_by = VALUES(updated_by), updated_at = VALUES(updated_at)`,
-        [slot, type, bytes, actorId, now()],
-      );
-      await audit.log({ actorId, entity: 'settings', entityId: 'program_certificates', action: 'update', summary: `Uploaded the signature of signatory ${slot} of the completion certificates` });
-    });
-    return signatories();
-  }
-
-  async function removeSignature(slot, actorId) {
-    await db.transaction(async () => {
-      const r = await db.run('DELETE FROM certificate_signatures WHERE slot = ?', [slot]);
-      if (r.changes) await audit.log({ actorId, entity: 'settings', entityId: 'program_certificates', action: 'update', summary: `Removed the signature of signatory ${slot} of the completion certificates` });
-    });
-    return signatories();
-  }
-
-  async function signatureImage(slot) {
-    const r = await db.get('SELECT file_type, data FROM certificate_signatures WHERE slot = ?', [slot]);
-    return r ? { type: r.file_type, bytes: Buffer.from(r.data) } : null;
-  }
-
   // ---- PDFs
 
   /** What a certificate row prints. */
@@ -310,7 +261,7 @@ function createProgramCertificates({ db, config, settings, notifier, audit }) {
 
   /** The PDF of a certificate row: { pdf, certificateId, filename }. */
   async function renderRow(r) {
-    const pdf = await renderProgramCertificatePdf(await printed(r), config, { signatories: await signatories({ withImages: true }) });
+    const pdf = await renderProgramCertificatePdf(await printed(r), config, { signatories: await signatories() });
     const title = KINDS[r.kind].title.replace(/\s+/g, '-');
     return { pdf, certificateId: r.certificate_id, filename: `Sloka-Academy-${title}-${r.certificate_id}.pdf` };
   }
@@ -332,7 +283,7 @@ function createProgramCertificates({ db, config, settings, notifier, audit }) {
 
   /** A sample certificate of this kind with the current signatories, stamped PREVIEW (Settings). */
   async function preview(kind) {
-    return renderProgramCertificatePdf(sample(kind), config, { signatories: await signatories({ withImages: true }) });
+    return renderProgramCertificatePdf(sample(kind), config, { signatories: await signatories() });
   }
 
   // ---- email, revoke, reinstate
@@ -434,11 +385,8 @@ function createProgramCertificates({ db, config, settings, notifier, audit }) {
     signatories,
     validateSignatories,
     setSignatories,
-    setSignature,
-    removeSignature,
-    signatureImage,
     emailEnabled,
   };
 }
 
-module.exports = { createProgramCertificates, KIND_IDS, ID_CODES, SIGNATORY_SLOTS, SIGNATURE_MAX_BYTES, letterStartDate, parsePrintedDate, sniffImage };
+module.exports = { createProgramCertificates, KIND_IDS, ID_CODES, SIGNATORY_SLOTS, letterStartDate, parsePrintedDate };

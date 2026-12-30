@@ -858,11 +858,9 @@ async function uploadFile(path, name, file, { source = null } = {}) {
 
 // ------------------------------------------------------------------ completion certificates
 
-const SIGNATURE_MAX_BYTES = 1024 * 1024;
-
 /**
  * The Course Completion and Internship Completion Certificates: what they look like (sample previews) and the two
- * signatories printed on both, each with an optional signature image.
+ * signatories printed on both, as text (as on the offer letter).
  */
 function completionCertificatesCard(data, reload) {
   const editable = can('certTemplates.edit');
@@ -898,62 +896,17 @@ function completionCertificatesCard(data, reload) {
   });
   card.append(h('div', { class: 'row' }, previews), frame);
 
-  // The signatories: a designation (required) and an optional name and signature image each.
-  const SIDES = ['Left signature', 'Right signature'];
+  // The signatories: a designation (required) and an optional name each, printed as text.
+  const SIDES = ['Left', 'Right'];
   const inputs = data.signatories.map((s, i) => ({
     name: h('input', { name: `signatories.${i}.name`, maxlength: '80', value: s.name || '', placeholder: 'Optional, e.g. Sanjay Kumar Surya', disabled: !editable }),
     designation: h('input', { name: `signatories.${i}.designation`, maxlength: '60', value: s.designation || '', required: true, disabled: !editable }),
   }));
-  const signatureBlock = (s) => {
-    const parts = [];
-    if (s.signature) {
-      parts.push(h('img', { class: 'signature-img', alt: `Signature of ${s.designation}`, src: `/api/program-certificates/signatures/${s.slot}?v=${encodeURIComponent(s.signature.updatedAt)}` }));
-    } else parts.push(h('p', { class: 'muted small' }, 'No signature image: the line is left for the signature.'));
-    if (!editable) return h('div', { class: 'signature-box' }, parts);
-    const file = h('input', { type: 'file', class: 'sr-only', accept: 'image/png,image/jpeg', 'aria-label': `Signature image for the ${SIDES[s.slot - 1].toLowerCase()}` });
-    file.addEventListener('change', async () => {
-      const f = file.files && file.files[0];
-      if (!f) return;
-      if (!/^image\/(png|jpeg)$/.test(f.type)) {
-        toast('Choose a PNG (ideally with a transparent background) or JPEG image.', true);
-        return;
-      }
-      if (f.size > SIGNATURE_MAX_BYTES) {
-        toast(`The image is ${fmtBytes(f.size)}: at most 1 MB. Crop it to the signature and save it smaller.`, true);
-        return;
-      }
-      try {
-        const res = await fetch(`/api/program-certificates/signatures/${s.slot}`, { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': f.type }, body: f });
-        const body = await res.json().catch(() => null);
-        if (!res.ok) throw new ApiError(res.status, body);
-        toast('Signature saved: it is printed on every completion certificate from now on');
-        reload();
-      } catch (err) {
-        toast(fieldMessage(err), true);
-      }
-    });
-    parts.push(h('label', { class: 'btn btn-sm file-btn' }, s.signature ? 'Replace image' : 'Upload image', file));
-    if (s.signature) {
-      const remove = h('button', { class: 'btn btn-sm btn-ghost', type: 'button' }, 'Remove image');
-      remove.addEventListener('click', async () => {
-        if (!window.confirm('Remove this signature image? Certificates then show only the line for the signature.')) return;
-        try {
-          await api('DELETE', `/api/program-certificates/signatures/${s.slot}`);
-          toast('Signature image removed');
-          reload();
-        } catch (err) {
-          toast(errorText(err), true);
-        }
-      });
-      parts.push(remove);
-    }
-    return h('div', { class: 'signature-box' }, parts);
-  };
   const form = h(
     'form',
     { class: 'stack', novalidate: true },
     h('h3', null, 'Signatories'),
-    h('p', { class: 'muted small' }, 'Printed under the two signatures of both certificates, including those already issued when they are downloaded again. Without a name, the designation is printed with “Sloka Academy” below it. A signature image works best as a PNG with a transparent background, cropped close to the signature.'),
+    h('p', { class: 'muted small' }, 'Printed on both certificates, including those already issued when they are downloaded again. Each signature line carries an e-signature mark (“Electronically signed”, the name, “Verified” and the issue date) instead of a handwritten signature; below it the name and designation are printed as text, as on the offer letter. Without a name, the mark shows “Sloka Academy” and the designation is printed with “Sloka Academy” below it.'),
     h(
       'div',
       { class: 'grid-2' },
@@ -964,7 +917,6 @@ function completionCertificatesCard(data, reload) {
           h('strong', null, SIDES[i]),
           field('Designation', inputs[i].designation, { required: true }),
           field('Name', inputs[i].name),
-          signatureBlock(s),
         ),
       ),
     ),
