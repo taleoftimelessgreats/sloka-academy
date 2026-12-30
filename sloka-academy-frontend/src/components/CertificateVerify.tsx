@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { site } from "@/config/site";
-import { certificatePreviewUrl, formatDate, normaliseCertificateId, verifyCertificate, type Verification } from "@/lib/certificates";
+import { certificateDate, certificatePreviewUrl, formatDate, normaliseCertificateId, verifyCertificate, type Verification } from "@/lib/certificates";
 import { CertificatePreview } from "./CertificatePreview";
 import { Icon } from "./Icon";
 
@@ -17,8 +17,8 @@ function Outcome({ result }: { result: Result }) {
       <div className="rounded-[var(--radius)] border border-red/50 bg-red/10 p-6">
         <p className="h-sub">No certificate found</p>
         <p className="mt-2 leading-relaxed text-muted">
-          No Sloka Academy certificate has this ID. Check that it matches the ID printed at the bottom of the
-          certificate, for example SLK-2026-7K4M9Q2X.
+          No Sloka Academy certificate has this ID. Check that it matches the ID printed on the certificate, for
+          example SLK-2026-7K4M9Q2X, or SLK-CC-2026-7K4M9Q2X on a completion certificate.
         </p>
       </div>
     );
@@ -31,6 +31,24 @@ function Outcome({ result }: { result: Result }) {
     );
   }
   const valid = result.state === "valid";
+  const rows: [string, string][] =
+    result.kind === "participation"
+      ? [
+          ["Issued to", result.name],
+          ["Session", result.sessionTitle],
+          ["Session date", formatDate(result.sessionDate)],
+          ["Issued on", formatDate(result.issuedAt)],
+          ["Certificate ID", result.id],
+        ]
+      : [
+          ["Certificate", result.title],
+          ["Issued to", result.name],
+          ["Program", result.programme],
+          ["Domain", result.domain],
+          ["Commenced on", certificateDate(result.startDate)],
+          ["Issued on", formatDate(result.issuedAt)],
+          ["Certificate ID", result.id],
+        ];
   return (
     <div
       className={`rounded-[var(--radius)] border p-6 sm:p-8 ${valid ? "border-emerald-400/40 bg-emerald-400/[0.06]" : "border-red/50 bg-red/10"}`}
@@ -54,13 +72,7 @@ function Outcome({ result }: { result: Result }) {
         />
       </div>
       <dl className="mt-7 divide-y divide-line border-y border-line text-[0.95rem]">
-        {[
-          ["Issued to", result.name],
-          ["Session", result.sessionTitle],
-          ["Session date", formatDate(result.sessionDate)],
-          ["Issued on", formatDate(result.issuedAt)],
-          ["Certificate ID", result.id],
-        ].map(([label, value]) => (
+        {rows.map(([label, value]) => (
           <div key={label} className="grid gap-1 py-3.5 sm:grid-cols-[150px_1fr] sm:gap-4">
             <dt className="text-muted-2">{label}</dt>
             <dd className={label === "Certificate ID" ? "font-mono" : "font-medium"}>{value}</dd>

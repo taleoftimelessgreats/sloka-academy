@@ -5,6 +5,7 @@ const { longDate } = require('./certificatePdf');
 const { isWinAnsi } = require('./validation');
 const { toMappings, validateMappings, extractPlaceholders } = require('./placeholders');
 const { localDate, isValidDateString, HttpError, validationError } = require('./util');
+const { letterStartDate } = require('./programCertificates');
 
 /**
  * Internship offer letters: one per enrollment, issued once the fee is fully paid, with the internship start date
@@ -342,7 +343,18 @@ function createOfferLetters({ db, config, templates, settings, notifier }) {
       );
       if (!e) return null;
       if (e.paid_paise < e.fee_paise) throw balanceDue(e.fee_paise - e.paid_paise);
-      const existing = await db.get('SELECT id, offer_code FROM offer_letters WHERE enrollment_id = ? FOR UPDATE', [enrollmentId]);
+      const existing = await db.get('SELECT id, offer_code, internship_start_date, content FROM offer_letters WHERE enrollment_id = ? FOR UPDATE', [enrollmentId]);
+      // Completion certificates print the letter's start date: it stays as it is while one of them is valid.
+      if (existing && letterStartDate(existing) !== startDate) {
+        const issued = await db.all("SELECT kind FROM program_certificates WHERE enrollment_id = ? AND status = 'issued'", [enrollmentId]);
+        if (issued.length) {
+          const which = issued.map((c) => (c.kind === 'course' ? 'Course Completion' : 'Internship Completion')).join(' and ');
+          throw new HttpError(409, {
+            error: 'certificates_issued',
+            message: `The ${which} Certificate${issued.length > 1 ? 's were' : ' was'} issued with the start date ${longDate(letterStartDate(existing)) || 'on this letter'}. Revoke ${issued.length > 1 ? 'them' : 'it'} before changing the start date.`,
+          });
+        }
+      }
       const today = localDate();
       const code = existing ? existing.offer_code : await nextCode(today);
       const template = await templates.forCourse(e.course_id);

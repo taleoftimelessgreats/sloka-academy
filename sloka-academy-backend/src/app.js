@@ -30,6 +30,8 @@ const { createAudit } = require('./audit');
 const { createRegistrationRepo, RegistrationError } = require('./registrationRepo');
 const { createOfferTemplateRepo, createOfferLetters } = require('./offerLetters');
 const { createInvoices } = require('./invoices');
+const { createProgramCertificates } = require('./programCertificates');
+const { programCertificatesRouter } = require('./routes/programCertificates');
 const { registrationsRouter } = require('./routes/registrations');
 const { coursesRouter } = require('./routes/courses');
 const { offerTemplatesRouter } = require('./routes/offerTemplates');
@@ -84,7 +86,8 @@ function createApp({ db, config, notifier, emailQuota, sheetsFetch, background =
   const offerLetters = createOfferLetters({ db, config, templates: offerTemplates, settings, notifier });
   const invoices = createInvoices({ db, config, offerLetters, notifier });
   const registrations = createRegistrationRepo(db, config, { offerLetters, audit });
-  app.locals.services = { delivery, sheetSync, studentRepo, templateRepo, certRepo, verifications, quota, audit, registrations, offerLetters, offerTemplates };
+  const programCertificates = createProgramCertificates({ db, config, settings, notifier, audit });
+  app.locals.services = { delivery, sheetSync, studentRepo, templateRepo, certRepo, verifications, quota, audit, registrations, offerLetters, offerTemplates, programCertificates };
 
   // Security headers on every response (no helmet dependency needed).
   app.use((req, res, next) => {
@@ -102,7 +105,7 @@ function createApp({ db, config, notifier, emailQuota, sheetsFetch, background =
 
   // Public, cross-origin endpoint (has its own CORS, body limit and rate limit).
   app.use('/api/public', publicRouter({ config, repo, notifier, verifications }));
-  app.use('/api/public', publicCertificatesRouter({ config, certRepo, delivery, sheetSync, verifications, quota }));
+  app.use('/api/public', publicCertificatesRouter({ config, certRepo, delivery, sheetSync, verifications, quota, programCertificates }));
   app.use('/api/public', publicVerificationRouter({ config, verifications }));
 
   // Staff API: same-origin only, never cached, JSON bodies.
@@ -185,7 +188,8 @@ function createApp({ db, config, notifier, emailQuota, sheetsFetch, background =
   app.use('/api/certificates', auth.authenticate, certificatesRouter({ config, certRepo, delivery, auth, verifications, audit }));
   app.use('/api/templates', auth.authenticate, templatesRouter({ config, templateRepo, auth, audit }));
   app.use('/api/settings', auth.authenticate, auth.requirePermission('settings.view'), settingsRouter({ config, sheetSync, delivery, auth, audit }));
-  app.use('/api/registrations', auth.authenticate, registrationsRouter({ db, auth, registrations, offerLetters, invoices }));
+  app.use('/api/registrations', auth.authenticate, registrationsRouter({ db, auth, registrations, offerLetters, invoices, programCertificates }));
+  app.use('/api/program-certificates', auth.authenticate, programCertificatesRouter({ auth, programCertificates }));
   app.use('/api/courses', auth.authenticate, coursesRouter({ db, auth, registrations, audit }));
   app.use('/api/offer-templates', auth.authenticate, offerTemplatesRouter({ config, auth, templates: offerTemplates, offerLetters, settings, audit }));
   app.use('/api/associates', auth.authenticate, associatesRouter({ db, config, auth, audit, notifier }));

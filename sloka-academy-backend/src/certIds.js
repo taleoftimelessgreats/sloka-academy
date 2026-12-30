@@ -19,13 +19,16 @@ function generateCertificateId(prefix, year) {
   return `${prefix}-${year}-${randomString(CROCKFORD, 8)}`;
 }
 
-/** Normalise a user-typed certificate ID: trim, upper-case, and map Crockford look-alikes in the random part. */
+/**
+ * Normalise a user-typed certificate ID: trim, upper-case, and map Crockford look-alikes in the random part (the
+ * last one): SLK-2026-7K4M9Q2X (career guidance) or SLK-CC-2026-7K4M9Q2X (completion certificates).
+ */
 function normalizeCertificateId(raw) {
   if (typeof raw !== 'string') return '';
   const s = raw.trim().toUpperCase();
   if (s.length > 40) return '';
   const parts = s.split('-');
-  if (parts.length === 3) parts[2] = parts[2].replace(/O/g, '0').replace(/[IL]/g, '1');
+  if (parts.length === 3 || parts.length === 4) parts[parts.length - 1] = parts[parts.length - 1].replace(/O/g, '0').replace(/[IL]/g, '1');
   return parts.join('-');
 }
 

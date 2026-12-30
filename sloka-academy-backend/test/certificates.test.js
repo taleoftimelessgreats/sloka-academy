@@ -202,6 +202,7 @@ describe('certificates: public API', () => {
     assert.deepEqual(v, {
       id: issued.id,
       status: 'valid',
+      kind: 'participation',
       name: 'priya Sharma',
       sessionTitle: open.title,
       sessionDate: open.sessionDate,
@@ -241,7 +242,7 @@ describe('certificates: public API', () => {
 
     const v = await (await fetch(`${ctx.base}/api/public/certificates/${issued.id}/verify`)).json();
     assert.equal(v.status, 'revoked');
-    assert.deepEqual(Object.keys(v).sort(), ['id', 'issuedAt', 'name', 'sessionDate', 'sessionTitle', 'status']);
+    assert.deepEqual(Object.keys(v).sort(), ['id', 'issuedAt', 'kind', 'name', 'sessionDate', 'sessionTitle', 'status']);
     const pdf = await fetch(`${ctx.base}${issued.downloadPath}`);
     assert.equal(pdf.status, 410);
     assert.match(await pdf.text(), /revoked/i);

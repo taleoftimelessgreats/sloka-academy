@@ -3,9 +3,10 @@
 const express = require('express');
 const C = require('../constants');
 const { parseRegistrationFilters, RegistrationError } = require('../registrationRepo');
-const { validateRegistrationStudent, validateEnrollment, validatePayment, normalizePhone, asObject } = require('../validation');
+const { validateRegistrationStudent, validateEnrollment, validatePayment, validateRevoke, normalizePhone, asObject } = require('../validation');
 const { toCsv, nationalPhone } = require('../csv');
 const { localDate, isValidDateString, validationError, HttpError, parseId, hasErrors } = require('../util');
+const { KIND_IDS } = require('../programCertificates');
 
 const OFFER_STATUS = { generated: 'Generated', sent: 'Sent', failed: 'Failed' };
 
@@ -13,7 +14,7 @@ const OFFER_STATUS = { generated: 'Generated', sent: 'Sent', failed: 'Failed' };
  * Staff: internship registrations made by the BD team. Every route keeps to the user's data scope
  * (own / team / all registrations, by BD Associate); a registration outside it is "not found".
  */
-function registrationsRouter({ db, auth, registrations, offerLetters, invoices }) {
+function registrationsRouter({ db, auth, registrations, offerLetters, invoices, programCertificates }) {
   const router = express.Router();
   const may = (p) => auth.requirePermission(p);
   const notFound = () => new HttpError(404, { error: 'not_found' });
@@ -156,6 +157,9 @@ function registrationsRouter({ db, auth, registrations, offerLetters, invoices }
     const profile = await registrations.studentProfile(parseId(req.params.studentId), await auth.scopeUserIds(req.user));
     if (!profile) throw notFound();
     if (!req.user.permissions.has('offerLetters.view')) for (const e of profile.enrollments) e.offerLetterDetail = undefined;
+    // The completion certificates of each registration (undefined: the user may not see them).
+    const certs = req.user.permissions.has('programCertificates.view');
+    for (const e of profile.enrollments) e.certificates = certs ? await programCertificates.forEnrollment(e.id) : undefined;
     res.json(profile);
   });
 
@@ -286,6 +290,75 @@ function registrationsRouter({ db, auth, registrations, offerLetters, invoices }
     const letter = await offerLetters.get(id);
     if (!letter || letter.internshipStartDate !== startDate) await offerLetters.generate(id, req.user.id, { startDate });
     res.json({ offerLetter: await offerLetters.send(id, req.user.id) });
+  });
+
+  // ---- completion certificates: the Course Completion and Internship Completion Certificates (programCertificates.js)
+
+  // The kind in the path: course | internship; anything else is "not found".
+  const kindOf = (req) => {
+    if (!KIND_IDS.includes(req.params.kind)) throw notFound();
+    return req.params.kind;
+  };
+
+  router.get('/:id/certificates', may('programCertificates.view'), async (req, res) => {
+    const id = parseId(req.params.id);
+    await load(req, id);
+    res.json({ certificates: await programCertificates.forEnrollment(id) });
+  });
+
+  // Issue one ({ email: true } also emails it to the student). 409 offer_letter_required | balance_due |
+  // not_started | already_issued, each with a message for staff.
+  router.post('/:id/certificates/:kind/issue', may('programCertificates.create'), async (req, res) => {
+    const id = parseId(req.params.id);
+    const kind = kindOf(req);
+    await load(req, id);
+    let certificate = await programCertificates.issue(id, kind, req.user.id);
+    if (!certificate) throw notFound();
+    if (req.body && req.body.email === true) certificate = await programCertificates.send(id, kind, req.user.id);
+    res.status(201).json({ certificate });
+  });
+
+  router.get('/:id/certificates/:kind/pdf', may('programCertificates.view'), async (req, res) => {
+    const id = parseId(req.params.id);
+    const kind = kindOf(req);
+    await load(req, id);
+    const made = await programCertificates.render(id, kind);
+    if (!made) throw notFound();
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `${req.query.inline === '1' ? 'inline' : 'attachment'}; filename="${made.filename}"`);
+    res.send(made.pdf);
+  });
+
+  router.post('/:id/certificates/:kind/send', may('programCertificates.create'), async (req, res) => {
+    const id = parseId(req.params.id);
+    const kind = kindOf(req);
+    await load(req, id);
+    if (!programCertificates.emailEnabled()) {
+      return res.status(400).json({ error: 'email_not_configured', message: 'Email is not configured on the server. Download the certificate and send it yourself.' });
+    }
+    const certificate = await programCertificates.send(id, kind, req.user.id);
+    if (!certificate) throw notFound();
+    return res.json({ certificate });
+  });
+
+  router.post('/:id/certificates/:kind/revoke', may('programCertificates.edit'), async (req, res) => {
+    const id = parseId(req.params.id);
+    const kind = kindOf(req);
+    await load(req, id);
+    const { values, errors } = validateRevoke(req.body);
+    if (hasErrors(errors)) throw validationError(errors);
+    const certificate = await programCertificates.revoke(id, kind, values.reason, req.user.id);
+    if (!certificate) throw notFound();
+    res.json({ certificate });
+  });
+
+  router.post('/:id/certificates/:kind/reinstate', may('programCertificates.edit'), async (req, res) => {
+    const id = parseId(req.params.id);
+    const kind = kindOf(req);
+    await load(req, id);
+    const certificate = await programCertificates.reinstate(id, kind, req.user.id);
+    if (!certificate) throw notFound();
+    res.json({ certificate });
   });
 
   return router;

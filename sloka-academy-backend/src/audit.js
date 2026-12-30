@@ -18,6 +18,7 @@ const ENTITIES = [
   ['role', 'Roles'],
   ['permission_override', 'Permission overrides'],
   ['certificate', 'Certificates'],
+  ['program_certificate', 'Completion certificates'],
   ['certificate_template', 'Certificate designs'],
   ['enquiry', 'Enquiries'],
   ['registration_flag', 'Registration conflicts'],

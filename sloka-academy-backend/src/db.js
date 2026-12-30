@@ -521,6 +521,69 @@ const MIGRATIONS = [
     version: 8,
     statements: [`ALTER TABLE enrollments MODIFY COLUMN batch_start_date ${DAY} NULL`],
   },
+  {
+    // Completion certificates of internship registrations (programCertificates.js): a Course Completion and an
+    // Internship Completion Certificate per registration, the signatures printed on them, and the permissions to
+    // see, issue and revoke them.
+    version: 9,
+    statements: [
+      `CREATE TABLE IF NOT EXISTS program_certificates (
+        id             BIGINT      NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        certificate_id VARCHAR(40) NOT NULL,          -- SLK-CC-2026-7K4M9Q2X / SLK-IC-2026-7K4M9Q2X
+        enrollment_id  BIGINT      NOT NULL,
+        kind           ENUM('course', 'internship') NOT NULL,
+        status         ENUM('issued', 'revoked') NOT NULL DEFAULT 'issued',
+        revoked_reason TEXT,
+        revoked_at     ${TS},
+        revoked_by     BIGINT,
+        email_status   VARCHAR(10),                   -- sent | failed (the last email); NULL = not emailed
+        email_error    TEXT,
+        sent_at        ${TS},
+        issued_by      BIGINT,
+        issued_at      ${TS}       NOT NULL,
+        updated_at     ${TS}       NOT NULL,
+        UNIQUE KEY uq_program_certificates_code (certificate_id),
+        UNIQUE KEY uq_program_certificates_kind (enrollment_id, kind),
+        CONSTRAINT fk_program_certificates_enrollment FOREIGN KEY (enrollment_id) REFERENCES enrollments (id) ON DELETE CASCADE,
+        CONSTRAINT fk_program_certificates_issued_by FOREIGN KEY (issued_by) REFERENCES users (id) ON DELETE SET NULL,
+        CONSTRAINT fk_program_certificates_revoked_by FOREIGN KEY (revoked_by) REFERENCES users (id) ON DELETE SET NULL
+      ) ${TABLE}`,
+      `CREATE TABLE IF NOT EXISTS program_certificate_events (
+        id             BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        certificate_id BIGINT NOT NULL,
+        type           ENUM('issued', 'sent', 'failed', 'revoked', 'reinstated') NOT NULL,
+        detail         TEXT,
+        actor_id       BIGINT,
+        created_at     ${TS}  NOT NULL,
+        KEY idx_program_certificate_events (certificate_id, created_at),
+        CONSTRAINT fk_program_certificate_events_cert FOREIGN KEY (certificate_id) REFERENCES program_certificates (id) ON DELETE CASCADE,
+        CONSTRAINT fk_program_certificate_events_actor FOREIGN KEY (actor_id) REFERENCES users (id) ON DELETE SET NULL
+      ) ${TABLE}`,
+      // The two signatures printed on completion certificates (slot 1 on the left, 2 on the right).
+      `CREATE TABLE IF NOT EXISTS certificate_signatures (
+        slot       TINYINT    NOT NULL PRIMARY KEY,
+        file_type  VARCHAR(8) NOT NULL,              -- png | jpeg
+        data       MEDIUMBLOB NOT NULL,
+        updated_by BIGINT,
+        updated_at ${TS}      NOT NULL,
+        CONSTRAINT fk_certificate_signatures_updated_by FOREIGN KEY (updated_by) REFERENCES users (id) ON DELETE SET NULL
+      ) ${TABLE}`,
+    ],
+    async up(db) {
+      // Admins issue and revoke; the BD team and Accounts see and download (DEFAULT_ROLES has the same for new databases).
+      const grants = {
+        super_admin: ['programCertificates.view', 'programCertificates.create', 'programCertificates.edit'],
+        admin: ['programCertificates.view', 'programCertificates.create', 'programCertificates.edit'],
+        bd_manager: ['programCertificates.view'],
+        bd_associate: ['programCertificates.view'],
+        accounts: ['programCertificates.view'],
+      };
+      for (const [role, permissions] of Object.entries(grants)) {
+        if (!(await db.get('SELECT role_key FROM roles WHERE role_key = ?', [role]))) continue;
+        for (const p of permissions) await db.run('INSERT IGNORE INTO role_permissions (role_key, permission) VALUES (?, ?)', [role, p]);
+      }
+    },
+  },
 ];
 
 // The website's internship domains (sloka-academy-frontend/src/data/domains.ts) when the course master was added.

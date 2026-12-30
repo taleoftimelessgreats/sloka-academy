@@ -225,6 +225,36 @@ function createNotifier(config, { logger = console, quota = null, transport = nu
       });
     },
 
+    /**
+     * A completion certificate of an internship registration, as a PDF attachment.
+     * c: { to, name, title, programme, domain, startDate, certificateId, verifyUrl, pdf, filename }
+     */
+    async sendProgramCertificate(c) {
+      if (!smtpReady) throw new Error('Email is not configured on the server.');
+      const text = [
+        `Dear ${c.name},`,
+        '',
+        `Congratulations on completing the ${c.programme} in ${c.domain} at Sloka Academy${c.startDate ? `, which you commenced on ${c.startDate}` : ''}.`,
+        '',
+        `Your ${c.title} is attached to this email as a PDF.`,
+        '',
+        `Certificate ID: ${c.certificateId}`,
+        `Anyone can check it is genuine at: ${c.verifyUrl}`,
+        '',
+        'We wish you every success in your future endeavours.',
+        '',
+        'Warm regards,',
+        'Sloka Academy',
+      ].join('\n');
+      await send({
+        from: config.notifyFrom,
+        to: c.to,
+        subject: `Your Sloka Academy ${c.title} (${c.certificateId})`,
+        text,
+        attachments: [{ filename: c.filename, content: c.pdf, contentType: 'application/pdf' }],
+      });
+    },
+
     /** The internship offer letter, as a PDF attachment. o: { to, name, courseDomain, offerLetterId, pdf } */
     async sendOfferLetter(o) {
       if (!smtpReady) throw new Error('Email is not configured on the server.');

@@ -34,6 +34,15 @@ const MODULES = [
     actions: { view: 'Download offer letters and see their delivery log', create: 'Generate, regenerate and email offer letters' },
   },
   {
+    id: 'programCertificates',
+    label: 'Completion certificates',
+    actions: {
+      view: 'Download the Course Completion and Internship Completion Certificates of registrations and see their log',
+      create: 'Issue completion certificates and email them to students',
+      edit: 'Revoke and reinstate completion certificates',
+    },
+  },
+  {
     id: 'offerTemplates',
     label: 'Offer letter templates',
     actions: {
@@ -84,7 +93,12 @@ const MODULES = [
   {
     id: 'certTemplates',
     label: 'Certificate designs',
-    actions: { view: 'See certificate designs', create: 'Upload designs', edit: 'Edit layouts, archive, set the default', delete: 'Delete unused designs' },
+    actions: {
+      view: 'See certificate designs',
+      create: 'Upload designs',
+      edit: "Edit layouts, archive, set the default; set the completion certificates' signatories and signatures",
+      delete: 'Delete unused designs',
+    },
   },
   { id: 'settings', label: 'Settings', actions: { view: 'See integrations; test and sync the Google Sheet', edit: 'Connect the Google Sheet (sees its script)' } },
   {
@@ -152,6 +166,7 @@ const DEFAULT_ROLES = [
     permissions: [
       'registrations.view', 'registrations.create', 'registrations.export',
       'offerLetters.view', 'offerLetters.create',
+      'programCertificates.view',
       'courses.view',
       'enquiries.view', 'enquiries.create', 'enquiries.edit',
     ],
@@ -165,6 +180,7 @@ const DEFAULT_ROLES = [
     permissions: [
       'registrations.view', 'registrations.create',
       'offerLetters.view', 'offerLetters.create',
+      'programCertificates.view',
       'courses.view',
       'enquiries.view', 'enquiries.create', 'enquiries.edit',
     ],
@@ -175,7 +191,7 @@ const DEFAULT_ROLES = [
     description: 'Sees every registration, records and corrects payments and fees, exports.',
     scope: 'all',
     system: true,
-    permissions: ['registrations.view', 'registrations.edit', 'registrations.export', 'payments.create', 'offerLetters.view', 'courses.view'],
+    permissions: ['registrations.view', 'registrations.edit', 'registrations.export', 'payments.create', 'offerLetters.view', 'programCertificates.view', 'courses.view'],
   },
   {
     key: 'manager',

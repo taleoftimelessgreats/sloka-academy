@@ -58,9 +58,15 @@ function offerLetterDialog(e, letter, mode) {
       dialog.remove();
       resolve(value);
     };
-    const start = h('input', { type: 'date', name: 'startDate', required: true, min: e.registrationDate, value: (letter && letter.internshipStartDate) || '' });
+    // Completion certificates print the letter's start date: while one is valid, it stays (the server refuses too).
+    const certified = e.certificates ? Object.values(e.certificates.items).filter((c) => c && c.status === 'issued') : [];
+    const locked = certified.length > 0 && Boolean(e.certificates.startDate);
+    const start = h('input', {
+      type: 'date', name: 'startDate', required: true, min: e.registrationDate, readonly: locked,
+      value: (locked ? e.certificates.startDate : letter && letter.internshipStartDate) || '',
+    });
     // Registrations from before the form stopped asking for it may have a batch start date to offer.
-    const useBatch = e.batchStartDate && e.batchStartDate >= e.registrationDate
+    const useBatch = !locked && e.batchStartDate && e.batchStartDate >= e.registrationDate
       ? h('button', { class: 'btn btn-sm btn-ghost', type: 'button', onclick: () => { start.value = e.batchStartDate; start.focus(); } }, `Use the batch start date (${fmtDate(e.batchStartDate)})`)
       : null;
     const email = h('input', { type: 'checkbox', id: newId(), checked: mode === 'send' && emailOn, disabled: !emailOn });
@@ -75,7 +81,10 @@ function offerLetterDialog(e, letter, mode) {
       { class: 'stack', novalidate: true },
       h('h2', { id: 'offer-dialog-title' }, mode === 'regenerate' ? 'Regenerate the offer letter' : 'Send the offer letter'),
       h('p', { class: 'muted' }, `${e.student.name} · ${e.course.name}${letter ? ` · ${letter.offerLetterId}` : ''}. The fee is fully paid.`),
-      field('Internship start date', start, { required: true, hint: 'Printed on the letter. Required.' }),
+      field('Internship start date', start, { required: true, hint: locked ? 'Kept: the completion certificates print it.' : 'Printed on the letter. Required.' }),
+      locked
+        ? h('p', { class: 'notice' }, `${certified.map((c) => c.title).join(' and ')} ${certified.length > 1 ? 'were' : 'was'} issued with this start date. To change it, revoke ${certified.length > 1 ? 'them' : 'it'} first.`)
+        : null,
       useBatch,
       emailOn
         ? h('label', { class: 'check', for: email.id }, email, ` Email it to ${e.student.email}`)
@@ -111,6 +120,242 @@ function offerLetterDialog(e, letter, mode) {
     dialog.showModal();
     start.focus();
   });
+}
+
+// ------------------------------------------------------------------ completion certificates
+
+// The two certificates of a registration, as they are worded (programCertificatePdf.js on the server).
+const CERT_KINDS = [
+  { id: 'course', title: 'Course Completion Certificate', commenced: 'commenced the Internship Course Program on' },
+  { id: 'internship', title: 'Internship Completion Certificate', commenced: 'commenced the Short-Term Internship on' },
+];
+const CERT_EVENTS = { issued: 'Issued', sent: 'Emailed', failed: 'Email failed', revoked: 'Revoked', reinstated: 'Reinstated' };
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** "2026-03-08" -> "08 March 2026", as the certificates print it. */
+const certDate = (ymd) => {
+  if (!ymd) return '';
+  const [y, m, d] = ymd.split('-').map(Number);
+  return `${String(d).padStart(2, '0')} ${MONTHS[m - 1]} ${y}`;
+};
+
+/** A small modal with a form; build(form, close) fills it. Resolves to what close() is given (null if cancelled). */
+function modal(titleId, build) {
+  return new Promise((resolve) => {
+    const dialog = h('dialog', { class: 'modal', 'aria-labelledby': titleId });
+    const close = (value) => {
+      dialog.close();
+      dialog.remove();
+      resolve(value);
+    };
+    const form = h('form', { class: 'stack', novalidate: true });
+    build(form, close);
+    dialog.addEventListener('cancel', (ev) => {
+      ev.preventDefault();
+      close(null);
+    });
+    dialog.append(form);
+    document.body.append(dialog);
+    dialog.showModal();
+    (form.querySelector('[autofocus]') || form.querySelector('button[type="submit"]'))?.focus();
+  });
+}
+
+/** Issue a certificate: shows what it will print (name, domain, the offer letter's start date) first. */
+function issueCertificateDialog(e, kind, info) {
+  return modal('cert-dialog-title', (form, close) => {
+    const emailOn = info.emailEnabled && Boolean(e.student.email);
+    const email = h('input', { type: 'checkbox', id: newId(), checked: emailOn, disabled: !emailOn });
+    const submit = h('button', { class: 'btn btn-primary', type: 'submit' });
+    const setLabel = () => {
+      submit.textContent = email.checked ? 'Issue and email' : 'Issue certificate';
+    };
+    email.addEventListener('change', setLabel);
+    setLabel();
+    form.append(
+      h('h2', { id: 'cert-dialog-title' }, `Issue the ${kind.title}`),
+      h('p', { class: 'muted' }, 'Issue it once the student has completed this part of the program. Check what it will print:'),
+      h(
+        'dl',
+        { class: 'info' },
+        h('dt', null, 'Student'),
+        h('dd', null, h('strong', null, e.student.name)),
+        h('dt', null, 'Course domain'),
+        h('dd', null, e.course.name),
+        h('dt', null, 'Start date'),
+        h('dd', null, h('strong', null, certDate(info.startDate)), h('span', { class: 'muted small' }, ' (the offer letter’s commencement date)')),
+        h('dt', null, 'Wording'),
+        h('dd', null, `“…${kind.commenced} ${certDate(info.startDate)}”`),
+      ),
+      h('p', { class: 'muted small' }, 'The name is the one on the student master record and the start date the one on the offer letter. If either is wrong, correct it there first. The certificate gets its own ID and can be verified on the website.'),
+      emailOn
+        ? h('label', { class: 'check', for: email.id }, email, ` Email it to ${e.student.email}`)
+        : h('p', { class: 'muted small' }, info.emailEnabled ? 'The student has no email address: download the certificate and send it yourself.' : 'Email is not set up on the server: download the certificate and send it yourself.'),
+      h('p', { class: 'form-error', role: 'alert' }),
+      h('div', { class: 'form-actions' }, submit, h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => close(null) }, 'Cancel')),
+    );
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      clearErrors(form);
+      submit.disabled = true;
+      try {
+        close((await api('POST', `/api/registrations/${e.id}/certificates/${kind.id}/issue`, { email: email.checked })).certificate);
+      } catch (err) {
+        showErrors(form, err);
+        submit.disabled = false;
+      }
+    });
+  });
+}
+
+function revokeCertificateDialog(e, kind, cert) {
+  return modal('revoke-dialog-title', (form, close) => {
+    const reason = h('input', { name: 'reason', maxlength: '300', required: true, autofocus: true, placeholder: 'e.g. Project not submitted' });
+    form.append(
+      h('h2', { id: 'revoke-dialog-title' }, `Revoke the ${kind.title}`),
+      h('p', { class: 'muted' }, `${cert.certificateId} · ${e.student.name}. The website's Verify page will show it as revoked. It can be reinstated later.`),
+      field('Reason (required)', reason),
+      h('p', { class: 'form-error', role: 'alert' }),
+      h('div', { class: 'form-actions' }, h('button', { class: 'btn btn-danger', type: 'submit' }, 'Revoke certificate'), h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => close(null) }, 'Cancel')),
+    );
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      try {
+        close((await api('POST', `/api/registrations/${e.id}/certificates/${kind.id}/revoke`, { reason: reason.value })).certificate);
+      } catch (err) {
+        showErrors(form, err);
+      }
+    });
+  });
+}
+
+/** The PDF of a certificate in a frame on this page (the API refuses to be framed, so it is shown from a blob URL). */
+function pdfPreview(path, title) {
+  const frame = h('iframe', { class: 'preview-frame', title, hidden: true });
+  const button = h('button', { class: 'btn', type: 'button' }, 'Preview');
+  button.addEventListener('click', async () => {
+    frame.hidden = !frame.hidden;
+    if (frame.hidden || frame.src) return;
+    try {
+      const res = await fetch(`${path}?inline=1`, { credentials: 'same-origin', cache: 'no-store' });
+      if (!res.ok) throw new Error(String(res.status));
+      frame.src = URL.createObjectURL(await res.blob());
+    } catch {
+      frame.hidden = true;
+      toast('The preview could not be loaded. Download the PDF instead.', true);
+    }
+  });
+  return { button, frame };
+}
+
+/** The Course Completion and Internship Completion Certificates of a registration. */
+function certificatesSection(e, reload) {
+  const info = e.certificates;
+  const rows = CERT_KINDS.map((kind) => {
+    const cert = info.items[kind.id];
+    const base = `/api/registrations/${e.id}/certificates/${kind.id}`;
+    const buttons = [];
+    let frame = null;
+    if (cert) {
+      buttons.push(h('a', { class: 'btn', href: `${base}/pdf`, download: '' }, 'Download PDF'));
+      const preview = pdfPreview(`${base}/pdf`, `${kind.title} preview`);
+      buttons.push(preview.button);
+      frame = preview.frame;
+      if (can('programCertificates.create') && cert.status === 'issued') {
+        const emailOn = info.emailEnabled && Boolean(e.student.email);
+        const send = h(
+          'button',
+          { class: 'btn', type: 'button', disabled: !emailOn, title: emailOn ? null : 'Email is not set up, or the student has no email address: download the certificate and send it yourself.' },
+          cert.emailStatus === 'sent' ? 'Email again' : cert.emailStatus === 'failed' ? 'Try emailing again' : 'Email to student',
+        );
+        send.addEventListener('click', async () => {
+          send.disabled = true;
+          try {
+            const r = (await api('POST', `${base}/send`)).certificate;
+            toast(r.emailStatus === 'sent' ? `${kind.title} emailed to ${e.student.email}` : `Not sent: ${r.emailError}`, r.emailStatus !== 'sent');
+            reload(e.id);
+          } catch (err) {
+            toast(errorText(err), true);
+            send.disabled = false;
+          }
+        });
+        buttons.push(send);
+      }
+      if (can('programCertificates.edit')) {
+        if (cert.status === 'issued') {
+          const revoke = h('button', { class: 'btn btn-danger', type: 'button' }, 'Revoke');
+          revoke.addEventListener('click', async () => {
+            if (await revokeCertificateDialog(e, kind, cert)) {
+              toast(`${kind.title} revoked`);
+              reload(e.id);
+            }
+          });
+          buttons.push(revoke);
+        } else {
+          const reinstate = h('button', { class: 'btn', type: 'button' }, 'Reinstate');
+          reinstate.addEventListener('click', async () => {
+            try {
+              await api('POST', `${base}/reinstate`, {});
+              toast(`${kind.title} reinstated`);
+              reload(e.id);
+            } catch (err) {
+              toast(errorText(err), true);
+            }
+          });
+          buttons.push(reinstate);
+        }
+      }
+    } else if (can('programCertificates.create')) {
+      const issue = h('button', { class: 'btn btn-primary', type: 'button', disabled: Boolean(info.blocked), title: info.blocked ? info.blocked.message : null }, 'Issue certificate');
+      issue.addEventListener('click', async () => {
+        const r = await issueCertificateDialog(e, kind, info);
+        if (!r) return;
+        if (r.emailStatus === 'sent') toast(`${kind.title} ${r.certificateId} issued and emailed`);
+        else if (r.emailStatus === 'failed') toast(`${kind.title} ${r.certificateId} issued, but the email failed: ${r.emailError}`, true);
+        else toast(`${kind.title} ${r.certificateId} issued`);
+        reload(e.id);
+      });
+      buttons.push(issue);
+    }
+
+    const status = cert
+      ? h('span', { class: 'badge', 'data-status': cert.status }, cert.status === 'revoked' ? 'Revoked' : 'Issued')
+      : h('span', { class: 'muted' }, 'not issued');
+    const meta = cert
+      ? [
+          `Issued ${fmtDateTime(cert.issuedAt)}${cert.issuedBy ? ` by ${cert.issuedBy.name}` : ''}`,
+          cert.emailStatus === 'sent' ? `emailed ${fmtDateTime(cert.sentAt)}` : null,
+          cert.status === 'revoked' ? `revoked ${fmtDateTime(cert.revokedAt)}${cert.revokedBy ? ` by ${cert.revokedBy.name}` : ''}: ${cert.revokedReason}` : null,
+        ].filter(Boolean).join(' · ')
+      : null;
+    const events = cert && cert.events.length
+      ? h(
+          'details',
+          { class: 'cert-log' },
+          h('summary', { class: 'muted small' }, `Activity (${cert.events.length})`),
+          h('ul', { class: 'timeline' }, cert.events.map((ev) => h('li', null, h('span', { class: 'when' }, fmtDateTime(ev.createdAt)), ' ', h('strong', null, CERT_EVENTS[ev.type] || ev.type), ev.detail ? ` · ${ev.detail}` : '', ev.actor ? ` · ${ev.actor.name}` : ''))),
+        )
+      : null;
+    return h(
+      'div',
+      { class: 'cert-row' },
+      h('div', { class: 'cert-row-head' }, h('strong', null, kind.title), ' ', cert ? h('span', { class: 'mono' }, cert.certificateId) : null, ' ', status),
+      meta ? h('p', { class: 'muted small' }, meta) : null,
+      cert && cert.emailStatus === 'failed' ? h('p', { class: 'error-text' }, `Email failed: ${cert.emailError}`) : null,
+      buttons.length ? h('div', { class: 'row' }, buttons) : null,
+      frame,
+      events,
+    );
+  });
+  return h(
+    'div',
+    { class: 'subform' },
+    h('h3', null, 'Completion certificates'),
+    info.startDate
+      ? h('p', { class: 'muted small' }, `Both print the start date from the offer letter: ${certDate(info.startDate)}. While one is valid, the offer letter keeps that start date.`)
+      : null,
+    info.blocked && (!info.items.course || !info.items.internship) ? h('p', { class: 'notice' }, info.blocked.message) : null,
+    rows,
+  );
 }
 
 // ------------------------------------------------------------------ list
@@ -975,11 +1220,15 @@ function enrollmentCard(e, { reload, focus }) {
     );
   }
 
+  // ---- completion certificates (undefined: the user may not see them)
+  const certSection = e.certificates ? certificatesSection(e, reload) : null;
+
   let del = null;
   if (can('registrations.delete')) {
     del = h('button', { class: 'btn btn-danger btn-sm', type: 'button' }, 'Delete registration');
     del.addEventListener('click', async () => {
-      if (!window.confirm(`Delete this registration for ${e.course.name}, with its ${e.payments.length} payment(s) and offer letter? This cannot be undone.`)) return;
+      const certs = e.certificates ? Object.values(e.certificates.items).filter(Boolean).length : 0;
+      if (!window.confirm(`Delete this registration for ${e.course.name}, with its ${e.payments.length} payment(s), offer letter${certs ? ` and ${certs} completion certificate(s) (they will no longer verify)` : ''}? This cannot be undone.`)) return;
       try {
         await api('DELETE', `/api/registrations/${e.id}`);
         toast('Registration deleted');
@@ -1004,6 +1253,7 @@ function enrollmentCard(e, { reload, focus }) {
     payForm,
     invoiceSection,
     offerSection,
+    certSection,
   );
 }
 

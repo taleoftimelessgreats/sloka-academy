@@ -8,12 +8,13 @@ import { ApiError, api, can, clearErrors, copyBtn, errorText, field, fieldMessag
 
 export async function viewSettings(stale) {
   // Each card for those allowed to see it.
-  const [settings, designs, sheetScript, offers, courses] = await Promise.all([
+  const [settings, designs, sheetScript, offers, courses, completion] = await Promise.all([
     can('settings.view') ? api('GET', '/api/settings') : null,
     can('certTemplates.view') ? api('GET', '/api/templates') : null,
     can('settings.edit') ? api('GET', '/api/settings/google-sheet/script') : null,
     can('offerTemplates.view') ? api('GET', '/api/offer-templates') : null,
     can('courses.view') ? api('GET', '/api/courses') : null,
+    can('certTemplates.view') ? api('GET', '/api/program-certificates') : null,
   ]);
   if (stale()) return;
   const reload = () => {
@@ -27,6 +28,7 @@ export async function viewSettings(stale) {
       'div',
       { class: 'stack' },
       offers ? offerLettersCard(offers, reload) : null,
+      completion ? completionCertificatesCard(completion, reload) : null,
       courses ? coursesCard(courses.courses, offers ? offers.templates : [], reload) : null,
       settings ? sheetCard(settings, sheetScript && sheetScript.script, reload) : null,
       designs ? designsCard(designs, reload) : null,
@@ -852,6 +854,136 @@ async function uploadFile(path, name, file, { source = null } = {}) {
   const body = await res.json().catch(() => null);
   if (!res.ok) throw new ApiError(res.status, body);
   return body;
+}
+
+// ------------------------------------------------------------------ completion certificates
+
+const SIGNATURE_MAX_BYTES = 1024 * 1024;
+
+/**
+ * The Course Completion and Internship Completion Certificates: what they look like (sample previews) and the two
+ * signatories printed on both, each with an optional signature image.
+ */
+function completionCertificatesCard(data, reload) {
+  const editable = can('certTemplates.edit');
+  const card = h(
+    'section',
+    { class: 'card', id: 'completion-certificates' },
+    h('h2', null, 'Completion certificates'),
+    h(
+      'p',
+      { class: 'muted small' },
+      'Every internship registration can be given a Course Completion Certificate (the Internship Course Program) and an Internship Completion Certificate (its Short-Term Internship). They are issued from the student’s registration once the offer letter is issued and the program has started, and print the student’s name, the course domain and the start date on the offer letter. Both can be verified on the website.',
+    ),
+  );
+
+  // Sample previews, with the signatories as saved.
+  const frame = h('iframe', { class: 'preview-frame', title: 'Certificate preview', hidden: true });
+  const previews = data.kinds.map((k) => {
+    const b = h('button', { class: 'btn', type: 'button' }, `Preview: ${k.title}`);
+    b.addEventListener('click', async () => {
+      b.disabled = true;
+      try {
+        const url = await pdfUrl('/api/program-certificates/preview', { kind: k.id });
+        if (frame.src) URL.revokeObjectURL(frame.src);
+        frame.src = url;
+        frame.hidden = false;
+      } catch (err) {
+        toast(errorText(err), true);
+      } finally {
+        b.disabled = false;
+      }
+    });
+    return b;
+  });
+  card.append(h('div', { class: 'row' }, previews), frame);
+
+  // The signatories: a designation (required) and an optional name and signature image each.
+  const SIDES = ['Left signature', 'Right signature'];
+  const inputs = data.signatories.map((s, i) => ({
+    name: h('input', { name: `signatories.${i}.name`, maxlength: '80', value: s.name || '', placeholder: 'Optional, e.g. Sanjay Kumar Surya', disabled: !editable }),
+    designation: h('input', { name: `signatories.${i}.designation`, maxlength: '60', value: s.designation || '', required: true, disabled: !editable }),
+  }));
+  const signatureBlock = (s) => {
+    const parts = [];
+    if (s.signature) {
+      parts.push(h('img', { class: 'signature-img', alt: `Signature of ${s.designation}`, src: `/api/program-certificates/signatures/${s.slot}?v=${encodeURIComponent(s.signature.updatedAt)}` }));
+    } else parts.push(h('p', { class: 'muted small' }, 'No signature image: the line is left for the signature.'));
+    if (!editable) return h('div', { class: 'signature-box' }, parts);
+    const file = h('input', { type: 'file', class: 'sr-only', accept: 'image/png,image/jpeg', 'aria-label': `Signature image for the ${SIDES[s.slot - 1].toLowerCase()}` });
+    file.addEventListener('change', async () => {
+      const f = file.files && file.files[0];
+      if (!f) return;
+      if (!/^image\/(png|jpeg)$/.test(f.type)) {
+        toast('Choose a PNG (ideally with a transparent background) or JPEG image.', true);
+        return;
+      }
+      if (f.size > SIGNATURE_MAX_BYTES) {
+        toast(`The image is ${fmtBytes(f.size)}: at most 1 MB. Crop it to the signature and save it smaller.`, true);
+        return;
+      }
+      try {
+        const res = await fetch(`/api/program-certificates/signatures/${s.slot}`, { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': f.type }, body: f });
+        const body = await res.json().catch(() => null);
+        if (!res.ok) throw new ApiError(res.status, body);
+        toast('Signature saved: it is printed on every completion certificate from now on');
+        reload();
+      } catch (err) {
+        toast(fieldMessage(err), true);
+      }
+    });
+    parts.push(h('label', { class: 'btn btn-sm file-btn' }, s.signature ? 'Replace image' : 'Upload image', file));
+    if (s.signature) {
+      const remove = h('button', { class: 'btn btn-sm btn-ghost', type: 'button' }, 'Remove image');
+      remove.addEventListener('click', async () => {
+        if (!window.confirm('Remove this signature image? Certificates then show only the line for the signature.')) return;
+        try {
+          await api('DELETE', `/api/program-certificates/signatures/${s.slot}`);
+          toast('Signature image removed');
+          reload();
+        } catch (err) {
+          toast(errorText(err), true);
+        }
+      });
+      parts.push(remove);
+    }
+    return h('div', { class: 'signature-box' }, parts);
+  };
+  const form = h(
+    'form',
+    { class: 'stack', novalidate: true },
+    h('h3', null, 'Signatories'),
+    h('p', { class: 'muted small' }, 'Printed under the two signatures of both certificates, including those already issued when they are downloaded again. Without a name, the designation is printed with “Sloka Academy” below it. A signature image works best as a PNG with a transparent background, cropped close to the signature.'),
+    h(
+      'div',
+      { class: 'grid-2' },
+      data.signatories.map((s, i) =>
+        h(
+          'div',
+          { class: 'stack' },
+          h('strong', null, SIDES[i]),
+          field('Designation', inputs[i].designation, { required: true }),
+          field('Name', inputs[i].name),
+          signatureBlock(s),
+        ),
+      ),
+    ),
+    h('p', { class: 'form-error', role: 'alert' }),
+    editable ? h('div', { class: 'form-actions' }, h('button', { class: 'btn btn-primary', type: 'submit' }, 'Save signatories')) : null,
+  );
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors(form);
+    try {
+      await api('PUT', '/api/program-certificates/signatories', { signatories: inputs.map((x) => ({ name: x.name.value, designation: x.designation.value })) });
+      toast('Signatories saved');
+      reload();
+    } catch (err) {
+      showErrors(form, err);
+    }
+  });
+  card.append(form);
+  return card;
 }
 
 function offerLettersCard(data, reload) {

@@ -26,8 +26,33 @@ export interface IssuedCertificate {
   studentId?: string | null;
 }
 
+/** A career guidance certificate of participation. */
+export interface ParticipationDetails {
+  kind: "participation";
+  id: string;
+  name: string;
+  sessionTitle: string;
+  sessionDate: string;
+  issuedAt: string;
+}
+
+/** A Course Completion or Internship Completion Certificate of the Internship Course Program. */
+export interface CompletionDetails {
+  kind: "course" | "internship";
+  id: string;
+  /** e.g. "Course Completion Certificate" */
+  title: string;
+  /** "Internship Course Program" or "Short-Term Internship" */
+  programme: string;
+  name: string;
+  domain: string;
+  /** YYYY-MM-DD: when the student commenced (the offer letter's commencement date) */
+  startDate: string;
+  issuedAt: string;
+}
+
 export type Verification =
-  | { state: "valid" | "revoked"; id: string; name: string; sessionTitle: string; sessionDate: string; issuedAt: string }
+  | ({ state: "valid" | "revoked" } & (ParticipationDetails | CompletionDetails))
   | { state: "not_found" }
   | { state: "error" };
 
@@ -51,11 +76,25 @@ export async function verifyCertificate(rawId: string): Promise<Verification> {
     const res = await fetch(`${site.apiUrl}/api/public/certificates/${encodeURIComponent(normaliseCertificateId(rawId))}/verify`);
     if (res.status === 404) return { state: "not_found" };
     if (!res.ok) return { state: "error" };
-    const body = (await res.json()) as Omit<Extract<Verification, { state: "valid" }>, "state"> & { status: "valid" | "revoked" };
-    return { state: body.status, id: body.id, name: body.name, sessionTitle: body.sessionTitle, sessionDate: body.sessionDate, issuedAt: body.issuedAt };
+    const body = (await res.json()) as (ParticipationDetails | CompletionDetails | Omit<ParticipationDetails, "kind">) & { status: "valid" | "revoked" };
+    const state = body.status;
+    if ("kind" in body && (body.kind === "course" || body.kind === "internship")) {
+      const { kind, id, title, programme, name, domain, startDate, issuedAt } = body;
+      return { state, kind, id, title, programme, name, domain, startDate, issuedAt };
+    }
+    const p = body as Omit<ParticipationDetails, "kind">;
+    return { state, kind: "participation", id: p.id, name: p.name, sessionTitle: p.sessionTitle, sessionDate: p.sessionDate, issuedAt: p.issuedAt };
   } catch {
     return { state: "error" };
   }
+}
+
+/** "2026-03-08" -> "08 March 2026", as completion certificates print their start date. */
+export function certificateDate(ymd: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd);
+  if (!m) return formatDate(ymd);
+  const month = new Date(Number(m[1]), Number(m[2]) - 1, 1).toLocaleDateString("en-IN", { month: "long" });
+  return `${m[3]} ${month} ${m[1]}`;
 }
 
 export const certificateDownloadUrl = (cert: IssuedCertificate) => `${site.apiUrl}${cert.downloadPath}`;

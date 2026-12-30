@@ -19,7 +19,7 @@ const REVOKED_TEXT = 'This certificate has been revoked by Sloka Academy. If you
  *   GET  /api/public/certificates/:id/preview      (the certificate as issued, for viewing on the verify page)
  *   GET  /api/public/certificates/:id/pdf?token=...
  */
-function publicCertificatesRouter({ config, certRepo, delivery, sheetSync, verifications, quota = null }) {
+function publicCertificatesRouter({ config, certRepo, delivery, sheetSync, verifications, quota = null, programCertificates = null }) {
   const router = express.Router();
   const { cors, preflight, rejectForeignOrigin, requireJson } = createPublicCors(config);
   const jsonBody = express.json({ limit: '10kb', type: 'application/json', strict: true });
@@ -131,15 +131,29 @@ function publicCertificatesRouter({ config, certRepo, delivery, sheetSync, verif
     return res.status(409).json({ error: 'already_registered', emailed });
   }
 
+  // A completion certificate of an internship registration with this ID (SLK-CC-… / SLK-IC-…), or undefined.
+  const programCertificate = (id) => (programCertificates ? programCertificates.findByCertificateId(id) : undefined);
+
+  /**
+   * Career guidance certificates: { id, status, kind: 'participation', name, sessionTitle, sessionDate, issuedAt }.
+   * Completion certificates: { id, status, kind: 'course' | 'internship', title, programme, name, domain, startDate,
+   * issuedAt }. Never the student's email, phone or college.
+   */
   router.get('/certificates/:id/verify', cors, async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     if (limited(verifyLimiter, req.ip || 'unknown', res)) return undefined;
     verifyLimiter.hit(req.ip || 'unknown');
-    const row = await certRepo.findByCertificateId(normalizeCertificateId(req.params.id));
-    if (!row) return res.status(404).json({ error: 'not_found' });
+    const id = normalizeCertificateId(req.params.id);
+    const row = await certRepo.findByCertificateId(id);
+    if (!row) {
+      const program = await programCertificate(id);
+      if (program) return res.json(await programCertificates.publicView(program));
+      return res.status(404).json({ error: 'not_found' });
+    }
     return res.json({
       id: row.certificate_id,
       status: row.status === 'revoked' ? 'revoked' : 'valid',
+      kind: 'participation',
       name: row.name,
       sessionTitle: row.session_title,
       sessionDate: row.session_date,
@@ -154,8 +168,16 @@ function publicCertificatesRouter({ config, certRepo, delivery, sheetSync, verif
     const ip = req.ip || 'unknown';
     if (limited(pdfLimiter, ip, res)) return undefined;
     pdfLimiter.hit(ip);
-    const row = await certRepo.findByCertificateId(normalizeCertificateId(req.params.id));
-    if (!row) return res.status(404).json({ error: 'not_found' });
+    const id = normalizeCertificateId(req.params.id);
+    const row = await certRepo.findByCertificateId(id);
+    if (!row) {
+      const program = await programCertificate(id);
+      if (!program) return res.status(404).json({ error: 'not_found' });
+      const made = await programCertificates.renderRow(program);
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Disposition', `inline; filename="${made.filename}"`);
+      return res.send(made.pdf);
+    }
     const pdf = await delivery.render(row);
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Disposition', `inline; filename="Sloka-Academy-Certificate-${row.certificate_id}.pdf"`);
