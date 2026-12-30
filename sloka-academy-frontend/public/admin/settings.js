@@ -859,8 +859,8 @@ async function uploadFile(path, name, file, { source = null } = {}) {
 // ------------------------------------------------------------------ completion certificates
 
 /**
- * The Course Completion and Internship Completion Certificates: what they look like (sample previews) and the two
- * signatories printed on both, as text (as on the offer letter).
+ * The Course Completion and Internship Completion Certificates: what they look like (sample previews) and the one
+ * signatory printed on both (an e-signature mark, then the name and designation as text, as on the offer letter).
  */
 function completionCertificatesCard(data, reload) {
   const editable = can('certTemplates.edit');
@@ -875,7 +875,7 @@ function completionCertificatesCard(data, reload) {
     ),
   );
 
-  // Sample previews, with the signatories as saved.
+  // Sample previews, with the signatory as saved.
   const frame = h('iframe', { class: 'preview-frame', title: 'Certificate preview', hidden: true });
   const previews = data.kinds.map((k) => {
     const b = h('button', { class: 'btn', type: 'button' }, `Preview: ${k.title}`);
@@ -896,39 +896,25 @@ function completionCertificatesCard(data, reload) {
   });
   card.append(h('div', { class: 'row' }, previews), frame);
 
-  // The signatories: a designation (required) and an optional name each, printed as text.
-  const SIDES = ['Left', 'Right'];
-  const inputs = data.signatories.map((s, i) => ({
-    name: h('input', { name: `signatories.${i}.name`, maxlength: '80', value: s.name || '', placeholder: 'Optional, e.g. Sanjay Kumar Surya', disabled: !editable }),
-    designation: h('input', { name: `signatories.${i}.designation`, maxlength: '60', value: s.designation || '', required: true, disabled: !editable }),
-  }));
+  // The signatory: a name and a designation (required), printed as text under an e-signature mark.
+  const sig = data.signatory;
+  const name = h('input', { name: 'name', maxlength: '80', value: sig.name || '', placeholder: 'e.g. Sanjay Kumar Surya', disabled: !editable });
+  const designation = h('input', { name: 'designation', maxlength: '60', value: sig.designation || '', required: true, disabled: !editable });
   const form = h(
     'form',
     { class: 'stack', novalidate: true },
-    h('h3', null, 'Signatories'),
-    h('p', { class: 'muted small' }, 'Printed on both certificates, including those already issued when they are downloaded again. Each signature line carries an e-signature mark (“Electronically signed”, the name, “Verified” and the issue date) instead of a handwritten signature; below it the name and designation are printed as text, as on the offer letter. Without a name, the mark shows “Sloka Academy” and the designation is printed with “Sloka Academy” below it.'),
-    h(
-      'div',
-      { class: 'grid-2' },
-      data.signatories.map((s, i) =>
-        h(
-          'div',
-          { class: 'stack' },
-          h('strong', null, SIDES[i]),
-          field('Designation', inputs[i].designation, { required: true }),
-          field('Name', inputs[i].name),
-        ),
-      ),
-    ),
+    h('h3', null, 'Signatory'),
+    h('p', { class: 'muted small' }, 'Printed on both certificates, including those already issued when they are downloaded again. The signature line carries an e-signature mark (“Electronically signed”, the name, “Verified” and the issue date) instead of a handwritten signature; below it the name and designation are printed as text, as on the offer letter.'),
+    h('div', { class: 'form-grid' }, field('Name', name), field('Designation', designation, { required: true })),
     h('p', { class: 'form-error', role: 'alert' }),
-    editable ? h('div', { class: 'form-actions' }, h('button', { class: 'btn btn-primary', type: 'submit' }, 'Save signatories')) : null,
+    editable ? h('div', { class: 'form-actions' }, h('button', { class: 'btn btn-primary', type: 'submit' }, 'Save signatory')) : null,
   );
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     clearErrors(form);
     try {
-      await api('PUT', '/api/program-certificates/signatories', { signatories: inputs.map((x) => ({ name: x.name.value, designation: x.designation.value })) });
-      toast('Signatories saved');
+      await api('PUT', '/api/program-certificates/signatory', { name: name.value, designation: designation.value });
+      toast('Signatory saved');
       reload();
     } catch (err) {
       showErrors(form, err);

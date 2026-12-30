@@ -23,10 +23,9 @@ const { isDuplicate } = require('./db');
 
 const KIND_IDS = Object.keys(KINDS);
 const ID_CODES = { course: 'CC', internship: 'IC' };
-const SIGNATORY_SLOTS = [1, 2];
-// What the sample internship certificate prints under its two signature lines. Printed as text only, as the offer
-// letter prints its signatory: no signature images.
-const SIGNATORY_DEFAULTS = { 1: { name: '', designation: 'Director' }, 2: { name: '', designation: 'Authorized Signatory' } };
+// The one signatory of both certificates: an e-signature mark, then the name and designation as text (as the offer
+// letter prints its signatory; no signature images). Changed in Settings → Completion certificates.
+const SIGNATORY_DEFAULT = Object.freeze({ name: 'Sanjay Kumar Surya', designation: 'Director & Authorised Signatory' });
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 const pad = (n) => String(n).padStart(2, '0');
@@ -193,54 +192,39 @@ function createProgramCertificates({ db, config, settings, notifier, audit }) {
     return id ? get(enrollmentId, kind) : null;
   }
 
-  // ---- signatories: printed as text under the two signature lines of both certificates
+  // ---- the signatory: an e-signature mark and the name and designation, on both certificates
 
-  async function signatories() {
+  async function signatory() {
     const s = await settings.all();
-    return SIGNATORY_SLOTS.map((slot) => ({
-      slot,
-      name: s[`program_cert_signatory${slot}_name`] ?? SIGNATORY_DEFAULTS[slot].name,
-      designation: s[`program_cert_signatory${slot}_designation`] ?? SIGNATORY_DEFAULTS[slot].designation,
-    }));
+    return {
+      name: s.program_cert_signatory_name ?? SIGNATORY_DEFAULT.name,
+      designation: s.program_cert_signatory_designation ?? SIGNATORY_DEFAULT.designation,
+    };
   }
 
-  /** Validate { signatories: [{ name, designation }, { name, designation }] }. Returns { values, errors }. */
-  function validateSignatories(body) {
+  /** Validate { name, designation } (the name may be empty: the mark then names Sloka Academy). Returns { values, errors }. */
+  function validateSignatory(body) {
     const errors = {};
-    const list = body && Array.isArray(body.signatories) ? body.signatories : null;
-    if (!list || list.length !== 2) return { values: null, errors: { signatories: 'Send both signatories.' } };
-    const values = list.map((raw, i) => {
-      const out = {};
-      for (const [key, max, required] of [['name', 80, false], ['designation', 60, true]]) {
-        const v = raw && typeof raw[key] === 'string' ? raw[key].replace(/\s+/g, ' ').trim() : '';
-        if (required && !v) errors[`signatories.${i}.${key}`] = 'Enter the designation, e.g. Director.';
-        else if ([...v].length > max) errors[`signatories.${i}.${key}`] = `At most ${max} characters.`;
-        else if (!isWinAnsi(v)) errors[`signatories.${i}.${key}`] = 'Use English letters and common punctuation (the certificate fonts cannot print other characters).';
-        out[key] = v;
-      }
-      return out;
-    });
+    const values = {};
+    for (const [key, max, required] of [['name', 80, false], ['designation', 60, true]]) {
+      const v = body && typeof body[key] === 'string' ? body[key].replace(/\s+/g, ' ').trim() : '';
+      if (required && !v) errors[key] = 'Enter the designation, e.g. Director & Authorised Signatory.';
+      else if ([...v].length > max) errors[key] = `At most ${max} characters.`;
+      else if (!isWinAnsi(v)) errors[key] = 'Use English letters and common punctuation (the certificate fonts cannot print other characters).';
+      values[key] = v;
+    }
     return { values, errors };
   }
 
-  async function setSignatories(values, actorId) {
-    const before = await signatories();
-    const changes = {};
-    values.forEach((v, i) => {
-      changes[`program_cert_signatory${i + 1}_name`] = v.name;
-      changes[`program_cert_signatory${i + 1}_designation`] = v.designation;
-    });
+  async function setSignatory(values, actorId) {
+    const before = await signatory();
     await db.transaction(async () => {
-      await settings.setMany(changes, actorId);
-      const diff = [];
-      values.forEach((v, i) => {
-        for (const key of ['name', 'designation']) {
-          if ((before[i][key] || '') !== v[key]) diff.push({ field: `Signatory ${i + 1} ${key}`, from: before[i][key] || null, to: v[key] || null });
-        }
-      });
-      if (diff.length) await audit.log({ actorId, entity: 'settings', entityId: 'program_certificates', action: 'update', summary: 'Changed the signatories of the completion certificates', changes: diff });
+      await settings.setMany({ program_cert_signatory_name: values.name, program_cert_signatory_designation: values.designation }, actorId);
+      const labels = { name: 'Signatory name', designation: 'Signatory designation' };
+      const diff = Object.keys(labels).filter((k) => (before[k] || '') !== values[k]).map((k) => ({ field: labels[k], from: before[k] || null, to: values[k] || null }));
+      if (diff.length) await audit.log({ actorId, entity: 'settings', entityId: 'program_certificates', action: 'update', summary: 'Changed the signatory of the completion certificates', changes: diff });
     });
-    return signatories();
+    return signatory();
   }
 
   // ---- PDFs
@@ -261,7 +245,7 @@ function createProgramCertificates({ db, config, settings, notifier, audit }) {
 
   /** The PDF of a certificate row: { pdf, certificateId, filename }. */
   async function renderRow(r) {
-    const pdf = await renderProgramCertificatePdf(await printed(r), config, { signatories: await signatories() });
+    const pdf = await renderProgramCertificatePdf(await printed(r), config, { signatory: await signatory() });
     const title = KINDS[r.kind].title.replace(/\s+/g, '-');
     return { pdf, certificateId: r.certificate_id, filename: `Sloka-Academy-${title}-${r.certificate_id}.pdf` };
   }
@@ -281,9 +265,9 @@ function createProgramCertificates({ db, config, settings, notifier, audit }) {
     preview: true,
   });
 
-  /** A sample certificate of this kind with the current signatories, stamped PREVIEW (Settings). */
+  /** A sample certificate of this kind with the current signatory, stamped PREVIEW (Settings). */
   async function preview(kind) {
-    return renderProgramCertificatePdf(sample(kind), config, { signatories: await signatories() });
+    return renderProgramCertificatePdf(sample(kind), config, { signatory: await signatory() });
   }
 
   // ---- email, revoke, reinstate
@@ -382,11 +366,11 @@ function createProgramCertificates({ db, config, settings, notifier, audit }) {
     reinstate,
     findByCertificateId,
     publicView,
-    signatories,
-    validateSignatories,
-    setSignatories,
+    signatory,
+    validateSignatory,
+    setSignatory,
     emailEnabled,
   };
 }
 
-module.exports = { createProgramCertificates, KIND_IDS, ID_CODES, SIGNATORY_SLOTS, letterStartDate, parsePrintedDate };
+module.exports = { createProgramCertificates, KIND_IDS, ID_CODES, SIGNATORY_DEFAULT, letterStartDate, parsePrintedDate };

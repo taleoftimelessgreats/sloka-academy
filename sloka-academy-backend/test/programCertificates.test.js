@@ -136,9 +136,11 @@ describe('completion certificates', () => {
     const c = (await apis.admin.get(`/api/registrations/${reg.id}/certificates`)).data.certificates.items.course;
     for (const v of ['Aadhya Sharma', 'Data Science', 'commenced the Internship Course Program on', certificateDate(day(0)), c.certificateId]) assert.ok(text.includes(v), v);
     assert.ok(!text.includes('PREVIEW') && !text.includes('REVOKED'));
-    // The e-signature marks (no signature images): signed electronically, verified on the issue date.
-    assert.equal(text.split('ELECTRONICALLY SIGNED').length - 1, 2, 'one above each signature line');
+    // One signatory, by default the Director, with an e-signature mark (no signature image): signed electronically,
+    // verified on the issue date.
+    assert.equal(text.split('ELECTRONICALLY SIGNED').length - 1, 1, 'one signatory');
     assert.ok(text.includes(`Verified · ${certificateDate(localDate(new Date(c.issuedAt)))}`));
+    assert.ok(text.includes('Sanjay Kumar Surya') && text.includes('Director & Authorised Signatory'));
   });
 
   test('BD and Accounts see and download certificates within their scope; only Admins issue', async () => {
@@ -250,18 +252,19 @@ describe('completion certificates', () => {
     assert.deepEqual(log.slice().sort(), ['create', 'create', 'reinstate', 'revoke', 'revoke']);
   });
 
-  test('Settings: the signatories, printed as text on both certificates (no signature images); previews', async () => {
+  test('Settings: one signatory (the Director by default) with an e-signature mark on both certificates; previews', async () => {
     const s = (await apis.admin.get('/api/program-certificates')).data;
-    assert.deepEqual(s.signatories, [{ slot: 1, name: '', designation: 'Director' }, { slot: 2, name: '', designation: 'Authorized Signatory' }]);
+    assert.deepEqual(s.signatory, { name: 'Sanjay Kumar Surya', designation: 'Director & Authorised Signatory' });
     assert.equal((await apis.bhavana.get('/api/program-certificates')).status, 403);
-    assert.equal((await apis.bhavana.put('/api/program-certificates/signatories', { signatories: [] })).status, 403);
+    assert.equal((await apis.bhavana.put('/api/program-certificates/signatory', { name: 'X', designation: 'Y' })).status, 403);
 
-    const bad = await apis.admin.put('/api/program-certificates/signatories', { signatories: [{ name: 'Sanjay', designation: '' }, { name: '', designation: 'Authorized Signatory' }] });
+    const bad = await apis.admin.put('/api/program-certificates/signatory', { name: 'Sanjay Kumar Surya', designation: '' });
     assert.equal(bad.status, 400);
-    assert.ok(bad.data.fields['signatories.0.designation']);
-    const ok = await apis.admin.put('/api/program-certificates/signatories', { signatories: [{ name: 'Sanjay Kumar Surya', designation: 'Director' }, { name: '', designation: 'Authorized Signatory' }] });
+    assert.ok(bad.data.fields.designation);
+    const ok = await apis.admin.put('/api/program-certificates/signatory', { name: 'Anita Rao', designation: 'Principal' });
     assert.equal(ok.status, 200);
-    assert.equal(ok.data.signatories[0].name, 'Sanjay Kumar Surya');
+    assert.deepEqual(ok.data.signatory, { name: 'Anita Rao', designation: 'Principal' });
+    assert.equal((await apis.admin.put('/api/program-certificates/signatories', { signatories: [] })).status, 404, 'there is one signatory now');
 
     // There are no signature images to upload; the table that held them is gone (migration 10).
     const cookie = cookies.admin;
@@ -269,11 +272,12 @@ describe('completion certificates', () => {
     assert.equal(upload.status, 404);
     assert.equal((await ctx.db.all("SHOW TABLES LIKE 'certificate_signatures'")).length, 0);
 
-    // Issued certificates print the signatories as they are now.
+    // Issued certificates print the signatory as it is now, once.
     for (const kind of ['course', 'internship']) {
       const text = await pdfText((await pdf('accounts', kind)).bytes);
-      assert.ok(text.includes('Sanjay Kumar Surya') && text.includes('Director, Sloka Academy'), kind);
-      assert.ok(text.includes('Authorized Signatory'), kind);
+      assert.ok(text.includes('Anita Rao') && text.includes('Principal'), kind);
+      assert.ok(!text.includes('Sanjay Kumar Surya') && !text.includes('Authorised Signatory'), kind);
+      assert.equal(text.split('ELECTRONICALLY SIGNED').length - 1, 1, kind);
     }
     const preview = await fetch(`${ctx.base}/api/program-certificates/preview`, { method: 'POST', headers: { Cookie: cookie, 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'course' }) });
     assert.equal(preview.status, 200);
@@ -282,7 +286,7 @@ describe('completion certificates', () => {
     assert.equal((await apis.admin.post('/api/program-certificates/preview', { kind: 'diploma' })).status, 400);
 
     const audit = (await apis.owner.get('/api/audit?entity=settings')).data.items.map((a) => a.summary);
-    assert.ok(audit.some((t) => /signatories of the completion certificates/.test(t)));
+    assert.ok(audit.some((t) => /signatory of the completion certificates/.test(t)));
   });
 
   test('deleting the registration removes its certificates', async () => {

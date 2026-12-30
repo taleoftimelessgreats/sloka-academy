@@ -7,7 +7,7 @@ const {
   pushGraphicsState, popGraphicsState, moveTo, lineTo, appendBezierCurve, closePath, clip, clipEvenOdd, endPath,
   setGraphicsState, setFillingRgbColor, fill, setCharacterSpacing,
 } = require('pdf-lib');
-const { printable, drawStamp, verifyLink } = require('./certificatePdf');
+const { printable, drawStamp } = require('./certificatePdf');
 const { localDate } = require('./util');
 
 /**
@@ -297,13 +297,13 @@ function drawESignature(paint, page, fonts, { cx, line, signer, date, maxWidth, 
 const signerOf = (sig) => printable((sig && sig.name) || '').trim() || 'Sloka Academy';
 
 /**
- * The texts of a signatory block (printed as text, as on the offer letter): [first line (bold), second line].
- * Without a name: the designation, then "Sloka Academy".
+ * The lines under the signature line (printed as text, as on the offer letter), the first in bold:
+ * [name, designation, "Sloka Academy"], or without a name [designation, "Sloka Academy"].
  */
-function signatureLines(sig) {
+function signatoryLines(sig) {
   const name = printable((sig && sig.name) || '').trim();
   const designation = printable((sig && sig.designation) || '').trim() || 'Authorised Signatory';
-  return name ? [name, `${designation}, Sloka Academy`] : [designation, 'Sloka Academy'];
+  return name ? [name, designation, 'Sloka Academy'] : [designation, 'Sloka Academy'];
 }
 
 function finish(doc, data, kind) {
@@ -471,7 +471,7 @@ function drawGoldSeal(paint, page, mark, { cx, cy, R }) {
   page.drawImage(mark, { x: cx - mw / 2, y: H - (cy + mh * 0.5), width: mw, height: mh });
 }
 
-async function renderInternship(doc, data, config, { signatories }) {
+async function renderInternship(doc, data, config, { signatory }) {
   const page = doc.addPage([W, H]);
   const paint = painter(doc, page);
   const serif = await doc.embedFont(StandardFonts.TimesRoman);
@@ -531,30 +531,36 @@ async function renderInternship(doc, data, config, { signatories }) {
   ];
   para.forEach((t, i) => page.drawText(t, { x: (W - serif.widthOfTextAtSize(t, 12.9)) / 2, y: H - P(890 + i * 40), size: 12.9, font: serif, color: TEXT }));
 
-  // The signatories either side of the seal: an e-signature mark above each line, the signatory below it.
-  const sigs = [
-    { cx: P(518), sig: signatories[0] },
-    { cx: P(1541), sig: signatories[1] },
-  ];
+  // Either side of the seal, on matching gold lines: the certificate's ID, issue date and where to verify it on the
+  // left; the signatory on the right (an e-signature mark above the line, the name and designation below it).
   const issued = certificateDate(localDate(new Date(data.issuedAt)));
   const sansBold = await doc.embedFont(StandardFonts.HelveticaBold);
-  for (const { cx, sig } of sigs) {
-    drawESignature(paint, page, { label: sansBold, pen: serifItalic, small: sans }, { cx, line: P(1192), signer: signerOf(sig), date: issued, maxWidth: P(360) });
-    paint.linear(rect(cx - P(190), P(1192), P(380), P(2.6)), [cx - P(190), 0], [cx + P(190), 0], GOLD_LINE);
-    const [first, second] = signatureLines(sig);
-    const s1 = fitSize(first, serifBold, 13.6, 8, P(420));
-    page.drawText(first, { x: cx - serifBold.widthOfTextAtSize(first, s1) / 2, y: H - P(1236), size: s1, font: serifBold, color: INK });
-    const s2 = fitSize(second, serif, 13.2, 8, P(420));
-    page.drawText(second, { x: cx - serif.widthOfTextAtSize(second, s2) / 2, y: H - P(1279), size: s2, font: serif, color: TEXT });
-  }
-  drawGoldSeal(paint, page, sealMark, { cx: P(1003), cy: P(1168), R: P(142) });
+  const line = P(1192);
+  const goldLine = (cx) => paint.linear(rect(cx - P(190), line, P(380), P(2.6)), [cx - P(190), 0], [cx + P(190), 0], GOLD_LINE);
+  const centred = (text, font, size, cx, y, color) => page.drawText(text, { x: cx - font.widthOfTextAtSize(text, size) / 2, y: H - y, size, font, color });
+  const below = [P(1236), P(1277), P(1316)]; // baselines of the lines under a gold line
 
-  // The certificate's ID, issue date and where to verify it, small, along the foot of the frame.
+  const left = P(518);
   const id = printable(data.certificateId);
-  const verifyAt = verifyLink(config.certVerifyUrl, data.certificateId).replace(/^https?:\/\//, '');
-  const foot = printable(`Certificate ID: ${id}   |   Issued on ${certificateDate(localDate(new Date(data.issuedAt)))}   |   Verify at ${verifyAt}`);
-  const footSize = fitSize(foot, sans, 7, 5, P(1060));
-  page.drawText(foot, { x: P(64), y: H - P(1352), size: footSize, font: sans, color: MUTED });
+  const idLabel = 'CERTIFICATE ID';
+  centredSpaced(page, idLabel, left, line - 31, { size: 5.8, font: sansBold, color: MUTED, tracking: 0.085 });
+  centred(id, serifBold, fitSize(id, serifBold, 15, 9, P(360)), left, line - 12, INK);
+  goldLine(left);
+  centred(`Issued on ${issued}`, serifBold, 13.6, left, below[0], INK);
+  const verifyAt = printable(`Verify at ${String(config.certVerifyUrl || '').replace(/^https?:\/\//, '').replace(/\/$/, '')}`);
+  centred(verifyAt, serif, fitSize(verifyAt, serif, 13.2, 8, P(420)), left, below[1], TEXT);
+
+  const right = P(1541);
+  const sig = signatory;
+  drawESignature(paint, page, { label: sansBold, pen: serifItalic, small: sans }, { cx: right, line, signer: signerOf(sig), date: issued, maxWidth: P(360) });
+  goldLine(right);
+  // Narrower than the line: the bottom-right corner's gold diagonal passes close by. The lines under the first share
+  // one size.
+  const [first, ...rest] = signatoryLines(sig);
+  centred(first, serifBold, fitSize(first, serifBold, 13.6, 8, P(320)), right, below[0], INK);
+  const restSize = Math.min(...rest.map((t) => fitSize(t, serif, 13.2, 8, P(320))));
+  rest.forEach((text, i) => centred(text, serif, restSize, right, below[i + 1], TEXT));
+  drawGoldSeal(paint, page, sealMark, { cx: P(1003), cy: P(1168), R: P(142) });
 
   await drawStamp(doc, page, data);
   return finish(doc, data, KINDS.internship);
@@ -578,7 +584,7 @@ function drawMedallion(paint, page, { cx, cy, R, mark, fonts }) {
   page.drawImage(mark, { x: cx - mw / 2, y: H - cy - mh / 2, width: mw, height: mh });
 }
 
-async function renderCourse(doc, data, config, { signatories }) {
+async function renderCourse(doc, data, config, { signatory }) {
   const page = doc.addPage([W, H]);
   const paint = painter(doc, page);
   const sans = await doc.embedFont(StandardFonts.Helvetica);
@@ -670,23 +676,21 @@ async function renderCourse(doc, data, config, { signatories }) {
   y += 26;
   page.drawText("Awarded for completing the program's structured learning and practical project work.", { x: left, y: H - y, size: 10, font: sans, color: MUTED });
 
-  // The signatories, with the medallion between them: an e-signature mark above each line, the signatory below it.
-  const sigY = H - 92;
-  const sigW = 158;
-  const blocks = [left + sigW / 2, right - sigW / 2];
+  // The medallion on the left; the signatory on the right (an e-signature mark above the line, the name and
+  // designation below it).
+  const sigY = H - 96;
+  const sigW = 190;
   const pen = await doc.embedFont(StandardFonts.TimesRomanItalic);
   const issued = certificateDate(localDate(new Date(data.issuedAt)));
-  for (const [i, cx] of blocks.entries()) {
-    const sig = signatories[i];
-    drawESignature(paint, page, { label: bold, pen, small: sans }, { cx, line: sigY, signer: signerOf(sig), date: issued, maxWidth: sigW });
-    paint.fill(rect(cx - sigW / 2, sigY, sigW, 0.8), '#1b1b20');
-    const [first, second] = signatureLines(sig);
-    const s1 = fitSize(first, bold, 10, 6.5, sigW + 30);
-    page.drawText(first, { x: cx - bold.widthOfTextAtSize(first, s1) / 2, y: H - (sigY + 15), size: s1, font: bold, color: INK });
-    const s2 = fitSize(second, sans, 8.8, 6, sigW + 30);
-    page.drawText(second, { x: cx - sans.widthOfTextAtSize(second, s2) / 2, y: H - (sigY + 28), size: s2, font: sans, color: MUTED });
-  }
-  drawMedallion(paint, page, { cx: (left + right) / 2, cy: sigY - 6, R: 46, mark: lightMark, fonts: { bold } });
+  const cx = right - sigW / 2;
+  drawESignature(paint, page, { label: bold, pen, small: sans }, { cx, line: sigY, signer: signerOf(signatory), date: issued, maxWidth: sigW });
+  paint.fill(rect(cx - sigW / 2, sigY, sigW, 0.8), '#1b1b20');
+  signatoryLines(signatory).forEach((text, i) => {
+    const font = i === 0 ? bold : sans;
+    const size = fitSize(text, font, i === 0 ? 10 : 8.8, 6, sigW + 30);
+    page.drawText(text, { x: cx - font.widthOfTextAtSize(text, size) / 2, y: H - (sigY + 15 + i * 13), size, font, color: i === 0 ? INK : MUTED });
+  });
+  drawMedallion(paint, page, { cx: left + 46, cy: sigY - 6, R: 46, mark: lightMark, fonts: { bold } });
 
   await drawStamp(doc, page, data);
   return finish(doc, data, KINDS.course);
@@ -695,14 +699,13 @@ async function renderCourse(doc, data, config, { signatories }) {
 /**
  * Render a program certificate. data: { kind ('course' | 'internship'), certificateId, name, domain, startDate
  * (YYYY-MM-DD: the offer letter's commencement date), issuedAt, revoked?, preview? }.
- * signatories: two { name?, designation }, left then right, printed as text.
+ * signatory: { name?, designation }, the one signatory (an e-signature mark, then the name and designation as text).
  * A revoked certificate is stamped REVOKED; a preview is stamped PREVIEW.
  */
-async function renderProgramCertificatePdf(data, config, { signatories = [] } = {}) {
+async function renderProgramCertificatePdf(data, config, { signatory = null } = {}) {
   if (!KINDS[data.kind]) throw new Error(`Unknown certificate kind: ${data.kind}`);
   const doc = await PDFDocument.create();
-  const sigs = [signatories[0] || null, signatories[1] || null];
-  const bytes = data.kind === 'course' ? await renderCourse(doc, data, config, { signatories: sigs }) : await renderInternship(doc, data, config, { signatories: sigs });
+  const bytes = data.kind === 'course' ? await renderCourse(doc, data, config, { signatory }) : await renderInternship(doc, data, config, { signatory });
   return Buffer.from(bytes);
 }
 

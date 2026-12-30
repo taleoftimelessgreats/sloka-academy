@@ -589,6 +589,14 @@ const MIGRATIONS = [
     version: 10,
     statements: ['DROP TABLE IF EXISTS certificate_signatures'],
   },
+  {
+    // Completion certificates have one signatory (program_cert_signatory_name / _designation, defaulting to the
+    // Director): the settings of the earlier two go.
+    version: 11,
+    statements: [
+      "DELETE FROM settings WHERE `key` IN ('program_cert_signatory1_name', 'program_cert_signatory1_designation', 'program_cert_signatory2_name', 'program_cert_signatory2_designation')",
+    ],
+  },
 ];
 
 // The website's internship domains (sloka-academy-frontend/src/data/domains.ts) when the course master was added.

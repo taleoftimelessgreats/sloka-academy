@@ -7,9 +7,9 @@ const { validationError, hasErrors } = require('../util');
 
 /**
  * Staff: what the completion certificates print besides the student's details (Settings → Completion
- * certificates): the two signatories, printed as text, and sample certificates to preview them. They belong to the
- * certificate designs, so they need Certificate designs → View / Edit. Issuing is on the registration
- * (routes/registrations.js).
+ * certificates): the signatory (an e-signature mark, the name and designation) and sample certificates to preview
+ * it. They belong to the certificate designs, so they need Certificate designs → View / Edit. Issuing is on the
+ * registration (routes/registrations.js).
  */
 function programCertificatesRouter({ auth, programCertificates }) {
   const router = express.Router();
@@ -18,19 +18,19 @@ function programCertificatesRouter({ auth, programCertificates }) {
   router.get('/', may('view'), async (req, res) => {
     res.json({
       kinds: KIND_IDS.map((id) => ({ id, title: KINDS[id].title, programme: KINDS[id].programme })),
-      signatories: await programCertificates.signatories(),
+      signatory: await programCertificates.signatory(),
       emailEnabled: programCertificates.emailEnabled(),
     });
   });
 
-  // { signatories: [{ name, designation }, { name, designation }] }, left then right. Logged.
-  router.put('/signatories', may('edit'), async (req, res) => {
-    const { values, errors } = programCertificates.validateSignatories(req.body);
+  // { name, designation }: the one signatory of both certificates. Logged.
+  router.put('/signatory', may('edit'), async (req, res) => {
+    const { values, errors } = programCertificates.validateSignatory(req.body);
     if (hasErrors(errors)) throw validationError(errors);
-    res.json({ signatories: await programCertificates.setSignatories(values, req.user.id) });
+    res.json({ signatory: await programCertificates.setSignatory(values, req.user.id) });
   });
 
-  // A sample certificate with the current signatories, stamped PREVIEW. { kind: 'course' | 'internship' }
+  // A sample certificate with the current signatory, stamped PREVIEW. { kind: 'course' | 'internship' }
   router.post('/preview', may('view'), async (req, res) => {
     const kind = req.body && req.body.kind;
     if (!KIND_IDS.includes(kind)) throw validationError({ kind: 'Choose course or internship.' });
