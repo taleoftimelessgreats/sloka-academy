@@ -381,6 +381,27 @@ label.check input[type="checkbox"] { margin-top: 2px; }
 .cert-log { margin-top: 8px; }
 .cert-log > summary { cursor: pointer; }
 .cert-log .timeline { margin-top: 6px; font-size: 13px; }
+/* the internship project library and the project panel on a registration */
+.filters.filters-projects { grid-template-columns: 2fr 1fr auto; }
+.project-domain { margin-bottom: 20px; }
+.project-domain .card-head { margin-bottom: 8px; }
+.project-domain h2 .sub { display: block; font-weight: 400; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.project-assign select { max-width: 520px; }
+.card.project-card { padding: 0; margin-bottom: 8px; }
+.card.project-card > summary { cursor: pointer; padding: 12px 16px; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: baseline; }
+.card.project-card > summary::-webkit-details-marker { display: none; }
+.project-id { color: var(--muted); font-size: 12px; }
+.project-title { font-weight: 600; }
+.project-objective { grid-column: 2; }
+.project-body { padding: 0 16px 16px; border-top: 1px solid var(--border); }
+.project-body h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 14px 0 6px; }
+.project-list { margin: 0; padding-left: 18px; font-size: 13px; }
+.project-list li { margin-bottom: 4px; }
+.project-list.sessions { list-style: none; padding-left: 0; }
+.project-list.sessions li { color: var(--text); }
+.project-assign { margin-top: 10px; flex-wrap: wrap; }
+.project-assign select { min-width: min(100%, 320px); }
+@media (max-width: 700px) { .filters.filters-projects { grid-template-columns: 1fr; } }
 tfoot td { border-top: 1px solid var(--border-strong); font-variant-numeric: tabular-nums; }
 tr.inactive td { color: var(--muted); }
 

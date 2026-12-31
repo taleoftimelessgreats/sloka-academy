@@ -1,5 +1,7 @@
 node_modules/
-data/
+# The former SQLite database at the project root. Anchored with a leading slash: without it this rule also
+# matched src/data/, which holds the class list and the project catalogue the server reads.
+/data/
 .env
 *.db
 *.db-wal

@@ -14,7 +14,7 @@ const OFFER_STATUS = { generated: 'Generated', sent: 'Sent', failed: 'Failed' };
  * Staff: internship registrations made by the BD team. Every route keeps to the user's data scope
  * (own / team / all registrations, by BD Associate); a registration outside it is "not found".
  */
-function registrationsRouter({ db, auth, registrations, offerLetters, invoices, programCertificates }) {
+function registrationsRouter({ db, auth, registrations, offerLetters, invoices, programCertificates, projects }) {
   const router = express.Router();
   const may = (p) => auth.requirePermission(p);
   const notFound = () => new HttpError(404, { error: 'not_found' });
@@ -157,9 +157,13 @@ function registrationsRouter({ db, auth, registrations, offerLetters, invoices, 
     const profile = await registrations.studentProfile(parseId(req.params.studentId), await auth.scopeUserIds(req.user));
     if (!profile) throw notFound();
     if (!req.user.permissions.has('offerLetters.view')) for (const e of profile.enrollments) e.offerLetterDetail = undefined;
-    // The completion certificates of each registration (undefined: the user may not see them).
+    // The completion certificates and the assigned project of each registration (undefined: may not see them).
     const certs = req.user.permissions.has('programCertificates.view');
-    for (const e of profile.enrollments) e.certificates = certs ? await programCertificates.forEnrollment(e.id) : undefined;
+    const mayProjects = req.user.permissions.has('projects.view');
+    for (const e of profile.enrollments) {
+      e.certificates = certs ? await programCertificates.forEnrollment(e.id) : undefined;
+      e.project = mayProjects ? await projects.forEnrollment(e.id) : undefined;
+    }
     res.json(profile);
   });
 
@@ -359,6 +363,56 @@ function registrationsRouter({ db, auth, registrations, offerLetters, invoices, 
     const certificate = await programCertificates.reinstate(id, kind, req.user.id);
     if (!certificate) throw notFound();
     res.json({ certificate });
+  });
+
+  // ---- the internship project assigned after the classes are finished (projects.js)
+
+  router.get('/:id/project', may('projects.view'), async (req, res) => {
+    const id = parseId(req.params.id);
+    await load(req, id);
+    res.json({ project: await projects.forEnrollment(id) });
+  });
+
+  // { projectId } from this registration's course domain. { email: true } also sends the brief to the student.
+  router.put('/:id/project', may('projects.create'), async (req, res) => {
+    const id = parseId(req.params.id);
+    await load(req, id);
+    const projectId = req.body && typeof req.body.projectId === 'string' ? req.body.projectId.trim() : '';
+    if (!projectId) throw validationError({ projectId: 'Choose a project.' });
+    let state = await projects.assign(id, projectId, req.user.id);
+    if (!state) throw notFound();
+    if (req.body.email === true) state = await projects.send(id, req.user.id);
+    res.json({ project: state });
+  });
+
+  router.delete('/:id/project', may('projects.create'), async (req, res) => {
+    const id = parseId(req.params.id);
+    await load(req, id);
+    const state = await projects.unassign(id, req.user.id);
+    if (!state) throw notFound();
+    res.json({ project: state });
+  });
+
+  // The student's copy of the brief, with their name on it.
+  router.get('/:id/project/brief', may('projects.view'), async (req, res) => {
+    const id = parseId(req.params.id);
+    await load(req, id);
+    const made = await projects.renderAssignment(id);
+    if (!made) throw notFound();
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `${req.query.inline === '1' ? 'inline' : 'attachment'}; filename="${made.filename}"`);
+    res.send(made.pdf);
+  });
+
+  router.post('/:id/project/send', may('projects.create'), async (req, res) => {
+    const id = parseId(req.params.id);
+    await load(req, id);
+    if (!projects.emailEnabled()) {
+      return res.status(400).json({ error: 'email_not_configured', message: 'Email is not configured on the server. Download the brief and send it yourself.' });
+    }
+    const state = await projects.send(id, req.user.id);
+    if (!state) throw notFound();
+    return res.json({ project: state });
   });
 
   return router;

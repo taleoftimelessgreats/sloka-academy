@@ -1,0 +1,3445 @@
+[
+ {
+  "domain": ".NET",
+  "code": "NET",
+  "projects": [
+   {
+    "title": "Student Records Console Application",
+    "objective": "Build a console application that keeps student records in memory, using C# types, classes and collections.",
+    "scope": [
+     "Model a Student class with fields for name, roll number, course and marks, using the right data types",
+     "Add, list, search and remove records with a List and a Dictionary",
+     "Use inheritance to extend Student into InternshipStudent with a project title",
+     "Validate menu input and handle wrong entries without crashing"
+    ],
+    "deliverables": [
+     "Console application source code in a single Visual Studio solution",
+     "A short note listing the classes, their fields and the collections used",
+     "Sample run output covering add, search, list and remove"
+    ],
+    "sessions": [1, 2, 3, 4, 5]
+   },
+   {
+    "title": "Course Catalogue MVC Web Application",
+    "objective": "Build a first ASP.NET Core MVC site that lists course domains and shows one page per course.",
+    "scope": [
+     "Set up the project and confirm the MVC folder layout and request lifecycle",
+     "Write controllers with action methods for the list and the detail page",
+     "Use conventional, attribute and parameter routing so a course opens by id and by name",
+     "Build the views with Razor and a shared layout page for the header and footer"
+    ],
+    "deliverables": [
+     "ASP.NET Core MVC project with at least two controllers and four views",
+     "A routing table listing each URL pattern and the action it reaches",
+     "Screenshots of the list and detail pages"
+    ],
+    "sessions": [6, 7, 8, 9, 10, 12, 13, 14]
+   },
+   {
+    "title": "Student Enrolment Form with Model Binding and Validation",
+    "objective": "Build an enrolment form that binds posted values to a model and refuses invalid entries.",
+    "scope": [
+     "Create an enrolment model and bind the form to it on post",
+     "Read the same form a second time with FormCollection and compare the two approaches",
+     "Apply data annotations for required fields, email format, ranges and string length",
+     "Show validation messages next to each field and keep what the user typed"
+    ],
+    "deliverables": [
+     "Working form with server-side validation and a confirmation page",
+     "A table of the validation rules applied to each field",
+     "Screenshots of the form with errors shown and after a successful post"
+    ],
+    "sessions": [12, 14, 15, 16, 17]
+   },
+   {
+    "title": "Filters, Middleware and a Secured Section",
+    "objective": "Add a protected area to an MVC application using middleware, action filters and state management.",
+    "scope": [
+     "Add middleware that logs every request method, path and response time",
+     "Write an action filter that blocks a controller unless the session holds a signed-in user",
+     "Keep the signed-in user in session state and show their name on the layout page",
+     "Make one action asynchronous and explain where it helps"
+    ],
+    "deliverables": [
+     "MVC project with the middleware, the filter and the protected controller",
+     "The request log from a run that shows an allowed and a blocked request",
+     "A note on the state management option chosen and why"
+    ],
+    "sessions": [11, 13, 18]
+   },
+   {
+    "title": "Service Layer with Dependency Injection and Tests",
+    "objective": "Refactor an MVC application so its controllers depend on injected services rather than on concrete classes.",
+    "scope": [
+     "Extract the data access code into a service behind an interface",
+     "Register the service in the container and choose between transient, scoped and singleton lifetimes",
+     "Inject configuration values rather than hard-coding them",
+     "Write tests for the controller with a stand-in implementation of the interface"
+    ],
+    "deliverables": [
+     "Refactored solution with the interfaces, the service layer and the registrations",
+     "A test project with passing tests for at least two controller actions",
+     "A note explaining the lifetime chosen for each registered service"
+    ],
+    "sessions": [19, 20, 21, 22, 23]
+   }
+  ]
+ },
+ {
+  "domain": "Agentic AI",
+  "code": "AGAI",
+  "projects": [
+   {
+    "title": "Single-Agent Task Assistant",
+    "objective": "Build one agent that takes a goal in plain language, plans the steps and reports what it did.",
+    "scope": [
+     "Define the problem statement and the agent boundary: what it may and may not do",
+     "Lay out the agent architecture: the goal, the plan, the action loop and the stop condition, and place it against the shift from rule-based systems to autonomous agents",
+     "Write the system and task prompts and keep them in one place for revision",
+     "Build and run the agent end to end on three sample goals drawn from real use cases"
+    ],
+    "deliverables": [
+     "Working agent with its source code and prompts",
+     "An architecture diagram naming each workflow component",
+     "A run log of the three sample goals with the outcome of each"
+    ],
+    "sessions": [1, 2, 3, 4, 5, 8, 11, 16, 17]
+   },
+   {
+    "title": "Event-Driven Agent with Tool Integration",
+    "objective": "Build an agent that reacts to incoming events and calls external tools to finish its work.",
+    "scope": [
+     "Compare a step-based workflow with an event-driven one for the chosen use case",
+     "Define the events the agent listens for and the tools it may call",
+     "Integrate at least two tools and handle a tool that fails or returns nothing",
+     "Trigger the workflow with real sample events and record the result"
+    ],
+    "deliverables": [
+     "Event-driven agent with its tool integrations",
+     "An event and tool table: trigger, tool called, expected result",
+     "A written comparison of step-based and event-driven designs for this use case"
+    ],
+    "sessions": [6, 7, 16, 17]
+   },
+   {
+    "title": "Multi-Agent System with Orchestration",
+    "objective": "Build a system of several agents that divide a task between them under an orchestrator.",
+    "scope": [
+     "Design the multi-agent architecture and give each agent one responsibility",
+     "Implement the orchestrator that delegates tasks and collects the results",
+     "Decide how agents hand work to one another and what happens when one fails",
+     "Run the system on a task that no single agent could finish alone"
+    ],
+    "deliverables": [
+     "Multi-agent system source code",
+     "An architecture diagram showing the agents, the orchestrator and the delegation path",
+     "A run transcript showing the task being split and the results combined"
+    ],
+    "sessions": [13, 14, 15]
+   },
+   {
+    "title": "Context Handling for a Long Conversation",
+    "objective": "Add context management to an agent so it stays useful over a long conversation.",
+    "scope": [
+     "Measure where the agent starts losing earlier context",
+     "Apply at least two context strategies, such as summarising earlier turns and keeping key facts separately",
+     "Adjust the prompts so the retained context is actually used",
+     "Test with a conversation long enough to need the strategy"
+    ],
+    "deliverables": [
+     "Agent with context handling implemented",
+     "A before and after transcript of the same long conversation",
+     "A note on the strategies used and the limits found"
+    ],
+    "sessions": [8, 9, 16, 17]
+   },
+   {
+    "title": "Automated Workflow in n8n",
+    "objective": "Build an agentic workflow in n8n that runs on a trigger and completes a repeated task without supervision.",
+    "scope": [
+     "Write the problem statement: the task, the trigger and what a correct run looks like",
+     "Build the workflow in n8n with the AI step and the tool or service nodes it needs",
+     "Add handling for a failed step so a bad run is visible rather than silent",
+     "Run it on a schedule and collect the results of several runs"
+    ],
+    "deliverables": [
+     "Exported n8n workflow file",
+     "Screenshots of the workflow canvas and of a completed execution",
+     "A short report on the runs, including any that failed and why"
+    ],
+    "sessions": [5, 6, 7, 12, 18]
+   }
+  ]
+ },
+ {
+  "domain": "AI/ML",
+  "code": "AIML",
+  "projects": [
+   {
+    "title": "Route Finder with Search and Logical Inference",
+    "objective": "Implement search algorithms on a map, then answer questions about the result with formal logic.",
+    "scope": [
+     "Represent a city map as a graph with distances between nodes",
+     "Implement at least two search strategies, including A* with a chosen heuristic, and show it is admissible",
+     "Represent the same domain in predicate calculus and answer questions by resolution and refutation",
+     "Implement the question answering in Prolog and compare it with the search approach"
+    ],
+    "deliverables": [
+     "Source code with the graph, the search implementations and the heuristic",
+     "A results table comparing the strategies on nodes expanded and path cost",
+     "The Prolog knowledge base with worked resolution proofs for two questions"
+    ],
+    "sessions": [1, 2, 3, 4, 5, 15, 16, 17, 18, 19]
+   },
+   {
+    "title": "Neural Network Built from the Perceptron Up",
+    "objective": "Build a feedforward neural network from first principles and train it with backpropagation.",
+    "scope": [
+     "Implement a perceptron and train it on a linearly separable dataset",
+     "Extend it into a feedforward network with a hidden layer",
+     "Implement backpropagation with sigmoid and softmax output, deriving the weight updates",
+     "Replace sigmoid with ReLU in the hidden layer and report the effect on training"
+    ],
+    "deliverables": [
+     "Network implementation without using a deep learning framework for the core maths",
+     "Training curves for the sigmoid and ReLU versions",
+     "A derivation sheet for the weight update rules used"
+    ],
+    "sessions": [6, 7, 8, 9, 10, 11, 12, 13, 14]
+   },
+   {
+    "title": "Support Vector Machine Classifier with Kernels",
+    "objective": "Apply SVMs to a classification dataset and study margins, slack and kernels.",
+    "scope": [
+     "Train a hard-margin SVM on separable data and a soft-margin SVM on data with outliers",
+     "Explain the primal and dual formulation for the model trained",
+     "Apply the kernel trick with at least two kernels and compare results",
+     "Report how the slack parameter changes the decision boundary"
+    ],
+    "deliverables": [
+     "Implementation and experiment notebook or scripts",
+     "Decision boundary plots for each kernel and slack setting tried",
+     "A results table with accuracy and the number of support vectors"
+    ],
+    "sessions": [19, 20, 21, 22]
+   },
+   {
+    "title": "Sequence Labelling with Hidden Markov Models",
+    "objective": "Build an HMM that labels sequences and decode it with the Viterbi algorithm.",
+    "scope": [
+     "Define the states, observations and the transition and emission matrices for the chosen task",
+     "Implement Viterbi decoding for the most likely state sequence",
+     "Compute sequence probabilities with the forward and backward procedures",
+     "Estimate parameters from data with expectation maximisation"
+    ],
+    "deliverables": [
+     "HMM implementation with Viterbi, forward-backward and parameter estimation",
+     "Labelled output for a held-out set with an accuracy figure",
+     "A worked example tracing Viterbi through one short sequence"
+    ],
+    "sessions": [22, 23, 24]
+   },
+   {
+    "title": "Regression, Decision Trees and a Bias Audit",
+    "objective": "Build regression and tree models on one dataset, then audit them for bias.",
+    "scope": [
+     "Fit linear regression by least squares and interpret the coefficients",
+     "Fit logistic regression for the classification form of the same problem, including the multiclass case",
+     "Build a decision tree, computing entropy and information gain for the first splits by hand",
+     "Audit the models for bias against a sensitive attribute and write up the risks"
+    ],
+    "deliverables": [
+     "Model code and evaluation results for all three models",
+     "The hand-worked entropy and information gain for the root split",
+     "A bias audit note covering what was tested, what was found and what you would change"
+    ],
+    "sessions": [25, 26, 27, 28, 29, 30, 31]
+   }
+  ]
+ },
+ {
+  "domain": "AutoCAD",
+  "code": "ACAD",
+  "projects": [
+   {
+    "title": "Drawing Tools Practice Sheet",
+    "objective": "Produce a single sheet that demonstrates every primary and secondary drawing tool covered.",
+    "scope": [
+     "Set out the drawing types used in AEC and where AutoCAD fits among them",
+     "Draw a titled grid of figures using line, polyline, circle, arc, rectangle, polygon and ellipse",
+     "Apply hatch patterns to closed regions and explain the pattern chosen",
+     "Use spline, ray, xline, divide, measure, region, wipeout, donut and revision cloud at least once each",
+     "Label each figure with the tool and the command used"
+    ],
+    "deliverables": [
+     "AutoCAD drawing file of the practice sheet",
+     "PDF plot of the sheet",
+     "A command list mapping each figure to its tool"
+    ],
+    "sessions": [1, 2, 3, 4, 5, 6, 7]
+   },
+   {
+    "title": "Residential Floor Plan",
+    "objective": "Draw a complete residential floor plan using the modification tools to work efficiently.",
+    "scope": [
+     "Draw the walls, doors, windows and fixtures to a stated scale",
+     "Use move, copy, rotate, mirror, scale, trim, extend, fillet and chamfer while drawing",
+     "Use array, offset, lengthen, align, break and join to repeat and adjust elements",
+     "Check that the plan closes correctly and dimensions are consistent"
+    ],
+    "deliverables": [
+     "Floor plan drawing file",
+     "PDF plot at the stated scale",
+     "A note listing where each modification tool was used"
+    ],
+    "sessions": [8, 9, 10, 15]
+   },
+   {
+    "title": "Annotated and Layered Drawing Set",
+    "objective": "Take a floor plan and make it issue-ready with annotation, dimensions and a layer structure.",
+    "scope": [
+     "Create layers for walls, dimensions, text, furniture and grid, with colours and line types",
+     "Add text, dimensions, a table, leaders and markups at the right annotation scale",
+     "Use the layer state manager, filters and groups to control what prints",
+     "Produce a title block with drawing number, scale and date"
+    ],
+    "deliverables": [
+     "Layered drawing file with the layer list exported",
+     "PDF plot showing annotation at the correct scale",
+     "A screenshot of the layer state manager settings used"
+    ],
+    "sessions": [11, 12, 13, 14]
+   },
+   {
+    "title": "Staircase and Footing Details",
+    "objective": "Draw the section and elevation details for a staircase and a footing.",
+    "scope": [
+     "Draw the staircase in plan with tread and riser dimensions",
+     "Draw the sectional view showing the flight, landing and railing",
+     "Draw the footing detail with its reinforcement and dimensions",
+     "Produce a matching elevation and cross-reference the section marks"
+    ],
+    "deliverables": [
+     "Drawing file with the plan, section and elevation on one sheet",
+     "PDF plot of the detail sheet",
+     "A dimension schedule for the staircase"
+    ],
+    "sessions": [15, 16]
+   },
+   {
+    "title": "Block Library and 3D Component Model",
+    "objective": "Build a reusable block library and model the project components in 3D.",
+    "scope": [
+     "Create blocks with attributes for doors, windows and fixtures, and write them out for reuse",
+     "Insert the blocks into a drawing and extract the attribute data",
+     "Model the chosen components in 3D using the mesh and solid editing tools",
+     "Produce orthographic and isometric views of the model"
+    ],
+    "deliverables": [
+     "Block library files and the drawing that uses them",
+     "3D model file of the components",
+     "PDF sheet with the attribute extraction table and the model views"
+    ],
+    "sessions": [17, 18, 19, 20]
+   }
+  ]
+ },
+ {
+  "domain": "AWS",
+  "code": "AWS",
+  "projects": [
+   {
+    "title": "Account Security Baseline with IAM",
+    "objective": "Set up the identity and access baseline for an AWS account and prove least privilege works.",
+    "scope": [
+     "Create users, groups and roles for an admin, a developer and a read-only auditor",
+     "Write policies that grant only what each role needs, and apply tags",
+     "Test each role by signing in and attempting an action it should not have",
+     "Review the findings from Trusted Advisor and Inspector and act on them"
+    ],
+    "deliverables": [
+     "Exported IAM policy documents for each role",
+     "A test table: role, action attempted, expected result, actual result",
+     "A short report on the Trusted Advisor findings and what was changed"
+    ],
+    "sessions": [13, 14, 15, 16, 17, 18]
+   },
+   {
+    "title": "Scalable Web Tier on EC2",
+    "objective": "Run a web application on EC2 behind a load balancer that scales with demand.",
+    "scope": [
+     "Launch instances from a chosen family and instance type, with key pairs and security groups",
+     "Attach and snapshot EBS volumes, and note the difference from instance store",
+     "Put the instances behind an elastic load balancer across availability zones",
+     "Configure auto scaling and show the group growing and shrinking under load"
+    ],
+    "deliverables": [
+     "Architecture diagram of the web tier across availability zones",
+     "Console screenshots of the load balancer, the scaling policy and a scaling event",
+     "A note on the instance type chosen and why"
+    ],
+    "sessions": [1, 2, 3, 4, 5, 6, 7, 8, 9, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 36]
+   },
+   {
+    "title": "Storage Services and Content Store",
+    "objective": "Host and manage content across the AWS storage services, driven from the console and the CLI.",
+    "scope": [
+     "Create an S3 bucket with versioning and serve static content from it",
+     "Apply lifecycle rules to move older objects to cheaper storage classes including Glacier, and configure CORS, encryption, access points and replication",
+     "Set up an EFS file system and compare it with S3 and EBS for the workload",
+     "Drive the same operations from the AWS CLI, and use Transfer Family and Storage Gateway to move data in"
+    ],
+    "deliverables": [
+     "Bucket policy, lifecycle configuration and CORS configuration files",
+     "Screenshots showing a versioned object, a lifecycle transition and the EFS mount",
+     "A CLI script performing the uploads, with a cost note comparing the storage classes"
+    ],
+    "sessions": [10, 11, 37, 38, 39, 40, 41, 42, 43, 44]
+   },
+   {
+    "title": "Virtual Private Cloud with Peering",
+    "objective": "Design and build a VPC with public and private subnets, then peer it with a second VPC.",
+    "scope": [
+     "Create the VPC with public and private subnets across availability zones",
+     "Set up route tables, an internet gateway and security groups with network ACLs",
+     "Create a second VPC and establish peering between them",
+     "Publish the service through Route 53 and CloudFront, and prove connectivity across the peering link"
+    ],
+    "deliverables": [
+     "Network diagram with CIDR ranges, subnets and route tables",
+     "Console screenshots of the peering connection, the route entries and the DNS records",
+     "A connectivity test log showing allowed and blocked traffic"
+    ],
+    "sessions": [12, 23, 50, 51, 52, 53, 54]
+   },
+   {
+    "title": "Database Tier with Caching and Monitoring",
+    "objective": "Run a managed database with a cache in front of it and alarms that report trouble.",
+    "scope": [
+     "Launch an RDS instance and connect an application to it",
+     "Add ElastiCache with Redis in front of the read path and measure the difference",
+     "Model one access pattern in DynamoDB with an index and set its capacity",
+     "Create CloudWatch alarms, events and log groups for the tier"
+    ],
+    "deliverables": [
+     "Working database and cache setup with the connection configuration",
+     "A measurement of read latency with and without the cache",
+     "Screenshots of the CloudWatch alarms and a triggered alarm"
+    ],
+    "sessions": [33, 34, 35, 45, 46, 47, 48, 49]
+   }
+  ]
+ },
+ {
+  "domain": "Bioinformatics",
+  "code": "BIOI",
+  "projects": [
+   {
+    "title": "Linux Workstation Setup and Navigation Report",
+    "objective": "Set up a Linux working environment for analysis work and document how to move around it.",
+    "scope": [
+     "Describe the kernel, shell, file system and user model of the machine used",
+     "Create a directory tree for a project with raw data, scripts and results folders",
+     "Navigate and populate it using pwd, mkdir, cd, ls, rmdir and output redirection",
+     "Show the same operations with absolute and with relative paths"
+    ],
+    "deliverables": [
+     "A terminal transcript of the full setup",
+     "A directory tree diagram of the finished project folder",
+     "A one-page guide to the commands used, with what each does"
+    ],
+    "sessions": [2, 3, 4, 7, 8, 10, 11]
+   },
+   {
+    "title": "Data File Handling and Archiving Workflow",
+    "objective": "Manage a set of data files through copying, renaming, comparing and archiving.",
+    "scope": [
+     "Copy, move and rename files and directories, including with wildcards",
+     "Compare files with cmp and count their contents with wc",
+     "Compress and archive the dataset with tar, gzip and gunzip",
+     "Restore the archive into a new location and confirm it matches"
+    ],
+    "deliverables": [
+     "Shell transcript of the whole workflow",
+     "The archive file produced, with its size before and after compression",
+     "A note on when to use tar, gzip or both"
+    ],
+    "sessions": [5, 9, 13, 15]
+   },
+   {
+    "title": "Pattern Searching in Sequence Files with grep",
+    "objective": "Find records in biological text files using grep and regular expressions.",
+    "scope": [
+     "Search a sequence or annotation file for fixed patterns with grep options",
+     "Write regular expressions using anchors, character sets and ranges",
+     "Extract matching records into new files and count the matches",
+     "Apply the same technique to a system file such as /etc/passwd and compare"
+    ],
+    "deliverables": [
+     "A script holding every search used, with comments",
+     "The extracted result files and the match counts",
+     "A regular expression reference sheet for the patterns written"
+    ],
+    "sessions": [16, 17, 18]
+   },
+   {
+    "title": "Permissions and Process Management on a Shared Server",
+    "objective": "Set up safe file access and monitor running work on a machine shared by several analysts.",
+    "scope": [
+     "Set file and directory permissions with chmod in both symbolic and numeric modes",
+     "Change ownership with chown for files handed between users",
+     "List, monitor and stop processes with ps, top and kill",
+     "Document who can read, write and execute each part of the project tree"
+    ],
+    "deliverables": [
+     "A permission map of the project tree with the reason for each setting",
+     "Terminal transcript showing a permission denial before and access after",
+     "A process monitoring log from a run of a long job"
+    ],
+    "sessions": [14, 19, 20]
+   },
+   {
+    "title": "Shell Script Pipeline with Housekeeping Checks",
+    "objective": "Automate a repeated analysis chore with a shell script that also checks the machine it runs on.",
+    "scope": [
+     "Write a shell script that runs the chore and branches with if-else on the result",
+     "Add disk usage and file searching checks with df and find before the work starts",
+     "Install any package the script needs and record the commands used",
+     "Copy the results to another machine with scp and verify the transfer"
+    ],
+    "deliverables": [
+     "The shell script, commented and executable",
+     "A run log showing both the success and the failure branch",
+     "A note on the networking commands used to reach the second machine"
+    ],
+    "sessions": [6, 12, 19, 21, 22]
+   }
+  ]
+ },
+ {
+  "domain": "Blockchain",
+  "code": "BLKC",
+  "projects": [
+   {
+    "title": "Blockchain Built in Python",
+    "objective": "Build a working blockchain from first principles and mine blocks against a difficulty target.",
+    "scope": [
+     "Implement SHA-256 hashing and chain blocks so that tampering breaks the chain",
+     "Implement proof of work with an adjustable difficulty",
+     "Mine a series of blocks and show how difficulty changes the time taken",
+     "Relate each part back to the Bitcoin whitepaper: timestamp server, proof of work, mining"
+    ],
+    "deliverables": [
+     "Python implementation of the blockchain with mining",
+     "A demonstration that altering an early block invalidates every later block",
+     "A short write-up mapping the code to the whitepaper sections"
+    ],
+    "sessions": [2, 3, 4]
+   },
+   {
+    "title": "User Profile Smart Contract in Solidity",
+    "objective": "Write, test and extend a Solidity contract that stores user profiles on chain.",
+    "scope": [
+     "Define structs and mappings for the profile data and write the setter and getter functions",
+     "Add modifiers for owner-only actions and emit events on every change",
+     "Add a constructor that records the owner, and extend the storage contract",
+     "Deploy and test every function in Remix, including the failure cases"
+    ],
+    "deliverables": [
+     "Solidity contract source",
+     "Remix transaction screenshots for each function, including a rejected call",
+     "A note on what the EVM does with each storage write"
+    ],
+    "sessions": [6, 7, 8]
+   },
+   {
+    "title": "ERC-20 Token with Access Control",
+    "objective": "Create and deploy an ERC-20 token with controlled minting using OpenZeppelin and Hardhat.",
+    "scope": [
+     "Create the token contract from the OpenZeppelin ERC-20 base with AccessControl",
+     "Restrict minting to a role and test that other accounts are refused",
+     "Set up the Hardhat project with network configuration and an RPC provider",
+     "Deploy to a testnet and verify the contract"
+    ],
+    "deliverables": [
+     "Hardhat project with the contract and deployment script",
+     "The deployed contract address with a block explorer link",
+     "A test report covering a successful mint and a refused mint"
+    ],
+    "sessions": [11, 12]
+   },
+   {
+    "title": "NFT Collection and Minting Site",
+    "objective": "Build an ERC-721 collection and a page that mints from it.",
+    "scope": [
+     "Write the ERC-721 contract with OpenZeppelin and handle transfers safely",
+     "Deploy it to a testnet with Hardhat and verify it on the explorer",
+     "Build a minting page that connects a wallet and calls the mint function",
+     "Mint several tokens and show the transfers between accounts"
+    ],
+    "deliverables": [
+     "Contract source and the minting site code",
+     "Explorer links to the deployed contract and to at least three mint transactions",
+     "Screenshots of the minting flow from wallet connection to confirmation"
+    ],
+    "sessions": [13, 14]
+   },
+   {
+    "title": "Contract Architecture and Wallet Integration Study",
+    "objective": "Design a multi-contract architecture and study how a live protocol is put together.",
+    "scope": [
+     "Design a contract set using inheritance and interfaces, with each contract given one job",
+     "Read a published protocol on GitHub and write up how its contracts fit together",
+     "Set up a wallet with a custom network and interact with a deployed contract",
+     "Record the industry context: who uses this and for what"
+    ],
+    "deliverables": [
+     "An architecture document with a contract diagram and the interfaces",
+     "A written review of the protocol studied",
+     "Screenshots of the wallet configured on a custom network and a completed interaction"
+    ],
+    "sessions": [1, 9, 10]
+   }
+  ]
+ },
+ {
+  "domain": "Business Analytics",
+  "code": "BSAN",
+  "projects": [
+   {
+    "title": "Descriptive Analytics Dashboard",
+    "objective": "Summarise a business dataset with descriptive statistics and present it as a dashboard.",
+    "scope": [
+     "Load the dataset in Python and establish the data types of every field",
+     "Compute descriptive statistics for the key measures and explain what they show",
+     "Design the dashboard layout before building it, deciding what each panel answers",
+     "Build the dashboard and write the commentary a manager would read"
+    ],
+    "deliverables": [
+     "The analysis code with its outputs",
+     "The dashboard file or screenshots",
+     "A one-page commentary on what the business should notice"
+    ],
+    "sessions": [1, 2, 3]
+   },
+   {
+    "title": "Business Intelligence Architecture and OLAP Design",
+    "objective": "Design the reporting architecture for a business and model its analytical queries.",
+    "scope": [
+     "Draw the BI architecture from source systems through to the reporting layer",
+     "Explain which parts are OLTP and which are OLAP and why they are kept apart",
+     "Design the cube: dimensions, measures and hierarchies",
+     "Write out the slice, dice, roll-up and drill-down operations the business needs"
+    ],
+    "deliverables": [
+     "Architecture diagram with each component labelled",
+     "Cube design document with the dimensions and measures",
+     "A table of the OLAP operations with the business question each one answers"
+    ],
+    "sessions": [4, 5]
+   },
+   {
+    "title": "Predictive Model for a Business Outcome",
+    "objective": "Predict a business outcome with regression and classification, and explain the model.",
+    "scope": [
+     "Frame the business question and choose the target variable",
+     "Apply data mining techniques to prepare the dataset",
+     "Fit a regression model and a decision tree classifier, and compare them",
+     "Explain the model to a non-technical reader, including its limits"
+    ],
+    "deliverables": [
+     "Model code with evaluation results for both models",
+     "A comparison table of the two approaches",
+     "A plain-language explanation of the model for a business audience"
+    ],
+    "sessions": [6, 7, 8, 9]
+   },
+   {
+    "title": "Customer Segmentation for a Campaign",
+    "objective": "Segment customers with clustering and design a marketing campaign for each segment.",
+    "scope": [
+     "Prepare the customer dataset and choose the clustering features",
+     "Run the clustering and decide how many segments to keep, with a reason",
+     "Describe each segment in business terms",
+     "Design a campaign per segment and state how its success would be measured"
+    ],
+    "deliverables": [
+     "Clustering code and the segment profiles",
+     "A segment summary table with size, characteristics and value",
+     "A campaign plan per segment with the metrics to track"
+    ],
+    "sessions": [10, 13]
+   },
+   {
+    "title": "Forecasting and Optimisation for an Operating Function",
+    "objective": "Forecast demand for one business function and recommend an optimised plan.",
+    "scope": [
+     "Build a time series forecast and explain the method chosen",
+     "Apply a prescriptive technique to turn the forecast into a recommended plan",
+     "Work the analysis through for one function: finance, HR, supply chain or operations",
+     "Set out where big data and AI would extend the work"
+    ],
+    "deliverables": [
+     "Forecast model with its accuracy measures",
+     "The optimisation working and the recommended plan",
+     "A closing note on the next steps a larger data platform would allow"
+    ],
+    "sessions": [11, 12, 14, 15, 16, 17]
+   }
+  ]
+ },
+ {
+  "domain": "Clinical SAS",
+  "code": "CSAS",
+  "projects": [
+   {
+    "title": "Base SAS Data Preparation with Character Functions",
+    "objective": "Prepare a raw clinical dataset using SAS character functions and the right data types.",
+    "scope": [
+     "Read the raw dataset into SAS and inspect its structure",
+     "Split and extract fields with SUBSTR and SCAN on domain examples",
+     "Apply numeric, integer and logical data types correctly across the derived fields",
+     "Use macro variables so the program runs for more than one input dataset"
+    ],
+    "deliverables": [
+     "SAS program with comments on each derivation",
+     "The prepared dataset and the SAS log showing a clean run",
+     "A note on the macro variable scope used and why"
+    ],
+    "sessions": [3, 4, 15, 16, 17]
+   },
+   {
+    "title": "SDTM Demographics Domain Build",
+    "objective": "Build a compliant SDTM DM domain from raw study data.",
+    "scope": [
+     "Map the raw subject data to the DM domain variables",
+     "Handle the date and time variables, including partial dates",
+     "Apply the relative timing variables correctly",
+     "Run checks for missing required variables and duplicate subjects"
+    ],
+    "deliverables": [
+     "SAS program that produces the DM dataset",
+     "The DM dataset with a variable-level specification",
+     "A compliance check report with the issues found and fixed"
+    ],
+    "sessions": [5, 6, 10]
+   },
+   {
+    "title": "Trial Design and Exposure Domains",
+    "objective": "Build the trial design domains and the exposure domain for a study.",
+    "scope": [
+     "Build the TI, TA, TE and TV trial design domains from the protocol",
+     "Build the SE domain for subject elements",
+     "Build the exposure domain and state the EX and EC difference for this study",
+     "Cross-check that the subject elements agree with the trial design"
+    ],
+    "deliverables": [
+     "SAS programs for each domain built",
+     "The resulting datasets with their specifications",
+     "A note explaining the EX and EC choice for this study"
+    ],
+    "sessions": [7, 8, 9]
+   },
+   {
+    "title": "Treatment-Emergent Adverse Event Flag",
+    "objective": "Derive the TRTEMFL flag through SDTM and ADaM and report on it.",
+    "scope": [
+     "Define treatment-emergent for the study and write the derivation rules",
+     "Implement the flag in SAS across the SDTM and ADaM datasets",
+     "Produce a table of adverse events split by treatment-emergent status",
+     "Validate the flag against a set of hand-checked subjects"
+    ],
+    "deliverables": [
+     "SAS code for the derivation and the output table",
+     "The derivation specification document",
+     "A validation log listing the hand-checked subjects and the results"
+    ],
+    "sessions": [11, 12]
+   },
+   {
+    "title": "R Analysis Mini Project with dplyr",
+    "objective": "Repeat a clinical data task in R and compare the experience with SAS.",
+    "scope": [
+     "Set up R and RStudio and read the dataset in",
+     "Transform and summarise the data with dplyr in the tidyverse",
+     "Use loops and if-else control structures where the task needs them",
+     "Compare R, SAS and Python for this task on readability, speed and suitability"
+    ],
+    "deliverables": [
+     "R script or notebook with the analysis",
+     "The summary outputs produced",
+     "A comparison write-up of R, SAS and Python for clinical work"
+    ],
+    "sessions": [2, 13, 14, 18, 19]
+   }
+  ]
+ },
+ {
+  "domain": "Cyber Security",
+  "code": "CSEC",
+  "projects": [
+   {
+    "title": "Network Analysis and Encryption",
+    "objective": "Analyse traffic on a test network and protect it with encryption.",
+    "scope": [
+     "Capture and analyse traffic on a test network and identify the protocols in use",
+     "Find data travelling without protection and record where",
+     "Apply encryption to that traffic and capture it again",
+     "Report the difference between the two captures"
+    ],
+    "deliverables": [
+     "Capture files from before and after, with the analysis notes",
+     "A findings report listing the exposed data found",
+     "The encryption configuration applied"
+    ],
+    "sessions": [6]
+   },
+   {
+    "title": "Malware Analysis Report",
+    "objective": "Analyse a malware sample in a contained environment and describe how it behaves.",
+    "scope": [
+     "Set up an isolated analysis environment, with the isolation documented",
+     "Record what the sample does: files touched, processes started, network attempted",
+     "Identify the indicators another analyst could use to detect it",
+     "Recommend the controls that would have stopped it"
+    ],
+    "deliverables": [
+     "Analysis report with the behaviour timeline",
+     "A list of indicators of compromise",
+     "A note on the isolation measures used during analysis"
+    ],
+    "sessions": [7]
+   },
+   {
+    "title": "Firewall and Intrusion Prevention Deployment",
+    "objective": "Protect a test network with a firewall and an intrusion prevention system.",
+    "scope": [
+     "Design the rule set from a stated access policy, with access control and authentication in mind",
+     "Deploy the firewall and apply the rules",
+     "Deploy an IPS and tune it against test traffic",
+     "Test with traffic that should pass and traffic that should be blocked"
+    ],
+    "deliverables": [
+     "The firewall rule set and the IPS configuration",
+     "A test table: traffic sent, expected result, actual result",
+     "A note on the false positives found and how they were tuned out"
+    ],
+    "sessions": [8, 9, 10]
+   },
+   {
+    "title": "Application, Cloud and Mobile Security Assessment",
+    "objective": "Assess a web application, its cloud environment and its mobile access for weaknesses.",
+    "scope": [
+     "Test the web application for common vulnerabilities and record each finding",
+     "Review the cloud and virtualisation configuration against security measures taught",
+     "Review mobile device access and management for the same service",
+     "Rate every finding by severity and recommend a fix"
+    ],
+    "deliverables": [
+     "Assessment report with findings, severity and evidence",
+     "The hardening changes applied to the cloud environment",
+     "A mobile device management recommendation"
+    ],
+    "sessions": [11, 12, 13, 14]
+   },
+   {
+    "title": "Cryptography, Incident Response and Compliance Pack",
+    "objective": "Protect data with cryptography and prepare the organisation to respond and comply.",
+    "scope": [
+     "Implement encryption and digital signatures for a chosen data flow",
+     "Write an incident response plan with roles, stages and contacts",
+     "Run a tabletop exercise of one incident against the plan",
+     "Check the organisation against the applicable regulations and list the gaps, including social engineering and phishing defences"
+    ],
+    "deliverables": [
+     "The cryptography implementation with a verification of a signature",
+     "The incident response plan document",
+     "A compliance gap list and the tabletop exercise notes"
+    ],
+    "sessions": [15, 16, 17, 18, 19, 20]
+   }
+  ]
+ },
+ {
+  "domain": "Data Analytics",
+  "code": "DANL",
+  "projects": [
+   {
+    "title": "Excel Analysis Workbook",
+    "objective": "Turn a raw business dataset into an Excel workbook that answers a set of questions.",
+    "scope": [
+     "Clean the data with text functions and lookup functions",
+     "Summarise it with pivot tables, conditional statements and maths functions",
+     "Add charts and slicers so a reader can filter the view",
+     "Build a dashboard sheet that answers the stated questions"
+    ],
+    "deliverables": [
+     "The Excel workbook with the raw, working and dashboard sheets",
+     "A list of the formulas used and what each one does",
+     "A short written answer to each question the dashboard addresses"
+    ],
+    "sessions": [11, 12, 13, 17, 18]
+   },
+   {
+    "title": "Statistical Analysis in Python",
+    "objective": "Analyse a dataset in Python with correlation, regression and hypothesis testing.",
+    "scope": [
+     "Load and explore the dataset using Python building blocks, loops and string handling",
+     "Handle missing values with an imputation technique and justify the choice",
+     "Measure correlation and fit a regression, and plot a scatter diagram of the relationship",
+     "State a hypothesis, test it and report the result with the sampling assumptions"
+    ],
+    "deliverables": [
+     "Python notebook or scripts with the full analysis",
+     "The scatter diagram and the regression output",
+     "A written conclusion for the hypothesis test, including whether it was rejected"
+    ],
+    "sessions": [3, 4, 5, 6, 7]
+   },
+   {
+    "title": "Tableau Dashboard and Data Story",
+    "objective": "Build a Tableau dashboard and turn it into a story that leads a reader to a conclusion.",
+    "scope": [
+     "Connect to at least two file formats and blend or join them",
+     "Build several chart types with data labels, and say what each chart is for",
+     "Assemble and format a dashboard with sorting and filtering",
+     "Create a story that walks through the findings in order"
+    ],
+    "deliverables": [
+     "Tableau workbook with the dashboard and the story",
+     "Screenshots of each story point",
+     "A note on the join or blend used and why"
+    ],
+    "sessions": [14, 15, 16, 19, 20, 23]
+   },
+   {
+    "title": "SQL Analysis of a Business Database",
+    "objective": "Answer business questions directly in SQL, including with window functions.",
+    "scope": [
+     "Write queries using joins and aggregation to answer the stated questions",
+     "Use subqueries and temporary tables where they make the query clearer",
+     "Clean inconsistent data in SQL before analysing it",
+     "Apply window functions for running totals, rankings or period comparisons"
+    ],
+    "deliverables": [
+     "A SQL file with every query, commented with the question it answers",
+     "The result set for each query",
+     "A note on where a window function replaced a more complex approach"
+    ],
+    "sessions": [21, 22]
+   },
+   {
+    "title": "Analytics Capability and Ethics Review",
+    "objective": "Review how an organisation uses analytics and set out what it should do next.",
+    "scope": [
+     "Describe where the organisation stands on descriptive, diagnostic, predictive and prescriptive analytics",
+     "Identify the benefits available from moving further along that path",
+     "Review how personal data is handled against privacy and ethics expectations",
+     "Map the roles and skills needed, drawing on the careers covered in the course"
+    ],
+    "deliverables": [
+     "Capability review document with the current and target state",
+     "A privacy and ethics checklist with the gaps found",
+     "A recommended roadmap with roles to hire or train"
+    ],
+    "sessions": [1, 2, 8, 9, 10]
+   }
+  ]
+ },
+ {
+  "domain": "Data Engineering",
+  "code": "DENG",
+  "projects": [
+   {
+    "title": "Cloud Storage Data Lake",
+    "objective": "Build a data lake on Cloud Storage with controlled access and managed object lifecycles.",
+    "scope": [
+     "Design the bucket and folder structure for raw, processed and curated zones",
+     "Load data from a URL, from a local machine and between buckets with transfer jobs",
+     "Apply object lifecycle management to move or delete ageing data",
+     "Secure the lake with CMEK encryption and signed URLs for external access"
+    ],
+    "deliverables": [
+     "The bucket structure with its configuration exported",
+     "Transfer job definitions and their run history",
+     "A security note covering the encryption keys and the signed URL policy"
+    ],
+    "sessions": [4, 5, 6, 7, 8, 9, 10]
+   },
+   {
+    "title": "BigQuery Warehouse Model",
+    "objective": "Model a warehouse in BigQuery and query it across sources.",
+    "scope": [
+     "Apply data modelling concepts to design the tables for the chosen subject area",
+     "Load and query JSON data with the JSON data type",
+     "Define primary and foreign keys and explain what BigQuery does with them",
+     "Run federated queries against Cloud SQL and compare with loading the data in"
+    ],
+    "deliverables": [
+     "The data model diagram and the table definitions",
+     "The query set with results",
+     "A comparison note on federated queries against loaded data"
+    ],
+    "sessions": [11, 13, 14, 15]
+   },
+   {
+    "title": "Batch Pipeline into BigQuery",
+    "objective": "Build a pipeline that moves data from storage into BigQuery on a schedule.",
+    "scope": [
+     "Extract from Cloud Storage into BigQuery with Dataflow and Python",
+     "Load JSON from storage using Cloud Composer, orchestrated as a DAG",
+     "Build the transformation layer with Dataform",
+     "Load one dataset into Cloud Spanner and note when that is the better target"
+    ],
+    "deliverables": [
+     "Pipeline code and the Composer DAG",
+     "Screenshots of a successful scheduled run",
+     "A note on choosing between BigQuery and Spanner for this data"
+    ],
+    "sessions": [12, 16, 17, 18, 19]
+   },
+   {
+    "title": "Azure Synapse Analytics Workspace",
+    "objective": "Build an analytics workspace in Azure Synapse with ingestion, Spark and a data lake.",
+    "scope": [
+     "Set up the workspace and explain its architecture and SQL pool options",
+     "Build data integration pipelines to bring in the source data",
+     "Process data with Spark pools and notebooks",
+     "Query the data lake with serverless SQL pools"
+    ],
+    "deliverables": [
+     "The Synapse workspace with its pipelines and notebooks exported",
+     "A pipeline run history showing successful loads",
+     "An architecture diagram of the workspace"
+    ],
+    "sessions": [20, 21, 22, 23, 24, 25]
+   },
+   {
+    "title": "Platform Governance, Cost and Performance Review",
+    "objective": "Review a data platform for access control, cost, performance and monitoring.",
+    "scope": [
+     "Review identity, service accounts and access control across the platform",
+     "Analyse the billing data and identify what drives the cost",
+     "Tune at least two slow workloads and measure the improvement",
+     "Set up monitoring and management so problems surface on their own"
+    ],
+    "deliverables": [
+     "Access review with the changes made",
+     "A cost report with the optimisation recommendations",
+     "Before and after figures for the tuned workloads"
+    ],
+    "sessions": [1, 2, 3, 26, 27, 28, 29]
+   }
+  ]
+ },
+ {
+  "domain": "Data Science",
+  "code": "DSCI",
+  "projects": [
+   {
+    "title": "Data Cleaning and Exploratory Analysis",
+    "objective": "Take a raw dataset from collection through to an analysis-ready state and explore it.",
+    "scope": [
+     "Collect the data and record its source and format",
+     "Clean it with Python and Pandas, handling missing values and inconsistencies",
+     "Explore it with descriptive statistics, visualisation and correlation analysis",
+     "Prepare the features with scaling and encoding for later modelling"
+    ],
+    "deliverables": [
+     "Cleaning and exploration notebook",
+     "A data quality report on what was wrong and what was done",
+     "The prepared dataset with a data dictionary"
+    ],
+    "sessions": [1, 2, 3, 4, 5, 7]
+   },
+   {
+    "title": "Supervised Learning Model Comparison",
+    "objective": "Predict an outcome with several supervised models and pick one with evidence.",
+    "scope": [
+     "Fit simple and multiple linear regression for the continuous form of the problem",
+     "Fit logistic regression and K-Nearest Neighbors for the classification form",
+     "Fit a decision tree and a random forest, and explain bagging and boosting",
+     "Evaluate all the models on the same split and recommend one"
+    ],
+    "deliverables": [
+     "Modelling notebook using scikit-learn",
+     "An evaluation table with the metrics for every model",
+     "A recommendation with the reasoning, including Gini or information gain for the tree"
+    ],
+    "sessions": [6, 8, 9, 10, 11, 12]
+   },
+   {
+    "title": "Customer Segments with Clustering and Dimensionality Reduction",
+    "objective": "Find structure in unlabelled data using clustering and reduce it for visualisation.",
+    "scope": [
+     "Apply K-Means clustering and choose the number of clusters with a stated method",
+     "Profile each cluster in the language of the problem domain",
+     "Reduce the dimensions with PCA and report the variance explained",
+     "Visualise the clusters with t-SNE and compare it with the PCA view"
+    ],
+    "deliverables": [
+     "Clustering notebook with the cluster profiles",
+     "PCA and t-SNE plots of the clusters",
+     "A note on how many clusters were kept and why"
+    ],
+    "sessions": [13, 14]
+   },
+   {
+    "title": "Text Classification with Natural Language Processing",
+    "objective": "Classify text documents and judge their sentiment.",
+    "scope": [
+     "Preprocess the text with tokenisation, stemming and lemmatisation",
+     "Extract features with a bag-of-words model",
+     "Train a Naive Bayes classifier and evaluate it",
+     "Run a sentiment analysis over the same corpus and compare the results"
+    ],
+    "deliverables": [
+     "NLP notebook with preprocessing, training and evaluation",
+     "A confusion matrix and the accuracy figures",
+     "Example predictions, including ones the model gets wrong"
+    ],
+    "sessions": [15, 16, 17, 18]
+   },
+   {
+    "title": "Neural Networks for Images and Sequences",
+    "objective": "Build neural networks in TensorFlow for an image task and a time series task.",
+    "scope": [
+     "Build a feedforward network and explain the perceptron it is built from",
+     "Build a CNN with convolutional and pooling layers for the image task",
+     "Build an RNN using LSTM or GRU for the sequence task",
+     "Forecast the series with moving average and exponential smoothing, and compare with the RNN"
+    ],
+    "deliverables": [
+     "TensorFlow notebooks for the image and sequence models",
+     "Training curves and test metrics for each model",
+     "A comparison of the statistical forecast against the RNN, with trend and seasonality discussed"
+    ],
+    "sessions": [19, 20, 21, 22, 23, 24, 25, 26]
+   }
+  ]
+ },
+ {
+  "domain": "Data Structures",
+  "code": "DSTR",
+  "projects": [
+   {
+    "title": "Array Operations Library with Complexity Analysis",
+    "objective": "Implement core array operations and state the time and space complexity of each.",
+    "scope": [
+     "Implement insertion, traversal, sum, maximum, count and concatenation over arrays",
+     "Explain how the array is laid out in memory and what that costs each operation",
+     "State the Big-O time and space complexity of every method, applying the rules taught",
+     "Implement binary search and compare it with a linear scan by measurement"
+    ],
+    "deliverables": [
+     "The library source with a test for every operation",
+     "A complexity table covering each operation",
+     "Measured timings comparing binary search with linear search as input grows"
+    ],
+    "sessions": [1, 2, 3, 10, 11, 12, 13]
+   },
+   {
+    "title": "Hash-Based Problem Set",
+    "objective": "Solve a set of classic problems with hashing and show why it beats brute force.",
+    "scope": [
+     "Solve Contains Duplicate by brute force, by sorting and with a HashSet",
+     "Solve Two Sum by brute force and with a HashMap",
+     "Solve Valid Anagram using frequency counting",
+     "Compare the approaches by complexity and by measured runtime"
+    ],
+    "deliverables": [
+     "Solutions for each problem with every approach implemented",
+     "A comparison table of complexity and measured runtime",
+     "A short note on when hashing is not the right answer"
+    ],
+    "sessions": [4, 5, 6, 7, 9]
+   },
+   {
+    "title": "Two Pointer and Sliding Window Problem Set",
+    "objective": "Solve array and string problems with two pointers and sliding windows.",
+    "scope": [
+     "Solve Move Zeroes and Reverse Array with two pointers",
+     "Solve Maximum Subarray with Kadane's algorithm and Remove Duplicates from a sorted array",
+     "Solve Best Time to Buy and Sell Stock and Valid Palindrome",
+     "Solve Longest Substring Without Repeating Characters and Container With Most Water"
+    ],
+    "deliverables": [
+     "Solutions with tests for each problem",
+     "A complexity note for every solution",
+     "A written walkthrough of the sliding window on one example input"
+    ],
+    "sessions": [8, 17, 22, 23, 24, 25, 26]
+   },
+   {
+    "title": "Pattern Printing Suite",
+    "objective": "Build a program that prints the full range of patterns covered in the course.",
+    "scope": [
+     "Print star, number and alphabet patterns, including triangles",
+     "Print pyramids, diamonds and hollow shapes",
+     "Print Floyd's triangle and Pascal's triangle with the maths behind each",
+     "Print butterfly, X, hourglass, diagonal, zigzag and matrix patterns"
+    ],
+    "deliverables": [
+     "A single program with a menu for every pattern",
+     "Sample output for each pattern at two different sizes",
+     "A note on the loop logic behind three of the harder patterns"
+    ],
+    "sessions": [14, 15, 16, 18, 19, 20]
+   },
+   {
+    "title": "Recursion and Object-Oriented Problem Solving",
+    "objective": "Solve problems recursively and structure the solution with objects.",
+    "scope": [
+     "Implement the number logic problems recursively and trace one call stack by hand",
+     "Convert a recursive solution to an iterative one and compare them",
+     "Organise the solutions into classes with clear responsibilities",
+     "Sketch a system design for a service that would expose these operations"
+    ],
+    "deliverables": [
+     "The recursive and iterative implementations with tests",
+     "A hand-drawn call stack trace for one input",
+     "A one-page system design sketch for the service"
+    ],
+    "sessions": [21, 26]
+   }
+  ]
+ },
+ {
+  "domain": "DevOps",
+  "code": "DOPS",
+  "projects": [
+   {
+    "title": "Linux Server and Git Workflow",
+    "objective": "Set up a working server and run a complete Git branching workflow on it.",
+    "scope": [
+     "Work on a Linux server with file, VIM and grep filtering commands",
+     "Set up a Git repository and push it to GitHub from the server",
+     "Practise restore, merge, rebase and stash on real branches",
+     "Create a merge conflict on purpose and resolve it, recording the steps"
+    ],
+    "deliverables": [
+     "The repository with a branch history showing merge, rebase and stash",
+     "A terminal transcript of the conflict and its resolution",
+     "A command reference sheet for the Linux and Git commands used"
+    ],
+    "sessions": [4, 5, 6, 7, 8, 9, 10, 11, 12]
+   },
+   {
+    "title": "Jenkins Continuous Integration Pipeline",
+    "objective": "Build a Jenkins pipeline that builds, tests and deploys an application.",
+    "scope": [
+     "Build the application with Maven and run it from Jenkins",
+     "Write a declarative pipeline with variables and post-build actions",
+     "Schedule a job with a cron trigger and distribute work to a slave node",
+     "Set up role-based access control for the Jenkins instance"
+    ],
+    "deliverables": [
+     "The Jenkinsfile and the Maven configuration",
+     "Screenshots of a successful pipeline run and of the master and slave setup",
+     "A note on the access control roles configured"
+    ],
+    "sessions": [13, 14, 15, 16, 17, 18, 19, 20]
+   },
+   {
+    "title": "Configuration Management with Ansible",
+    "objective": "Automate server configuration with Ansible playbooks.",
+    "scope": [
+     "Write playbooks using the common modules, with an inventory of hosts",
+     "Use conditions so a play runs only where it should",
+     "Compare the shell, command and raw modules and pick correctly for each task",
+     "Deploy a full LAMP stack to a fresh server with one playbook"
+    ],
+    "deliverables": [
+     "The playbooks and inventory files",
+     "A run log showing the LAMP stack deployed to a clean machine",
+     "A note on where conditions were needed and why"
+    ],
+    "sessions": [21, 22, 23, 24, 25]
+   },
+   {
+    "title": "Containerised Application with Kubernetes",
+    "objective": "Containerise an application and run it on a Kubernetes cluster with monitoring.",
+    "scope": [
+     "Write the Dockerfile and run the application with volumes and Docker Compose",
+     "Run it as a Swarm service, then manage images and networks with Portainer and a registry",
+     "Deploy to Kubernetes, setting up the cluster with Minikube and with Kops",
+     "Add Prometheus monitoring and show it collecting metrics from the cluster"
+    ],
+    "deliverables": [
+     "Dockerfile, Compose file and Kubernetes manifests",
+     "Screenshots of the running cluster and the Prometheus dashboard",
+     "A note on OS-level virtualisation and how it differs from virtual machines"
+    ],
+    "sessions": [26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]
+   },
+   {
+    "title": "Infrastructure as Code with Terraform on AWS",
+    "objective": "Provision AWS infrastructure with Terraform and deploy to it repeatably.",
+    "scope": [
+     "Set out the target software architecture and how it will be implemented on the infrastructure",
+     "Write Terraform for the EC2 instances, load balancer, EBS volumes, S3 buckets, IAM and VPC",
+     "Use variables, outputs, locals, workspaces, loops and dynamic blocks",
+     "Keep state in an S3 remote backend with locking",
+     "Apply a deployment strategy and show the infrastructure rebuilt from scratch"
+    ],
+    "deliverables": [
+     "The Terraform configuration with its module structure",
+     "Plan and apply output for a full build from an empty account",
+     "A note on the deployment strategy and the lifecycle rules used"
+    ],
+    "sessions": [1, 2, 3, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+   }
+  ]
+ },
+ {
+  "domain": "Digital Marketing",
+  "code": "DMKT",
+  "projects": [
+   {
+    "title": "Brand and Segmentation Plan",
+    "objective": "Define the market segments for a business and build the brand that speaks to them.",
+    "scope": [
+     "Segment the market and choose the segment to target, with the reasoning",
+     "Work the four Ps for that segment: product, price, place and promotion",
+     "Define the brand: its promise, personality, voice and visual elements",
+     "Set out how the brand will be applied consistently across channels"
+    ],
+    "deliverables": [
+     "Segmentation analysis with the chosen target segment",
+     "A brand guide covering the core elements",
+     "A marketing mix table for the target segment"
+    ],
+    "sessions": [1, 2, 3, 4, 5]
+   },
+   {
+    "title": "Search Engine Optimisation Strategy",
+    "objective": "Research keywords for a website and plan the optimisation work.",
+    "scope": [
+     "Run keyword research for the business and build the keyword list",
+     "Classify the keywords by length and by intent, and pick the targets",
+     "Audit the site against on-page and off-page SEO factors",
+     "Write the optimisation plan with the pages to change and the order to do it"
+    ],
+    "deliverables": [
+     "Keyword research sheet with volumes and classification",
+     "An SEO audit of the current site",
+     "An optimisation plan with the expected effect of each change"
+    ],
+    "sessions": [6, 7, 8]
+   },
+   {
+    "title": "Google Ads Campaign",
+    "objective": "Plan and set up a Google Ads campaign with a measurement plan.",
+    "scope": [
+     "Use Keyword Planner to size the opportunity and choose the keywords",
+     "Build the campaign and ad group structure with match types",
+     "Write the ads and set the budget and bidding approach",
+     "Define how the campaign will be measured with marketing analytics"
+    ],
+    "deliverables": [
+     "Campaign structure document with keywords, ad groups and budgets",
+     "The ad copy with its variations",
+     "A measurement plan naming the metrics and targets"
+    ],
+    "sessions": [9, 10, 11]
+   },
+   {
+    "title": "Social Media Plan with Awareness Ads",
+    "objective": "Build the organic and paid social plan for a business.",
+    "scope": [
+     "Optimise the business profiles across the chosen platforms",
+     "Build a content calendar for a month of organic posting",
+     "Set up an awareness campaign in Ads Manager with its audiences",
+     "State the targets and how the results will be reported"
+    ],
+    "deliverables": [
+     "Social media plan with the content calendar",
+     "Ads Manager campaign setup with screenshots of the audience and placements",
+     "A reporting template for the campaign metrics"
+    ],
+    "sessions": [12, 13, 14, 15]
+   },
+   {
+    "title": "Email and Affiliate Programme",
+    "objective": "Design an email programme and an affiliate channel for a business.",
+    "scope": [
+     "Design the email programme: list building, segments and the sending calendar",
+     "Set up the campaign in an email service provider and write the emails",
+     "Design the affiliate programme: partner types, commission and tracking",
+     "Define the metrics for both channels and how they would be reviewed"
+    ],
+    "deliverables": [
+     "The email campaign built in an ESP, with screenshots",
+     "The affiliate programme document with commission structure",
+     "A metrics sheet covering both channels"
+    ],
+    "sessions": [11, 16, 17, 18]
+   }
+  ]
+ },
+ {
+  "domain": "Embedded Systems",
+  "code": "EMBD",
+  "projects": [
+   {
+    "title": "LED and Push-Button Control with Debouncing",
+    "objective": "Build the first embedded circuit: control an LED from a push button, debounced in software.",
+    "scope": [
+     "Set up the development environment and flash a blinking LED program",
+     "Wire a push button and read its state",
+     "Implement a debounce algorithm and show the difference against an undebounced read",
+     "Describe where this sits in the definition of an embedded system"
+    ],
+    "deliverables": [
+     "Circuit diagram and firmware source",
+     "A video or photo series of the working circuit",
+     "Test evidence showing bounce before and clean switching after"
+    ],
+    "sessions": [1, 2, 4, 6]
+   },
+   {
+    "title": "Serial Communication Link to a PC",
+    "objective": "Send sensor or status data from the microcontroller to a computer over a serial link.",
+    "scope": [
+     "Configure the serial protocol: baud rate, framing and flow control",
+     "Send data from the microcontroller and display it on the PC",
+     "Describe the memory types on the board and where the program and data live",
+     "Handle a disconnected or noisy link without hanging the device"
+    ],
+    "deliverables": [
+     "Firmware and the PC-side reader script",
+     "A capture of the serial output",
+     "A memory map note for the board used"
+    ],
+    "sessions": [5, 7, 8]
+   },
+   {
+    "title": "Sensor Monitor with Interrupts and Timers",
+    "objective": "Read temperature and IR sensors using interrupts and timers rather than busy loops.",
+    "scope": [
+     "Interface the temperature sensor and read its data",
+     "Interface the IR sensor and act on its detection",
+     "Use an interrupt for the event-driven input and a timer for periodic sampling",
+     "Explain the interrupt handling mechanism and the types of interrupt used"
+    ],
+    "deliverables": [
+     "Circuit diagram and firmware for both sensors",
+     "A log of sampled readings over time",
+     "A note on the interrupts and timer configuration used"
+    ],
+    "sessions": [9, 10, 11, 12]
+   },
+   {
+    "title": "RTOS Traffic Light with PWM",
+    "objective": "Run a traffic light controller as RTOS tasks and add PWM-driven brightness.",
+    "scope": [
+     "Introduce an RTOS and split the controller into tasks with priorities",
+     "Implement the traffic light sequence with timing handled by the RTOS",
+     "Generate PWM to dim the lamps and control the duty cycle",
+     "Debug a timing fault using the techniques covered and record the method"
+    ],
+    "deliverables": [
+     "Firmware with the task structure documented",
+     "A demonstration of the working sequence",
+     "A debugging write-up of one fault found and fixed"
+    ],
+    "sessions": [13, 14, 15, 16]
+   },
+   {
+    "title": "Keypad Access System with Communication Protocols",
+    "objective": "Build a keypad-controlled access device and connect it over a standard protocol.",
+    "scope": [
+     "Interface a keypad and read entered codes",
+     "Connect the device using CAN, BLE or Wi-Fi and justify the choice",
+     "Apply the design considerations: power management, security and safety",
+     "Write the firmware in C or C++ following embedded coding practice"
+    ],
+    "deliverables": [
+     "Circuit diagram and firmware source",
+     "A demonstration of a correct and an incorrect code entry",
+     "A design note covering power, security and safety decisions"
+    ],
+    "sessions": [17, 18, 19, 20]
+   }
+  ]
+ },
+ {
+  "domain": "Entrepreneurship",
+  "code": "ENTR",
+  "projects": [
+   {
+    "title": "Business Idea and Market Research",
+    "objective": "Take a business idea from a sentence to a researched opportunity.",
+    "scope": [
+     "State the idea and the problem it solves",
+     "Research the market and size the opportunity",
+     "Identify the target customers and their needs through primary research",
+     "Test the idea against the characteristics of successful entrepreneurs and the common myths"
+    ],
+    "deliverables": [
+     "Market research report with the sources used",
+     "A customer profile with evidence from interviews or a survey",
+     "A one-page opportunity statement"
+    ],
+    "sessions": [1, 2, 3]
+   },
+   {
+    "title": "Business Plan with Financial Statements",
+    "objective": "Write the business plan, including the financials and the go-to-market strategy.",
+    "scope": [
+     "Write the plan: the offer, the market, the model and the team",
+     "Build the projected financial statements and explain the assumptions",
+     "Develop the sales and marketing strategy",
+     "State the milestones for the first year"
+    ],
+    "deliverables": [
+     "The business plan document",
+     "A financial model with the projections",
+     "A sales and marketing plan with its targets"
+    ],
+    "sessions": [4, 5]
+   },
+   {
+    "title": "Legal, Tax and Intellectual Property Pack",
+    "objective": "Prepare everything needed to register and run the business lawfully.",
+    "scope": [
+     "Choose the business structure and set out the registration steps",
+     "List the legal and regulatory requirements that apply",
+     "Set out the tax obligations and the filing calendar",
+     "Identify the intellectual property and how it will be protected"
+    ],
+    "deliverables": [
+     "A registration checklist with the forms and authorities",
+     "A compliance calendar for the first year",
+     "An intellectual property plan"
+    ],
+    "sessions": [6, 7]
+   },
+   {
+    "title": "Funding Strategy and Pitch Deck",
+    "objective": "Decide how the business will be funded and prepare to ask for it.",
+    "scope": [
+     "Determine how much funding is needed and for what",
+     "Identify the funding sources available and compare grants, loans and equity",
+     "Choose the route and explain what it costs the founders",
+     "Prepare the pitch deck and rehearse the pitch"
+    ],
+    "deliverables": [
+     "Funding requirement and use-of-funds document",
+     "A comparison of the funding types considered",
+     "The pitch deck, with a recording of the pitch"
+    ],
+    "sessions": [8, 9, 10, 11]
+   },
+   {
+    "title": "Operations, Growth and Impact Plan",
+    "objective": "Plan how the business will run day to day, grow, and account for its impact.",
+    "scope": [
+     "Set out the operations and management structure, resources and processes",
+     "Plan how the team will be built and led",
+     "Choose the growth strategy: scaling, partnerships or new markets",
+     "Define the social and environmental impact, CSR position and sustainable practices, and how success will be measured"
+    ],
+    "deliverables": [
+     "Operations manual covering the systems and processes",
+     "A growth plan with the chosen strategy and its milestones",
+     "An impact and sustainability statement with the measures to be tracked"
+    ],
+    "sessions": [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+   }
+  ]
+ },
+ {
+  "domain": "Finance",
+  "code": "FINC",
+  "projects": [
+   {
+    "title": "Time Value of Money Analysis",
+    "objective": "Apply time value of money to a real financial decision.",
+    "scope": [
+     "Set out the decision and the cash flows involved",
+     "Compute present and future values with compounding and discounting",
+     "Value a perpetuity in the same scenario and sanity-check with the Rule of 72",
+     "Frame the recommendation around wealth maximisation rather than profit"
+    ],
+    "deliverables": [
+     "A calculation workbook with every formula shown",
+     "A recommendation note on the decision",
+     "A short explanation of why wealth maximisation is the right goal here"
+    ],
+    "sessions": [1, 2]
+   },
+   {
+    "title": "Financial Markets and Instruments Map",
+    "objective": "Map how money moves between savers, markets and firms, and who regulates it.",
+    "scope": [
+     "Describe the stock and bond markets and the role of exchanges and retail investors",
+     "Classify the asset types and explain how each is managed",
+     "Map the financial instruments available to a firm",
+     "Set out the roles of the regulators: RBI, SEBI and IRDAI, and the agency problem they address"
+    ],
+    "deliverables": [
+     "A market map diagram with the participants and flows",
+     "An instrument table with the purpose and risk of each",
+     "A note on the regulators and what each one covers"
+    ],
+    "sessions": [3, 4, 5]
+   },
+   {
+    "title": "Company Financial Analysis and Valuation",
+    "objective": "Analyse a listed company from its published reports and value it.",
+    "scope": [
+     "Extract the financial data from the company's annual report",
+     "Compute the enterprise value and the key financial ratios",
+     "Adjust the statements for exceptional items and derive EBITDA and net income",
+     "Review the consolidated statements, corporate actions and any mutual fund holdings"
+    ],
+    "deliverables": [
+     "A model with the extracted data and the ratio analysis",
+     "The enterprise value calculation with its workings",
+     "A one-page view on the company's financial health"
+    ],
+    "sessions": [6, 12, 13]
+   },
+   {
+    "title": "Risk, Collateral and Regulatory Review",
+    "objective": "Assess the risks in a trade flow and the controls that contain them.",
+    "scope": [
+     "Map the trade life cycle from order to settlement and name the parties",
+     "Classify the credit, market and operational risks at each step",
+     "Explain how collateral management mitigates credit risk and which collateral types apply",
+     "Review the Basel, AML, KYC and sanctions obligations that apply"
+    ],
+    "deliverables": [
+     "A trade life cycle diagram with the risks marked at each step",
+     "A collateral management note covering the types and haircuts",
+     "A regulatory compliance checklist"
+    ],
+    "sessions": [7, 9, 10, 11]
+   },
+   {
+    "title": "Accounting Records for a Transaction Set",
+    "objective": "Record a set of business transactions through the accounting process and read the result.",
+    "scope": [
+     "Identify the source documents for each transaction",
+     "Record the journal entries under the double-entry system",
+     "Classify every item into assets, liabilities, equity, income and expenses",
+     "Prepare the resulting statements and explain who uses them and why"
+    ],
+    "deliverables": [
+     "The journal and ledger for the transaction set",
+     "The prepared financial statements",
+     "A note on an M&A scenario and what the investment bank would look at in these statements"
+    ],
+    "sessions": [8, 14, 15, 16]
+   }
+  ]
+ },
+ {
+  "domain": "Full Stack",
+  "code": "FSTK",
+  "projects": [
+   {
+    "title": "Responsive Marketing Website",
+    "objective": "Build a multi-page website with semantic HTML and CSS layout.",
+    "scope": [
+     "Structure the pages with semantic HTML and correct document structure",
+     "Lay the pages out with the box model and positioning",
+     "Add advanced tags and attributes where they improve the markup",
+     "Add a small amount of JavaScript for one interactive element"
+    ],
+    "deliverables": [
+     "The website source with at least four pages",
+     "Screenshots at desktop and mobile widths",
+     "A note on the semantic elements chosen and why"
+    ],
+    "sessions": [1, 2, 3, 4, 5]
+   },
+   {
+    "title": "Interactive Front End with Version Control",
+    "objective": "Make a page interactive with JavaScript and publish it from a Git repository.",
+    "scope": [
+     "Add variables, functions and control structures to drive the page",
+     "Manipulate the DOM and attach event listeners for the interactions",
+     "Use jQuery for one part and compare it with plain JavaScript",
+     "Track the work in Git and GitHub, then deploy to a web server"
+    ],
+    "deliverables": [
+     "The repository with a meaningful commit history",
+     "The deployed site with its URL",
+     "A debugging note on one bug found with the browser tools"
+    ],
+    "sessions": [6, 7, 8, 9, 10]
+   },
+   {
+    "title": "Backend Service with a Database",
+    "objective": "Build a server that handles HTTP requests and stores data.",
+    "scope": [
+     "Set up the server and handle requests and responses",
+     "Compare relational and non-relational storage for this data and choose one",
+     "Install and configure the database, and write the SQL or MongoDB queries it needs",
+     "Connect the application and implement create, read, update and delete"
+    ],
+    "deliverables": [
+     "Backend source with the routes and database layer",
+     "The database schema or collection design",
+     "A note on the relational versus non-relational decision"
+    ],
+    "sessions": [11, 12, 13, 14, 15, 16, 17]
+   },
+   {
+    "title": "Framework Application with Authentication",
+    "objective": "Rebuild the application on a web framework with user accounts.",
+    "scope": [
+     "Set up the framework project and follow the MVC structure",
+     "Use an ORM for the data layer instead of hand-written queries",
+     "Implement routing, URL handling and dynamic templating",
+     "Add user authentication and authorisation with protected pages"
+    ],
+    "deliverables": [
+     "The framework application source",
+     "A route table with the access level of each route",
+     "Screenshots of the signed-out and signed-in states"
+    ],
+    "sessions": [18, 19, 20, 21]
+   },
+   {
+    "title": "REST API with a Front-End Framework",
+    "objective": "Expose the application as a REST API and build a front end that consumes it.",
+    "scope": [
+     "Design the API following REST principles and build it on the framework",
+     "Consume the API from JavaScript and handle the responses",
+     "Build the front end with a framework using components, props, routing and navigation",
+     "Manage application state with Redux or another state management approach"
+    ],
+    "deliverables": [
+     "API documentation with every endpoint, method and payload",
+     "The front-end application source",
+     "A working demonstration of the full stack from front end to database"
+    ],
+    "sessions": [22, 23, 24, 25, 26, 27]
+   }
+  ]
+ },
+ {
+  "domain": "Generative AI & LLM",
+  "code": "GENAI",
+  "projects": [
+   {
+    "title": "Streamlit Chatbot on a Hosted Model",
+    "objective": "Build a chatbot web app backed by a hosted large language model.",
+    "scope": [
+     "Access a hosted model through LangChain and confirm the connection",
+     "Build the Streamlit interface with chat history held across turns",
+     "Run the same app against a second provider and compare the replies and speed",
+     "Handle rate limits and failed calls so the app does not break"
+    ],
+    "deliverables": [
+     "The Streamlit application source",
+     "A comparison table of the providers tried: latency, cost and answer quality",
+     "A recorded demonstration of a multi-turn conversation"
+    ],
+    "sessions": [4, 5, 6, 7, 8]
+   },
+   {
+    "title": "Local Model Playground",
+    "objective": "Run open models locally and measure what that costs in speed and quality.",
+    "scope": [
+     "Install and run models locally with Ollama",
+     "Load an open model through Hugging Face and run it from code",
+     "Build a small local chat interface over the running model",
+     "Compare the local setup with a hosted API on speed, quality and privacy"
+    ],
+    "deliverables": [
+     "Setup instructions that another student could follow",
+     "The local chat application source",
+     "A comparison report of local and hosted models"
+    ],
+    "sessions": [2, 3, 21]
+   },
+   {
+    "title": "Document Question Answering with RAG",
+    "objective": "Build a retrieval augmented generation assistant over a document set.",
+    "scope": [
+     "Load and chunk the documents and build the retrieval index",
+     "Wire retrieval into the generation step so answers cite their source",
+     "Add a summarisation mode for a whole document",
+     "Test with questions whose answers are and are not in the documents"
+    ],
+    "deliverables": [
+     "RAG application source with the indexing script",
+     "A test set of questions with the answers returned and the sources cited",
+     "A note on chunk size and retrieval settings and their effect"
+    ],
+    "sessions": [12, 13, 14, 18]
+   },
+   {
+    "title": "Multi-Document RAG Chatbot with a Vector Store",
+    "objective": "Extend retrieval to many documents with a vector database and compare models.",
+    "scope": [
+     "Index several documents into ChromaDB with their metadata",
+     "Build the Streamlit chatbot that answers across the whole collection",
+     "Run the same questions against two different models and compare the answers",
+     "Handle questions that need facts from more than one document"
+    ],
+    "deliverables": [
+     "The chatbot source and the vector store build script",
+     "A model comparison on the same question set",
+     "Example answers for cross-document questions, with the sources shown"
+    ],
+    "sessions": [16, 17, 19, 20]
+   },
+   {
+    "title": "Data Agent and Model Deployment",
+    "objective": "Build an agent that answers questions about a dataset, then deploy a model as a service.",
+    "scope": [
+     "Build an agent that queries a DataFrame and explains its answers",
+     "Add a second capability such as translation to the same application",
+     "Expose a model through a Gradio API so other applications can call it",
+     "Deploy a model to a cloud endpoint and document the production setup"
+    ],
+    "deliverables": [
+     "Agent application source with example questions and answers",
+     "The deployed API with its endpoint documentation",
+     "A deployment note covering the instance, cost and scaling considerations"
+    ],
+    "sessions": [9, 10, 11, 15, 22, 23]
+   }
+  ]
+ },
+ {
+  "domain": "Genetic Engineering",
+  "code": "GENG",
+  "projects": [
+   {
+    "title": "Pedigree and Inheritance Analysis",
+    "objective": "Analyse an inheritance pattern across a family and state the genetics behind it.",
+    "scope": [
+     "Construct the pedigree chart for the given family data",
+     "Determine the inheritance pattern, including whether it is X-linked",
+     "Explain any deviation from Mendelian ratios observed",
+     "Relate the pattern to ploidy and the behaviour of chromosomes in mitosis and meiosis"
+    ],
+    "deliverables": [
+     "The pedigree chart with standard symbols",
+     "An analysis report naming the inheritance pattern with its evidence",
+     "Punnett squares for the crosses used in the reasoning"
+    ],
+    "sessions": [1, 2, 3]
+   },
+   {
+    "title": "Gene Cloning Strategy",
+    "objective": "Design a complete strategy to clone a gene of interest into a host.",
+    "scope": [
+     "Choose the vector and justify it for the insert and the host",
+     "Select the restriction enzymes and show the cut sites on the plasmid map",
+     "Design the gene transfer method into the host organism",
+     "Set out the selection and screening steps to confirm the clone"
+    ],
+    "deliverables": [
+     "An annotated plasmid map showing the insert and the sites used",
+     "The cloning strategy document, step by step",
+     "A screening plan with the expected result at each check"
+    ],
+    "sessions": [4, 5, 6, 7]
+   },
+   {
+    "title": "Gene Expression Analysis Plan",
+    "objective": "Plan how to measure whether and how strongly a gene is expressed.",
+    "scope": [
+     "Design the amplification step and the gel electrophoresis to check the product",
+     "Choose the blotting technique appropriate to the molecule being detected",
+     "Plan a real-time PCR assay with its controls",
+     "Compare microarrays and the yeast two-hybrid system for the question asked"
+    ],
+    "deliverables": [
+     "The experimental plan with the controls at each step",
+     "An expected gel diagram with the bands annotated",
+     "A comparison table of the expression techniques considered"
+    ],
+    "sessions": [8, 10]
+   },
+   {
+    "title": "Transgenic Design with CRISPR",
+    "objective": "Design a targeted genetic modification and the checks that confirm it worked.",
+    "scope": [
+     "Define the target gene and the modification sought",
+     "Design the CRISPR-Cas approach including the guide design",
+     "Compare it with RNAi and post-transcriptional gene silencing for the same goal",
+     "Plan the mutagenesis controls and how off-target effects would be detected"
+    ],
+    "deliverables": [
+     "The design document with the guide and target sequences",
+     "A comparison of CRISPR and RNAi for this target",
+     "A validation plan covering on-target and off-target checks"
+    ],
+    "sessions": [9, 11, 12]
+   },
+   {
+    "title": "Applications of Genetic Engineering Case Study",
+    "objective": "Review how genetic engineering is applied in one field and judge the outcome.",
+    "scope": [
+     "Choose agriculture, forensics or medical diagnostics and state the case",
+     "Explain the technique used, from the engineering through to the result",
+     "For forensics, work through a DNA fingerprinting example",
+     "Set out the benefits, the risks and the ethical questions raised"
+    ],
+    "deliverables": [
+     "The case study report",
+     "A technique diagram for the method at the centre of the case",
+     "A balanced note on the risks and ethics"
+    ],
+    "sessions": [13, 14, 15]
+   }
+  ]
+ },
+ {
+  "domain": "HR",
+  "code": "HRM",
+  "projects": [
+   {
+    "title": "HR Function Design for an Organisation",
+    "objective": "Design the HR function for an organisation and explain what it is there to do.",
+    "scope": [
+     "Describe the organisation and the HR specialties it needs",
+     "Set out the objectives and importance of HRM for this organisation",
+     "Choose the HRM techniques to apply, with an example from a real company",
+     "Define how the HR function reports and what it is measured on"
+    ],
+    "deliverables": [
+     "An HR function design document with the structure and roles",
+     "A table of the HRM techniques chosen and their purpose",
+     "A measurement framework for the function"
+    ],
+    "sessions": [2, 3, 5]
+   },
+   {
+    "title": "Workforce Plan with Demand and Supply Forecasting",
+    "objective": "Produce a workforce plan that forecasts both the demand for people and the supply.",
+    "scope": [
+     "Work through the human resource planning process for the organisation",
+     "Forecast demand for the planning period with a stated method",
+     "Forecast supply using workload analysis, Markov analysis and a skills inventory",
+     "Identify the gaps and recommend how to close them, with the HRIS support needed"
+    ],
+    "deliverables": [
+     "The workforce plan with demand and supply figures",
+     "A Markov analysis table and a skills inventory extract",
+     "A training needs analysis for the skills gap found"
+    ],
+    "sessions": [6, 7, 8]
+   },
+   {
+    "title": "Recruitment and Selection Process",
+    "objective": "Design a recruitment and selection process for a role and justify every step.",
+    "scope": [
+     "Choose the internal and external recruitment sources for the role",
+     "Define the selection criteria and the tests that measure them",
+     "Design the interview, deciding between structured and unstructured and saying why",
+     "Review the criteria against a case of unusual selection methods and judge their fairness"
+    ],
+    "deliverables": [
+     "The end-to-end process document with the stages and the decision points",
+     "A selection criteria matrix with the scoring method",
+     "The interview guide with the questions and what each one tests"
+    ],
+    "sessions": [9, 10, 11, 12]
+   },
+   {
+    "title": "Compensation Structure",
+    "objective": "Build the compensation structure for a set of roles.",
+    "scope": [
+     "Carry out job evaluation for the roles in scope",
+     "Design the pay bands and state the factors that set them",
+     "Design the incentives and allowances and link them to performance",
+     "Check the structure for internal fairness and external competitiveness"
+    ],
+    "deliverables": [
+     "The job evaluation results with the ranking",
+     "A pay structure document with bands, incentives and allowances",
+     "A fairness review of the structure"
+    ],
+    "sessions": [13, 17]
+   },
+   {
+    "title": "Training and Performance Management System",
+    "objective": "Design how people are developed and how their performance is managed.",
+    "scope": [
+     "Build the training cycle: policy, needs analysis, delivery and evaluation",
+     "Choose on-the-job and off-the-job methods for each need identified",
+     "Design the performance management cycle and the appraisal method, comparing MBO, forced distribution and confidential reports",
+     "Review a 360-degree feedback case and decide whether to adopt it, using personality insights from the Big Five"
+    ],
+    "deliverables": [
+     "The training plan with the methods chosen for each need",
+     "The performance management policy with the appraisal forms",
+     "A recommendation on 360-degree feedback with the reasoning"
+    ],
+    "sessions": [1, 18, 19, 20, 21, 22]
+   }
+  ]
+ },
+ {
+  "domain": "Hybrid Electric Vehicles",
+  "code": "HEV",
+  "projects": [
+   {
+    "title": "Vehicle Dynamics and Power Requirement",
+    "objective": "Calculate what a vehicle needs from its powertrain to meet a stated performance target.",
+    "scope": [
+     "State the vehicle parameters: mass, frontal area, drag and rolling resistance",
+     "Compute the tractive effort and power needed for acceleration, gradient and top speed",
+     "Size the energy required for a defined drive cycle",
+     "Set the results against the history of electric vehicles and what changed"
+    ],
+    "deliverables": [
+     "A calculation workbook with the dynamics equations applied",
+     "Power and energy requirement curves for the drive cycle",
+     "A specification sheet for the powertrain"
+    ],
+    "sessions": [1, 2]
+   },
+   {
+    "title": "Powertrain Architecture Selection",
+    "objective": "Compare hybrid and electric architectures and recommend one for a stated vehicle.",
+    "scope": [
+     "Describe the series, parallel and series-parallel hybrid architectures",
+     "Describe the pure electric architecture and its components",
+     "Compare them on efficiency, complexity, cost and packaging for the chosen vehicle",
+     "Recommend an architecture and draw its block diagram"
+    ],
+    "deliverables": [
+     "A comparison matrix of the architectures",
+     "The recommended architecture with a block diagram",
+     "A justification note referenced to the vehicle requirements"
+    ],
+    "sessions": [3, 4]
+   },
+   {
+    "title": "Power Electronics Converter Design",
+    "objective": "Design the converters that sit between the battery and the motor.",
+    "scope": [
+     "Apply power electronics fundamentals to the converter requirements",
+     "Design the DC-DC converter for the auxiliary and traction rails",
+     "Design the DC-AC inverter stage for the traction motor",
+     "Size the switching devices and estimate the losses"
+    ],
+    "deliverables": [
+     "Converter schematics with the component ratings",
+     "Design calculations for both converters",
+     "A loss and efficiency estimate for the switching stage"
+    ],
+    "sessions": [5, 6, 7]
+   },
+   {
+    "title": "Traction Motor Selection",
+    "objective": "Select and justify the traction motor for the vehicle.",
+    "scope": [
+     "Compare the AC machine types used in hybrid and electric vehicles",
+     "Assess permanent magnet machines against the alternatives for this application",
+     "Match the motor torque-speed curve to the vehicle requirement",
+     "Specify the cooling and the operating limits"
+    ],
+    "deliverables": [
+     "A motor comparison table with the selection criteria",
+     "The torque-speed matching chart against the vehicle requirement",
+     "The motor specification sheet"
+    ],
+    "sessions": [8, 9]
+   },
+   {
+    "title": "Battery Management, Control and Regenerative Braking",
+    "objective": "Design the energy and control systems that make the vehicle work as a whole.",
+    "scope": [
+     "Design the battery management system: monitoring, balancing, thermal and safety limits",
+     "Design the vehicle control strategy for power split and mode changes",
+     "Design the regenerative braking strategy and its blending with friction braking",
+     "Bring it together in a complete hybrid vehicle design"
+    ],
+    "deliverables": [
+     "The BMS design document with the protection limits",
+     "A control strategy diagram with the operating modes",
+     "A regenerative braking analysis with the energy recovered over a drive cycle"
+    ],
+    "sessions": [10, 11, 12, 13, 14]
+   }
+  ]
+ },
+ {
+  "domain": "Internet of Things (IoT)",
+  "code": "IOT",
+  "projects": [
+   {
+    "title": "Arduino Sensor Station with Display",
+    "objective": "Build a bench device that reads sensors and shows the readings on an LCD.",
+    "scope": [
+     "Prototype the circuit in Tinkercad before building it",
+     "Interface the ultrasonic sensor, the keypad and the servo motor",
+     "Add the temperature sensor and display readings on the LCD",
+     "Extend it into an automatic door lock that responds to a keypad code"
+    ],
+    "deliverables": [
+     "Tinkercad simulation link and the built circuit photos",
+     "Arduino sketch with comments",
+     "A demonstration of the door lock responding correctly and refusing a wrong code"
+    ],
+    "sessions": [2, 3, 4]
+   },
+   {
+    "title": "Automatic Plant Watering System",
+    "objective": "Build a device that measures soil moisture and waters a plant when it is dry.",
+    "scope": [
+     "Interface the soil moisture sensor and calibrate its thresholds",
+     "Select the motor or pump type and drive it safely",
+     "Implement the control logic with hysteresis so the pump does not chatter",
+     "Log the readings and the watering events over several days"
+    ],
+    "deliverables": [
+     "Circuit diagram and the Arduino sketch",
+     "A calibration note with the dry and wet readings",
+     "A log of readings and watering events across at least three days"
+    ],
+    "sessions": [1, 8, 9]
+   },
+   {
+    "title": "Cloud-Connected IoT Device",
+    "objective": "Connect a device to the cloud and control it remotely.",
+    "scope": [
+     "Build the device on an ESP32 or ESP8266 board",
+     "Connect it to an IoT cloud platform and publish its readings",
+     "Compare the wireless and wired protocols available and justify the one chosen",
+     "Add remote control from the cloud dashboard back to the device"
+    ],
+    "deliverables": [
+     "Device firmware and the cloud dashboard configuration",
+     "Screenshots of live data and a remote command taking effect",
+     "A protocol comparison covering Wi-Fi, Bluetooth, RFID, NFC and ZigBee"
+    ],
+    "sessions": [7, 12, 13]
+   },
+   {
+    "title": "Line-Following Robot Car",
+    "objective": "Build a robot car that follows a line, driven through a motor driver.",
+    "scope": [
+     "Build the chassis and wire the DC motors through the L293D driver",
+     "Add the line sensors and work out the following logic",
+     "Tune the response so the car handles curves and junctions",
+     "Add a camera-based detection step with Python and OpenCV, and run the robot nodes under ROS with a publisher and subscriber"
+    ],
+    "deliverables": [
+     "Circuit diagram, the robot firmware and the ROS workspace",
+     "A video of the car completing a test track",
+     "A tuning note on the thresholds and speeds used"
+    ],
+    "sessions": [5, 6, 8, 10, 11]
+   },
+   {
+    "title": "Home Automation PCB Design",
+    "objective": "Turn a working breadboard circuit into a manufacturable printed circuit board.",
+    "scope": [
+     "Draw the schematic in EasyEDA, including the AC-to-DC conversion stage",
+     "Add the comparator, MOSFET and relay section with the right components from the library",
+     "Convert the schematic to a PCB and place the components",
+     "Route the board and run the design checks"
+    ],
+    "deliverables": [
+     "EasyEDA schematic and PCB files",
+     "Gerber output ready for manufacture",
+     "A design note on the track widths used for the mains and signal sections"
+    ],
+    "sessions": [14, 15, 16]
+   }
+  ]
+ },
+ {
+  "domain": "Investment Banking",
+  "code": "IBNK",
+  "projects": [
+   {
+    "title": "Financial Statement Analysis of a Listed Company",
+    "objective": "Analyse a company from its three statements and judge its financial health.",
+    "scope": [
+     "Analyse the income statement: revenue, margins and the drivers behind them",
+     "Analyse the balance sheet: assets, liabilities and capital structure",
+     "Analyse the cash flow statement across operating, investing and financing activities",
+     "Compute the financial ratios and compare them with the sector"
+    ],
+    "deliverables": [
+     "An analysis workbook with the three statements and the ratios",
+     "A commentary on what the ratios show about the business",
+     "A one-page summary of the company's financial position"
+    ],
+    "sessions": [4, 5, 6, 7]
+   },
+   {
+    "title": "Three-Statement Projection Model",
+    "objective": "Build a projection model for a company with linked statements.",
+    "scope": [
+     "Identify the revenue and cost drivers and build the operating projections",
+     "Build the interest schedule with the debt assumptions",
+     "Build the asset and depreciation schedules",
+     "Link the three statements so the model balances and flex the drivers"
+    ],
+    "deliverables": [
+     "The projection model with its driver assumptions clearly separated",
+     "A sensitivity table on the two most important drivers",
+     "A note on the assumptions and where they came from"
+    ],
+    "sessions": [8, 9]
+   },
+   {
+    "title": "Discounted Cash Flow Valuation",
+    "objective": "Value a company by discounting its free cash flows.",
+    "scope": [
+     "Project the free cash flows from the operating model",
+     "Build the WACC from the cost of equity and debt, stating each input",
+     "Compute the terminal value and the enterprise value",
+     "Bridge from enterprise value to equity value and per-share value"
+    ],
+    "deliverables": [
+     "The DCF model with the cash flow projections",
+     "The WACC calculation with its sources",
+     "A sensitivity grid on the discount rate and growth rate"
+    ],
+    "sessions": [10, 11, 12]
+   },
+   {
+    "title": "Comparable Company Valuation and Football Field",
+    "objective": "Value a company against its peers and present the valuation range.",
+    "scope": [
+     "Select the comparable companies and justify the peer set",
+     "Build the trading multiples and clean them for one-off items",
+     "Apply the multiples to the target and derive the implied range",
+     "Build the football field chart tying the methods together"
+    ],
+    "deliverables": [
+     "The comparables workbook with the peer set and the multiples",
+     "The implied valuation range by method",
+     "The football field chart with a written conclusion"
+    ],
+    "sessions": [13, 14, 15, 16]
+   },
+   {
+    "title": "Pitch Book with a Leveraged Buyout Case",
+    "objective": "Prepare the pitch materials for a deal, including an LBO analysis.",
+    "scope": [
+     "Describe the deal type, the banks and the teams that would work on it",
+     "Build the LBO model with the debt structure and the returns analysis",
+     "Write the industry and company overview deep-dive",
+     "Build the positioning and equity story, and assemble the pitch book"
+    ],
+    "deliverables": [
+     "The LBO model with the returns by exit year",
+     "The pitch book covering the industry, the company and the positioning",
+     "A recorded pitch of the deal with the questions anticipated"
+    ],
+    "sessions": [2, 3, 17, 18, 19, 20, 21, 22, 23]
+   }
+  ]
+ },
+ {
+  "domain": "Java Full Stack",
+  "code": "JFS",
+  "projects": [
+   {
+    "title": "Core Java Application with Collections and Threads",
+    "objective": "Build a console application that exercises the core Java language and library.",
+    "scope": [
+     "Model the domain with classes, constructors, inheritance and interfaces",
+     "Hold the data in the right collections and sort it with comparators",
+     "Handle errors with custom exceptions, and read and write files with IO streams",
+     "Use Java 8 lambdas and streams for the queries, and a thread for one background task"
+    ],
+    "deliverables": [
+     "The application source with a clear package structure",
+     "A class diagram of the domain model",
+     "Sample runs covering the normal and the error paths"
+    ],
+    "sessions": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+   },
+   {
+    "title": "Servlet and JSP Web Application with JDBC",
+    "objective": "Build a database-backed web application on servlets and JSP.",
+    "scope": [
+     "Connect to the database with JDBC using PreparedStatement and batch processing",
+     "Build the servlets for the request handling and map them correctly",
+     "Build the JSP views with JSTL, expression language and beans in an MVC pattern",
+     "Add session tracking so a signed-in user is remembered across pages"
+    ],
+    "deliverables": [
+     "The web application source with its Maven build",
+     "The database schema with the CRUD operations working end to end",
+     "A note on the session tracking approach chosen"
+    ],
+    "sessions": [16, 17, 18, 19, 20, 21, 22, 23, 24]
+   },
+   {
+    "title": "Persistence Layer with Hibernate and JPA",
+    "objective": "Replace hand-written JDBC with an ORM and model the relationships properly.",
+    "scope": [
+     "Configure Hibernate and implement CRUD with entity mapping and annotations",
+     "Map one-to-one, one-to-many and many-to-many relationships",
+     "Query with HQL, JPQL and named queries through the EntityManager",
+     "Apply caching, lazy loading and the Criteria API where they help"
+    ],
+    "deliverables": [
+     "The persistence layer source with the entity mappings",
+     "An entity relationship diagram",
+     "A note on where lazy loading and caching changed the query behaviour"
+    ],
+    "sessions": [25, 26, 27, 28, 29]
+   },
+   {
+    "title": "Spring Boot REST API with Security",
+    "objective": "Build a secured REST API on Spring Boot with a database behind it.",
+    "scope": [
+     "Build the service with Spring Core, beans and dependency injection",
+     "Add an aspect for cross-cutting concerns such as logging",
+     "Build the REST controllers with full CRUD over Spring Data JPA and MySQL",
+     "Secure it with authentication, authorisation and JWT, and apply API best practices"
+    ],
+    "deliverables": [
+     "The Spring Boot application source",
+     "API documentation covering every endpoint with pagination and error handling",
+     "Evidence of an authorised and an unauthorised request"
+    ],
+    "sessions": [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41]
+   },
+   {
+    "title": "React Front End with Microservices Deployment",
+    "objective": "Build the front end and deploy the system as containerised services.",
+    "scope": [
+     "Build the React front end with components, hooks, routing and forms",
+     "Integrate it with the Spring Boot API and handle the asynchronous calls",
+     "Split one capability into a microservice with service registry and gateway",
+     "Containerise the services and build a CI/CD pipeline to deploy them"
+    ],
+    "deliverables": [
+     "The React application source and the microservice",
+     "Dockerfiles and the pipeline configuration",
+     "An architecture diagram of the deployed system"
+    ],
+    "sessions": [42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]
+   }
+  ]
+ },
+ {
+  "domain": "Java Programming",
+  "code": "JAVA",
+  "projects": [
+   {
+    "title": "Number Utilities Console Application",
+    "objective": "Build a console application exercising Java's core syntax and arrays.",
+    "scope": [
+     "Set up the JDK and Eclipse and build the project structure",
+     "Use variables, data types, operators and expressions for the calculations",
+     "Drive the menu with conditional statements, loops and jump statements",
+     "Store and process the data in single and two-dimensional arrays"
+    ],
+    "deliverables": [
+     "The application source",
+     "Sample output for each menu option",
+     "A note on the data types chosen and why"
+    ],
+    "sessions": [1, 2, 3, 4, 5, 6, 7]
+   },
+   {
+    "title": "Text Processing Utility",
+    "objective": "Build a utility that processes text and demonstrates how Java handles strings.",
+    "scope": [
+     "Implement the operations with String methods",
+     "Demonstrate string immutability with evidence",
+     "Compare String, StringBuilder and StringBuffer and measure the difference on a large input",
+     "Choose the right type for each operation in the utility"
+    ],
+    "deliverables": [
+     "The utility source",
+     "A measurement comparing the three string types on the same workload",
+     "A note explaining immutability with the evidence collected"
+    ],
+    "sessions": [8, 9]
+   },
+   {
+    "title": "Object-Oriented Class Library",
+    "objective": "Model a domain with classes and demonstrate the core OOP principles.",
+    "scope": [
+     "Define the classes, objects, methods and constructors for the domain",
+     "Apply encapsulation with private state and accessor methods",
+     "Demonstrate polymorphism through method overloading",
+     "Use the this and static keywords correctly and explain each use"
+    ],
+    "deliverables": [
+     "The class library source",
+     "A class diagram of the model",
+     "A note on each use of this and static with the reason"
+    ],
+    "sessions": [10, 11, 12, 13]
+   },
+   {
+    "title": "Inheritance and Abstraction Hierarchy",
+    "objective": "Build a class hierarchy that uses inheritance, overriding and interfaces.",
+    "scope": [
+     "Design the hierarchy and implement the types of inheritance Java supports",
+     "Override methods and use the final and super keywords where appropriate",
+     "Define interfaces for the abstraction and implement them",
+     "Organise the code into packages with the right access modifiers, using wrapper classes where needed"
+    ],
+    "deliverables": [
+     "The hierarchy source organised into packages",
+     "A diagram of the classes and interfaces",
+     "A note on where abstraction through an interface was preferred to inheritance"
+    ],
+    "sessions": [14, 15, 16, 17]
+   },
+   {
+    "title": "Collections-Based Record Manager",
+    "objective": "Build a record manager on Java collections that fails safely.",
+    "scope": [
+     "Store records in an ArrayList, a HashSet and a HashMap and explain each choice",
+     "Handle errors with try, catch and finally blocks, including custom conditions",
+     "Apply up-casting and down-casting where the design needs it, safely",
+     "Provide search, sort and summary operations over the collections"
+    ],
+    "deliverables": [
+     "The record manager source",
+     "A comparison of the three collection types for this data",
+     "Test runs covering the error paths and the casting cases"
+    ],
+    "sessions": [18, 19, 20]
+   }
+  ]
+ },
+ {
+  "domain": "Nano Science & Nanotechnology",
+  "code": "NANO",
+  "projects": [
+   {
+    "title": "Why Size Matters at the Nanoscale",
+    "objective": "Explain how material behaviour changes at the nanoscale, with worked examples.",
+    "scope": [
+     "Set out the history of nanoparticles and the development of the field",
+     "Explain the surface area to volume relationship and work the numbers for a chosen particle",
+     "Give examples where a material's properties change at the nanoscale",
+     "Identify the applications that depend on those changes"
+    ],
+    "deliverables": [
+     "A review report with referenced sources",
+     "Worked calculations of the surface area to volume effect",
+     "A table of properties at bulk and at nanoscale for one material"
+    ],
+    "sessions": [1, 2]
+   },
+   {
+    "title": "Solid State Characterisation Study",
+    "objective": "Characterise a crystalline material and interpret what the instruments report.",
+    "scope": [
+     "Describe the crystal structure using crystallography fundamentals",
+     "Explain what a scattering experiment reveals about the material",
+     "Select the characterisation tools for the question being asked",
+     "Interpret a measurement at the nanoscale, including its uncertainty"
+    ],
+    "deliverables": [
+     "A characterisation plan for the material",
+     "An interpretation of sample scattering data",
+     "A note on the electron behaviour relevant to the material's conductivity or magnetism"
+    ],
+    "sessions": [3, 4, 5, 6]
+   },
+   {
+    "title": "Nanomaterial Synthesis Plan",
+    "objective": "Plan the synthesis of a nanomaterial and how its output would be confirmed.",
+    "scope": [
+     "Choose the nanomaterial and state its intended application",
+     "Select the synthesis route and compare it with one alternative",
+     "Set out the process parameters that control particle size and shape",
+     "Plan the characterisation that confirms the material was made as intended"
+    ],
+    "deliverables": [
+     "The synthesis protocol with the parameters",
+     "A comparison of the two routes considered",
+     "A characterisation plan with the expected results"
+    ],
+    "sessions": [7, 8]
+   },
+   {
+    "title": "Nano Biomaterials Application Review",
+    "objective": "Review a nano biomaterial and judge its suitability for a biological application.",
+    "scope": [
+     "Describe the biomaterial and the biological problem it addresses",
+     "Explain the interaction between the material and the biological system",
+     "Assess biocompatibility and the safety questions raised",
+     "Compare it with the conventional material it would replace"
+    ],
+    "deliverables": [
+     "The review report with referenced sources",
+     "A property comparison against the conventional material",
+     "A risk and biocompatibility assessment"
+    ],
+    "sessions": [9, 10, 11]
+   },
+   {
+    "title": "Nano Device Design Study",
+    "objective": "Design a nanoscale device and explain the physics that makes it work.",
+    "scope": [
+     "Choose a MEMS or NEMS device and state its function",
+     "Select the fabrication techniques for each layer and feature",
+     "Explain the device physics behind its operation",
+     "Where optics is involved, explain the nano-optical effect, with the quantum behaviour it relies on"
+    ],
+    "deliverables": [
+     "A device design document with a cross-section diagram",
+     "The fabrication process flow step by step",
+     "A note on the physics behind the device's operation"
+    ],
+    "sessions": [12, 13, 15, 16, 17]
+   }
+  ]
+ },
+ {
+  "domain": "Python Full Stack Development",
+  "code": "PFS",
+  "projects": [
+   {
+    "title": "Python Core Console Application",
+    "objective": "Build a console application that covers Python's core syntax and data handling.",
+    "scope": [
+     "Use variables, data types, type casting and user input for the interaction",
+     "Drive the program with conditionals, loops and loop control",
+     "Hold the data in lists, tuples, sets and dictionaries, choosing each deliberately",
+     "Organise the code into functions and modules, and read and write CSV, JSON and text files"
+    ],
+    "deliverables": [
+     "The application source organised into modules",
+     "Sample data files in all three formats",
+     "A note on the data structure chosen for each part of the program"
+    ],
+    "sessions": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+   },
+   {
+    "title": "Object-Oriented Python Library",
+    "objective": "Build a reusable library that applies Python's object model and advanced features.",
+    "scope": [
+     "Design the classes with constructors, attributes and the object lifecycle in mind",
+     "Apply inheritance, method overriding, polymorphism, encapsulation and abstraction",
+     "Implement special and magic methods so the objects behave naturally",
+     "Use iterators, generators, decorators, regular expressions, dates and the collections module where they fit"
+    ],
+    "deliverables": [
+     "The library source with a virtual environment and a requirements file",
+     "Logging and debugging output from a run",
+     "Documentation with an example for each public class"
+    ],
+    "sessions": [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27]
+   },
+   {
+    "title": "MySQL Database Application",
+    "objective": "Design a database and drive it from Python.",
+    "scope": [
+     "Install MySQL and design the schema for the chosen domain",
+     "Write the DDL and DML, and use DCL and TCL where the design needs them",
+     "Write the queries: filtering, sorting, aggregation with GROUP BY and HAVING, joins and subqueries",
+     "Connect from Python with mysql-connector and implement full CRUD"
+    ],
+    "deliverables": [
+     "The schema script with sample data",
+     "A query file covering every query type practised",
+     "The Python application performing CRUD against the database"
+    ],
+    "sessions": [28, 29, 30, 31, 32, 33, 34, 35]
+   },
+   {
+    "title": "Responsive Front End with JavaScript",
+    "objective": "Build the browser side of an application with modern HTML, CSS and JavaScript.",
+    "scope": [
+     "Build the pages with HTML5 structure, forms, tables and semantic elements",
+     "Style them with CSS3, Flexbox and Grid, and make them responsive with media queries",
+     "Use Bootstrap for the component library and explain where it saved work",
+     "Add JavaScript for DOM manipulation, events, asynchronous calls and the Fetch API"
+    ],
+    "deliverables": [
+     "The front-end source with the mini project included",
+     "Screenshots at three screen widths",
+     "A note on where async and await replaced callbacks and why"
+    ],
+    "sessions": [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
+   },
+   {
+    "title": "Django Application with REST API and React",
+    "objective": "Build and deploy the full stack application on Django with a React front end.",
+    "scope": [
+     "Build the Django project: models, migrations, views, templates, forms and the ORM",
+     "Add authentication, sessions, middleware, class-based views and the admin customisation",
+     "Expose the data through Django REST Framework with serialisers, viewsets and permissions",
+     "Build the React front end, integrate it, and deploy with Git, Docker and environment configuration"
+    ],
+    "deliverables": [
+     "The Django project and the React front end in a Git repository",
+     "API documentation for the REST endpoints",
+     "A deployment note covering the environment configuration and the Docker setup"
+    ],
+    "sessions": [51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80]
+   }
+  ]
+ },
+ {
+  "domain": "Python Programming",
+  "code": "PY",
+  "projects": [
+   {
+    "title": "Console Calculator and Number Tools",
+    "objective": "Build a calculator that exercises Python's operators and control statements.",
+    "scope": [
+     "Set up Python and take the input, converting it to the right data types",
+     "Implement the arithmetic, comparison and logical operations",
+     "Drive the menu with conditionals, loops, range and jumping statements",
+     "Delete variables with del where the program should release them, and explain why"
+    ],
+    "deliverables": [
+     "The calculator source",
+     "Sample runs covering every operation and a bad input",
+     "A note on the operators used and their precedence"
+    ],
+    "sessions": [1, 2, 3]
+   },
+   {
+    "title": "Inventory Manager with Python Collections",
+    "objective": "Manage an inventory using each of Python's built-in collection types deliberately.",
+    "scope": [
+     "Hold the item records in lists and tuples, and explain the mutability decision",
+     "Use sets for the operations where uniqueness matters",
+     "Use dictionaries for lookup by key and for the summary counts",
+     "Implement add, update, remove, search and report over the collections"
+    ],
+    "deliverables": [
+     "The inventory manager source",
+     "A note on the collection chosen for each part and why",
+     "Sample runs showing each operation"
+    ],
+    "sessions": [4, 5]
+   },
+   {
+    "title": "Reusable Function Module",
+    "objective": "Build a module of reusable functions and import it into another program.",
+    "scope": [
+     "Write functions using positional, keyword, default and variable-length parameters",
+     "Demonstrate local, global and enclosing variable scope with worked examples",
+     "Organise the functions into a module and a package",
+     "Import the package from a separate program and use it"
+    ],
+    "deliverables": [
+     "The package source with its module structure",
+     "A consumer program that imports and uses it",
+     "A scope demonstration script with the output explained"
+    ],
+    "sessions": [6, 9]
+   },
+   {
+    "title": "Library Management System with Classes",
+    "objective": "Model a library with classes and demonstrate Python's object-oriented features.",
+    "scope": [
+     "Define the classes with constructors, instance variables, static variables and methods",
+     "Build an inheritance hierarchy for the item types",
+     "Demonstrate method overriding and the Python approach to overloading",
+     "Keep the object state consistent through the methods rather than direct attribute changes"
+    ],
+    "deliverables": [
+     "The system source",
+     "A class diagram of the model",
+     "Runs showing inheritance and overriding in action"
+    ],
+    "sessions": [7, 8]
+   },
+   {
+    "title": "File-Backed Records with Error Handling",
+    "objective": "Persist records to files and keep the program running when things go wrong.",
+    "scope": [
+     "Read and write the records to a file and keep the format documented",
+     "Handle missing files, bad data and permission errors with try, except and finally",
+     "Raise a custom exception for a domain rule the data must satisfy",
+     "Organise the code into modules so the storage layer is separate from the logic"
+    ],
+    "deliverables": [
+     "The application source with the storage module separated",
+     "Test runs for each error handled, with the message shown",
+     "The file format documentation"
+    ],
+    "sessions": [6, 9, 10]
+   }
+  ]
+ },
+ {
+  "domain": "Quantum Computing",
+  "code": "QC",
+  "projects": [
+   {
+    "title": "Qubits and Single-Qubit Gates in Qiskit",
+    "objective": "Build and measure single-qubit states, and relate the circuits to the mathematics.",
+    "scope": [
+     "Write the states in bra-ket notation and verify them with linear algebra",
+     "Prepare superposition states and show the measurement statistics",
+     "Apply the single-qubit gates and plot the result on the Bloch sphere",
+     "Demonstrate interference between two paths of a circuit"
+    ],
+    "deliverables": [
+     "Qiskit notebook with the circuits and measurement histograms",
+     "Bloch sphere plots for each gate applied",
+     "A worked derivation for two of the circuits"
+    ],
+    "sessions": [1, 2, 3, 5, 6, 9]
+   },
+   {
+    "title": "Entanglement and Bell States",
+    "objective": "Create entangled states and demonstrate what entanglement does and does not allow.",
+    "scope": [
+     "Build multi-qubit systems and compute the tensor products by hand",
+     "Prepare all four Bell states and verify them by measurement",
+     "Demonstrate correlation between entangled qubits across measurements",
+     "Explain the no-cloning theorem and relate it to the hardware architectures covered"
+    ],
+    "deliverables": [
+     "Qiskit notebook with the Bell state circuits and results",
+     "Tensor product working for the states prepared",
+     "A note on the no-cloning theorem and its consequences"
+    ],
+    "sessions": [4, 7, 8]
+   },
+   {
+    "title": "Oracle-Based Quantum Algorithms",
+    "objective": "Implement the early quantum algorithms and show where the speed-up comes from.",
+    "scope": [
+     "Implement the Deutsch algorithm and analyse its circuit",
+     "Extend it to Deutsch-Jozsa and derive why one query suffices",
+     "Implement Bernstein-Vazirani and recover the hidden string",
+     "Implement Simon's algorithm and work through the period-finding result"
+    ],
+    "deliverables": [
+     "Qiskit implementations of all four algorithms",
+     "A query-count comparison against the classical approach",
+     "A derivation sheet for the Deutsch-Jozsa result"
+    ],
+    "sessions": [10, 11, 12, 13]
+   },
+   {
+    "title": "Quantum Fourier Transform to Shor's Algorithm",
+    "objective": "Build the QFT, use it for phase estimation and apply it to period finding.",
+    "scope": [
+     "Derive the QFT mathematically and build its circuit in Qiskit",
+     "Implement quantum phase estimation and test it on a known phase",
+     "Construct the period-finding circuit at the heart of Shor's algorithm",
+     "Place the work on the algorithm roadmap covered in the course"
+    ],
+    "deliverables": [
+     "Qiskit notebooks for the QFT, QPE and period finding",
+     "The QFT derivation with the circuit it produces",
+     "Results from a phase estimation run with the error discussed"
+    ],
+    "sessions": [14, 16, 17, 18, 19, 20]
+   },
+   {
+    "title": "Grover Search, VQE and Quantum Key Distribution",
+    "objective": "Apply quantum computing to search, optimisation and secure communication.",
+    "scope": [
+     "Implement Grover's search and show the amplitude amplification step by step",
+     "Implement a variational quantum eigensolver as a hybrid quantum-classical loop",
+     "Implement the BB84 protocol for quantum key distribution",
+     "Show what happens to the BB84 key when an eavesdropper is present"
+    ],
+    "deliverables": [
+     "Qiskit implementations of Grover, VQE and BB84",
+     "A plot of Grover's success probability against the number of iterations",
+     "The BB84 run with and without eavesdropping, with the error rate reported"
+    ],
+    "sessions": [15, 21, 22]
+   }
+  ]
+ },
+ {
+  "domain": "Robotics",
+  "code": "ROBO",
+  "projects": [
+   {
+    "title": "Motorised Robot Platform",
+    "objective": "Build a moving robot platform driven by a microcontroller.",
+    "scope": [
+     "Select the electronic components and the microcontroller for the platform",
+     "Wire the motors through the L293D motor driver",
+     "Write the firmware for forward, reverse and turning movement",
+     "Explain where this sits between robotics and IoT"
+    ],
+    "deliverables": [
+     "Circuit diagram and the firmware source",
+     "A video of the platform executing a movement sequence",
+     "A component list with the reason for each choice"
+    ],
+    "sessions": [1, 2, 3, 4]
+   },
+   {
+    "title": "Sensor and Actuator Control Program",
+    "objective": "Make the robot respond to its surroundings through sensors and actuators.",
+    "scope": [
+     "Interface the sensors and read them reliably",
+     "Program the actuators to respond to the sensor readings",
+     "Implement a control loop with a stated sampling rate",
+     "Package the work to meet the minor project submission requirements"
+    ],
+    "deliverables": [
+     "Firmware with the control loop documented",
+     "A test log of sensor readings and the resulting actions",
+     "The minor project submission pack"
+    ],
+    "sessions": [5, 6]
+   },
+   {
+    "title": "Computer Vision for Robot Perception",
+    "objective": "Add vision to the robot so it can detect what is in front of it.",
+    "scope": [
+     "Set up the camera capture pipeline in Python",
+     "Implement face detection and test it under different lighting",
+     "Connect the detection result to a robot action",
+     "Review the advanced applications this capability opens up"
+    ],
+    "deliverables": [
+     "The vision code with the detection pipeline",
+     "Test results across at least three lighting conditions",
+     "A demonstration of the robot reacting to a detection"
+    ],
+    "sessions": [7, 8]
+   },
+   {
+    "title": "Cloud-Connected Robot Telemetry",
+    "objective": "Send the robot's data to the cloud and control it from there.",
+    "scope": [
+     "Set up the IoT connection and the cloud platform account",
+     "Publish telemetry from the robot and view it on a dashboard",
+     "Compare the communication protocols available and justify the choice",
+     "Send a command from the cloud back to the robot"
+    ],
+    "deliverables": [
+     "The telemetry firmware and the dashboard configuration",
+     "Screenshots of live telemetry and a remote command",
+     "A protocol comparison covering Wi-Fi and RFID among others"
+    ],
+    "sessions": [9, 10, 11]
+   },
+   {
+    "title": "Capstone Robot Build",
+    "objective": "Build and demonstrate a complete robot that meets the major project requirements.",
+    "scope": [
+     "Define the problem the robot solves and the acceptance criteria",
+     "Build the hardware and firmware, integrating sensing, movement and connectivity",
+     "Test against the acceptance criteria and record the results",
+     "Prepare and deliver the demonstration"
+    ],
+    "deliverables": [
+     "The complete build with its source code and circuit diagrams",
+     "A test report against the acceptance criteria",
+     "The project report and demonstration video"
+    ],
+    "sessions": [12, 13, 14, 15, 16]
+   }
+  ]
+ },
+ {
+  "domain": "Salesforce",
+  "code": "SFDC",
+  "projects": [
+   {
+    "title": "Org Setup and Data Model",
+    "objective": "Set up a Salesforce org and build the data model for a business process.",
+    "scope": [
+     "Set up a Developer Edition org and a Trailhead account, and navigate the setup menu",
+     "Create the custom objects for the process and decide what stays standard",
+     "Create the fields with the right types, including picklists and global picklists",
+     "Build the relationships: master-detail, lookup and roll-up summary fields"
+    ],
+    "deliverables": [
+     "A schema diagram of the objects and relationships",
+     "The org with the objects, fields and sample records created",
+     "A note on each relationship type chosen and why"
+    ],
+    "sessions": [1, 2, 3, 4, 5, 6]
+   },
+   {
+    "title": "Security and Sharing Model",
+    "objective": "Configure who can see and do what in the org.",
+    "scope": [
+     "Create the users and assign the right licences",
+     "Build the profiles and permission sets for each job role",
+     "Set the organisation-wide defaults and the role hierarchy",
+     "Open access where needed with sharing rules, public groups and manual sharing"
+    ],
+    "deliverables": [
+     "A security design document with the roles and their access",
+     "The configured org with the users and sharing rules",
+     "A test matrix: user, record, expected access, actual access"
+    ],
+    "sessions": [7, 8, 9, 10]
+   },
+   {
+    "title": "Data Migration and Record Presentation",
+    "objective": "Load existing data into the org and present it correctly to each user type.",
+    "scope": [
+     "Prepare the source CSV data and map the fields",
+     "Load it with the Data Import Wizard and again with Data Loader, comparing the two",
+     "Perform an update and a delete with Data Loader and verify the results",
+     "Build the page layouts and record types so each user sees the right fields"
+    ],
+    "deliverables": [
+     "The mapped source files and the load success and error logs",
+     "A comparison note on the Import Wizard and Data Loader",
+     "Screenshots of the page layouts by record type"
+    ],
+    "sessions": [11, 12, 13]
+   },
+   {
+    "title": "Reports and Dashboards",
+    "objective": "Build the reporting that lets managers run the process.",
+    "scope": [
+     "Identify the questions the business needs answered",
+     "Build the reports with the right types, filters and groupings",
+     "Build the dashboards with components and filters, organised into folders",
+     "Set the sharing so each audience sees the right dashboard"
+    ],
+    "deliverables": [
+     "The report set with a note on the question each answers",
+     "The dashboards with screenshots",
+     "A folder and sharing plan for the reporting"
+    ],
+    "sessions": [14, 15]
+   },
+   {
+    "title": "Process Automation",
+    "objective": "Automate a business process with the declarative tools.",
+    "scope": [
+     "Map the process and decide which automation tool fits each step",
+     "Build workflow rules with email alerts, field updates and time-dependent actions",
+     "Build a Process Builder flow and an approval process for the sign-off step",
+     "Add validation rules and formula fields, and expose the result in the Lightning App Builder and mobile app"
+    ],
+    "deliverables": [
+     "A process map showing each automation and its trigger",
+     "The configured automations in the org",
+     "A test log showing the approval path and a blocked validation"
+    ],
+    "sessions": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+   }
+  ]
+ },
+ {
+  "domain": "SAP",
+  "code": "SAP",
+  "note": "The class list records only the module name, SAP FICO, against every session, so no session topics are available to scope against. These projects follow the standard scope of SAP FICO. Check them against what was actually taught before issuing them, and update this domain once the session topics are recorded.",
+  "projects": [
+   {
+    "title": "Enterprise Structure and General Ledger Configuration",
+    "objective": "Configure the financial accounting foundation for a company in SAP FICO.",
+    "scope": [
+     "Define the enterprise structure: company, company code, business area and fiscal year variant",
+     "Configure the chart of accounts and the account groups",
+     "Create general ledger master records and the document types and number ranges",
+     "Post sample journal entries and run the trial balance"
+    ],
+    "deliverables": [
+     "A configuration document with every setting and its transaction code",
+     "Screenshots of the configured structure and the created master data",
+     "The posted documents with the resulting trial balance"
+    ],
+    "sessions": []
+   },
+   {
+    "title": "Accounts Payable Cycle",
+    "objective": "Configure and run the vendor side of financial accounting end to end.",
+    "scope": [
+     "Configure the vendor account groups, number ranges and reconciliation accounts",
+     "Create vendor master records",
+     "Post vendor invoices and credit memos",
+     "Run the payment programme and clear the open items"
+    ],
+    "deliverables": [
+     "The configuration document with the transaction codes used",
+     "Vendor master records and the posted documents",
+     "A payment run output with the cleared items"
+    ],
+    "sessions": []
+   },
+   {
+    "title": "Accounts Receivable Cycle",
+    "objective": "Configure and run the customer side of financial accounting end to end.",
+    "scope": [
+     "Configure the customer account groups, number ranges and reconciliation accounts",
+     "Create customer master records",
+     "Post customer invoices and incoming payments",
+     "Produce the ageing analysis and the dunning run"
+    ],
+    "deliverables": [
+     "The configuration document with the transaction codes used",
+     "Customer master records and the posted documents",
+     "An ageing report and a dunning proposal"
+    ],
+    "sessions": []
+   },
+   {
+    "title": "Asset Accounting",
+    "objective": "Set up asset accounting and run an asset through its life cycle.",
+    "scope": [
+     "Configure the chart of depreciation, asset classes and account determination",
+     "Create asset master records",
+     "Post an acquisition, run depreciation and post a retirement",
+     "Reconcile asset accounting with the general ledger"
+    ],
+    "deliverables": [
+     "The configuration document for asset accounting",
+     "The asset life cycle postings with screenshots",
+     "The asset history sheet and the reconciliation"
+    ],
+    "sessions": []
+   },
+   {
+    "title": "Controlling with Cost Centres and Reporting",
+    "objective": "Set up the controlling side and report on where the money goes.",
+    "scope": [
+     "Configure the controlling area, cost elements and cost centre hierarchy",
+     "Create cost centres and internal orders",
+     "Post costs and run an allocation or assessment cycle",
+     "Produce the cost centre and internal order reports with plan against actual"
+    ],
+    "deliverables": [
+     "The controlling configuration document",
+     "The master data created with the postings",
+     "Plan against actual reports with a commentary on the variances"
+    ],
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "domain": "Selenium Testing with Java",
+  "code": "SELN",
+  "projects": [
+   {
+    "title": "Java Foundation for Test Automation",
+    "objective": "Build the Java groundwork that the automation framework will stand on.",
+    "scope": [
+     "Set up the JDK and Eclipse and write utility classes using variables, operators and control flow",
+     "Work with arrays and strings, including the immutability behaviour",
+     "Apply the OOP concepts: classes, constructors, inheritance, overriding, interfaces and access modifiers",
+     "Handle errors with exceptions and store test data in collections"
+    ],
+    "deliverables": [
+     "A utility library with tests for each class",
+     "A note on where each OOP concept will be used in the framework",
+     "Example data sets held in a List, a HashSet and a HashMap"
+    ],
+    "sessions": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+   },
+   {
+    "title": "Locator Strategy Suite",
+    "objective": "Build a reliable locator set for a web application and prove it holds up.",
+    "scope": [
+     "Set up the Selenium environment and the first driver script",
+     "Locate elements by ID, name, link text, partial link text, class and tag",
+     "Write CSS selectors and XPath expressions, including functions, types and axes",
+     "Compare the locator types for stability and document the preferred order"
+    ],
+    "deliverables": [
+     "A locator repository for the application under test",
+     "A comparison note on locator stability with examples",
+     "Scripts that prove each locator finds the intended element"
+    ],
+    "sessions": [21, 22, 23, 24, 25]
+   },
+   {
+    "title": "Web Element Interaction Suite",
+    "objective": "Automate every interaction type the application presents.",
+    "scope": [
+     "Drive the browser with WebDriver methods, navigation commands and waiting strategies",
+     "Handle checkboxes, alerts, frames, dropdowns, auto-suggest fields and date pickers",
+     "Handle static, dynamic and paginated web tables",
+     "Use mouse and keyboard actions, JavascriptExecutor, file upload, screenshots and headless runs, and handle broken links, SVG and Shadow DOM"
+    ],
+    "deliverables": [
+     "The interaction test suite with a test per element type",
+     "Screenshots captured from a headless run",
+     "A note on the waiting strategy chosen and why implicit waits were or were not used"
+    ],
+    "sessions": [26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+   },
+   {
+    "title": "TestNG Suite with Data-Driven Tests",
+    "objective": "Organise the tests under TestNG with external data and reporting.",
+    "scope": [
+     "Set up TestNG and convert the scripts into annotated tests with assertions",
+     "Read test data from Excel and drive the tests from it",
+     "Use DataProviders, dependencies, groups and parallel execution",
+     "Add listeners and generate an Extent Report, and structure the tests with the Page Object Model"
+    ],
+    "deliverables": [
+     "The TestNG suite with its XML configuration",
+     "The Excel data files and the data-driven test results",
+     "An Extent Report from a full suite run"
+    ],
+    "sessions": [40, 41, 42, 43, 44, 45, 46, 47]
+   },
+   {
+    "title": "Hybrid Automation Framework with CI",
+    "objective": "Build the complete hybrid framework and run it from a CI server.",
+    "scope": [
+     "Build the framework with the Page Object Model, properties files and logging",
+     "Add cross-browser support and data-driven tests through Apache POI",
+     "Run the suite on Selenium Grid, with Docker for the browser nodes",
+     "Put the framework in Git and trigger the suite from a Jenkins job"
+    ],
+    "deliverables": [
+     "The framework repository with its README",
+     "A Jenkins job that runs the suite and publishes the report",
+     "Evidence of a cross-browser run on the grid"
+    ],
+    "sessions": [48, 49, 50, 51, 52, 53, 54, 55, 56]
+   }
+  ]
+ },
+ {
+  "domain": "ServiceNow",
+  "code": "SNOW",
+  "projects": [
+   {
+    "title": "Instance Setup and Foundation Data",
+    "objective": "Set up a personal instance and load the foundation data an organisation needs.",
+    "scope": [
+     "Request a personal developer instance and navigate the platform",
+     "Explain the service value chain and where ITIL practices fit",
+     "Load the foundation data: companies, locations, departments, users and groups",
+     "Configure the user menu, banner frame and the list view searches"
+    ],
+    "deliverables": [
+     "The configured instance with the foundation data loaded",
+     "A note mapping the ITIL practices to the modules in use",
+     "Screenshots of the navigation and list configuration"
+    ],
+    "sessions": [1, 2, 3, 4, 5]
+   },
+   {
+    "title": "Table, Form and SLA Design",
+    "objective": "Design a custom application table with its form and service level commitments.",
+    "scope": [
+     "Create the table, choosing between base, core and extended tables",
+     "Add the fields with the right types and link types",
+     "Design the form layout and its sections",
+     "Configure the SLA, including the retroactive start case, and show it running"
+    ],
+    "deliverables": [
+     "The table and form configuration with screenshots",
+     "The SLA definition with its conditions",
+     "A test record showing the SLA timer behaviour"
+    ],
+    "sessions": [6, 7, 8, 9]
+   },
+   {
+    "title": "Service Catalogue with Flow Designer",
+    "objective": "Build a service catalogue item that fulfils itself through an automated flow.",
+    "scope": [
+     "Configure the service portal and the catalogue categories and items",
+     "Build an order guide and a record producer with the catalogue builder",
+     "Build the fulfilment flow in Flow Designer",
+     "Add the email notifications, inbound actions, priority and data lookup rules"
+    ],
+    "deliverables": [
+     "The catalogue items and order guide in the instance",
+     "The flow with a successful execution log",
+     "The notification set with a sample email generated"
+    ],
+    "sessions": [11, 12, 13, 14, 15, 16]
+   },
+   {
+    "title": "CMDB and Asset Management",
+    "objective": "Populate the CMDB and connect it to asset management.",
+    "scope": [
+     "Explain the CMDB class structure and choose the classes for the data",
+     "Import the configuration items with an import set, transform map and coalesce",
+     "Map assets to configuration items with their relationships and status mapping",
+     "Apply the CSDM model and report on the data with a visualisation"
+    ],
+    "deliverables": [
+     "The populated CMDB with the relationship map",
+     "The import set and transform map configuration",
+     "A dashboard or visualisation of the CMDB data"
+    ],
+    "sessions": [10, 17, 18, 19, 20]
+   },
+   {
+    "title": "Scripting and Platform Administration",
+    "objective": "Extend the platform with scripts and administer it safely.",
+    "scope": [
+     "Write client scripts, UI policies, business rules and UI actions for the application",
+     "Secure the data with ACLs and check the result with the access analyzer",
+     "Configure metrics, database views, plugins and the application manager",
+     "Plan instance administration: update sets, clones, upgrades, delegation and dictionary overrides, and set up an LDAP integration"
+    ],
+    "deliverables": [
+     "The scripts with a note on when each type runs",
+     "An ACL test matrix showing allowed and denied access",
+     "An administration runbook covering clone, upgrade and update set movement"
+    ],
+    "sessions": [21, 22, 23, 24, 25, 26, 27, 28]
+   }
+  ]
+ },
+ {
+  "domain": "Supply Chain Management",
+  "code": "SCM",
+  "projects": [
+   {
+    "title": "Distribution Network Design",
+    "objective": "Design the distribution network for a business and justify its shape.",
+    "scope": [
+     "Map the current flow of goods from source to customer",
+     "Assess the transportation modes and their cost and service trade-offs",
+     "Decide the warehousing strategy, allowing for the growth of online sales",
+     "Design the network and compare it with the current one on cost and service"
+    ],
+    "deliverables": [
+     "A network diagram of the current and proposed designs",
+     "A cost and service comparison of the two",
+     "A recommendation with the implementation steps"
+    ],
+    "sessions": [1, 2, 5]
+   },
+   {
+    "title": "Sourcing and Vendor Selection",
+    "objective": "Run a structured sourcing exercise and select a vendor on evidence.",
+    "scope": [
+     "Define the requirement and the selection criteria with their weights",
+     "Identify the potential vendors and gather their information",
+     "Score the vendors against the criteria and analyse the result",
+     "Assess and evaluate the chosen supply arrangement and its risks"
+    ],
+    "deliverables": [
+     "A weighted scoring matrix with the vendor evaluations",
+     "A sourcing recommendation with the reasoning",
+     "A risk assessment of the chosen vendor"
+    ],
+    "sessions": [3, 18]
+   },
+   {
+    "title": "Inventory Optimisation",
+    "objective": "Set the inventory policy for a set of items and show what it saves.",
+    "scope": [
+     "Classify the items with ABC analysis",
+     "Calculate the economic order quantity for the main items",
+     "Calculate the safety stock for the service level required",
+     "Assess whether just-in-time with a Kanban system suits any part of the range"
+    ],
+    "deliverables": [
+     "An inventory workbook with the ABC classification and the EOQ and safety stock calculations",
+     "The recommended policy per item class",
+     "A savings estimate against the current policy"
+    ],
+    "sessions": [4, 6, 12, 13]
+   },
+   {
+    "title": "Demand Forecasting Model",
+    "objective": "Forecast demand and show how good the forecast is.",
+    "scope": [
+     "Prepare the demand history and identify the trend and seasonality",
+     "Apply naive, seasonal and trend-based forecasting methods",
+     "Fit a regression forecast and compare it with the simpler methods",
+     "Run a break-even analysis on the decision the forecast supports"
+    ],
+    "deliverables": [
+     "The forecasting workbook with every method applied",
+     "An accuracy comparison across the methods on a holdout period",
+     "The break-even analysis with its conclusion"
+    ],
+    "sessions": [16, 17, 21, 22]
+   },
+   {
+    "title": "Lean Six Sigma Improvement Project",
+    "objective": "Improve a supply chain process using DMAIC and lean thinking.",
+    "scope": [
+     "Define the problem and measure the current performance with control charts",
+     "Analyse the root causes, applying the theory of constraints to find the bottleneck",
+     "Improve the process with lean thinking, and set the control plan to hold the gain",
+     "Compare the result with the case studies covered in the course"
+    ],
+    "deliverables": [
+     "A DMAIC project report with the data at each stage",
+     "Control charts from before and after the change",
+     "The control plan and the quality level achieved"
+    ],
+    "sessions": [7, 8, 9, 10, 11, 14, 15, 19, 20, 23, 24]
+   }
+  ]
+ },
+ {
+  "domain": "UI/UX Design",
+  "code": "UIUX",
+  "projects": [
+   {
+    "title": "User Research and Journey Mapping",
+    "objective": "Research the users of a product and map their journey through it.",
+    "scope": [
+     "Identify the stakeholders and the users, and say how they differ",
+     "Run the research to find the user needs, using interaction design principles",
+     "Map the user journey and mark the pain points",
+     "Turn the pain points into How Might We questions"
+    ],
+    "deliverables": [
+     "A research report with the method and the findings",
+     "A user journey map with the pain points marked",
+     "A set of How Might We statements for the next stage"
+    ],
+    "sessions": [1, 2, 3, 4, 5]
+   },
+   {
+    "title": "Grayscale Prototype and Usability Test",
+    "objective": "Sketch solutions, build a grayscale prototype and test it with users.",
+    "scope": [
+     "Generate solutions against the constraints and sketch them",
+     "Block out the grayscale screens and the user flow in Figma",
+     "Build a clickable prototype of the main flow",
+     "Run usability tests, applying the UX principles covered, and revise the design"
+    ],
+    "deliverables": [
+     "The grayscale prototype with its user flow",
+     "A usability test plan with the tasks and the findings",
+     "A revised prototype with a note on what changed and why"
+    ],
+    "sessions": [6, 7, 8]
+   },
+   {
+    "title": "High-Fidelity Interface Design",
+    "objective": "Turn the grayscale design into a finished interface.",
+    "scope": [
+     "Apply the UI principles to the layout, hierarchy and spacing",
+     "Choose the colour palette and the typography, with the reasoning",
+     "Build the high-fidelity screens in Figma",
+     "Analyse the result against a UI critique checklist and refine it"
+    ],
+    "deliverables": [
+     "The high-fidelity Figma file",
+     "A colour and type specification",
+     "A before and after comparison with the grayscale version"
+    ],
+    "sessions": [9, 10]
+   },
+   {
+    "title": "Design System and Responsive Style Guide",
+    "objective": "Build a reusable design system that works across devices and surfaces.",
+    "scope": [
+     "Build the component library with variants and states",
+     "Write the style guide covering colour, type, spacing and components",
+     "Extend the design to a responsive layout across breakpoints",
+     "Adapt the interface for a non-traditional surface and note what changed"
+    ],
+    "deliverables": [
+     "The Figma component library",
+     "The style guide document, including the responsive rules",
+     "The non-traditional surface design with its rationale"
+    ],
+    "sessions": [11, 12, 13, 14]
+   },
+   {
+    "title": "Design Portfolio and Job Application Pack",
+    "objective": "Present the work as a portfolio and prepare to apply for design roles.",
+    "scope": [
+     "Select the work and write a case study for each piece: problem, process, outcome",
+     "Produce the supporting graphics in Illustrator",
+     "Design and produce the CV in Photoshop",
+     "Prepare the application approach: target roles, portfolio link and outreach"
+    ],
+    "deliverables": [
+     "The portfolio with at least three case studies",
+     "The designed CV as a PDF",
+     "An application plan with the target roles listed"
+    ],
+    "sessions": [15, 16, 17]
+   }
+  ]
+ },
+ {
+  "domain": "VLSI",
+  "code": "VLSI",
+  "projects": [
+   {
+    "title": "CMOS Inverter and Logic Gate Design",
+    "objective": "Design and characterise the CMOS inverter and build logic gates from it.",
+    "scope": [
+     "Explain the MOS transistor operation and its characteristic curves",
+     "Design the CMOS inverter and extract its voltage transfer characteristic and noise margins",
+     "Size the transistors for a balanced switching threshold",
+     "Build NAND, NOR and complex gates and compare the design styles"
+    ],
+    "deliverables": [
+     "Schematics and simulation results for the inverter and gates",
+     "The extracted noise margins and switching threshold",
+     "A note on the sizing decisions and the design style chosen"
+    ],
+    "sessions": [1, 2, 3, 4, 5]
+   },
+   {
+    "title": "Digital Block with Finite State Machine",
+    "objective": "Design a digital block that combines combinational and sequential logic.",
+    "scope": [
+     "Design the combinational logic for the data path",
+     "Design the sequential elements with the appropriate flip-flops",
+     "Build the registers and counters the block needs",
+     "Design the FSM controller and verify the timing, including clock distribution"
+    ],
+    "deliverables": [
+     "The design with the state diagram and the state table",
+     "Simulation results showing the FSM transitions",
+     "A timing analysis with the setup and hold margins"
+    ],
+    "sessions": [6, 7, 8, 9, 10]
+   },
+   {
+    "title": "Arithmetic Unit Design",
+    "objective": "Design and compare the arithmetic building blocks.",
+    "scope": [
+     "Design at least two adder architectures and compare their delay and area",
+     "Design a multiplier and analyse its critical path",
+     "Design a shifter for the data width required",
+     "Recommend an architecture for a stated speed and area target"
+    ],
+    "deliverables": [
+     "Schematics or RTL for each block",
+     "A comparison table of delay, area and power",
+     "A recommendation with the supporting numbers"
+    ],
+    "sessions": [11, 12]
+   },
+   {
+    "title": "Memory Design Study",
+    "objective": "Design an SRAM array and compare it with the other memory types.",
+    "scope": [
+     "Design the SRAM cell and verify its read and write stability",
+     "Design the array with its decoders and sense amplifiers",
+     "Compare SRAM with DRAM and ROM on density, speed and retention",
+     "Choose a memory for a stated application and justify it"
+    ],
+    "deliverables": [
+     "The SRAM cell and array design with simulation results",
+     "A stability analysis for read and write",
+     "A memory comparison table with the recommendation"
+    ],
+    "sessions": [13, 14]
+   },
+   {
+    "title": "RTL to Sign-Off Design Flow",
+    "objective": "Take a design from Verilog RTL through to a signed-off physical implementation.",
+    "scope": [
+     "Write the RTL in Verilog using behavioural, structural and gate-level modelling",
+     "Synthesise and optimise the design, and review the reports",
+     "Run the physical design flow: floorplanning, placement, routing and clock tree synthesis",
+     "Apply low power techniques, add design for testability with BIST, and complete verification and sign-off"
+    ],
+    "deliverables": [
+     "The Verilog source with its testbench",
+     "Synthesis and physical design reports at each stage",
+     "A sign-off summary covering timing, power and test coverage, with a note on the FPGA and ASIC choice"
+    ],
+    "sessions": [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+   }
+  ]
+ }
+]

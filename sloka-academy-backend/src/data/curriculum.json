@@ -1,0 +1,4415 @@
+[
+ {
+  "domain": ".NET",
+  "sheetColumn": "B",
+  "sheetHeader": ".NET",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "C# Fundamentals | Variables, Data Types & Basic Syntax"
+   },
+   {
+    "n": 2,
+    "topic": "C# Foundations Explained | Build Strong Programming Basics for .NET Development"
+   },
+   {
+    "n": 3,
+    "topic": "C# OOP Concepts Explained | Classes, Objects, Inheritance and Collections"
+   },
+   {
+    "n": 4,
+    "topic": "C# OOP Concepts Explained | Object-Oriented Programming for Beginners"
+   },
+   {
+    "n": 5,
+    "topic": "Advanced C# Concepts Explained | Build Strong .NET Programming Foundations"
+   },
+   {
+    "n": 6,
+    "topic": "ASP.NET Core Application Environment Setup | Build Your First"
+   },
+   {
+    "n": 7,
+    "topic": "ASP.NET Core MVC First Project Explained | Build Your First MVC Application Step by Step"
+   },
+   {
+    "n": 8,
+    "topic": "ASP.NET Core MVC First Project Explained | Project Layout and Request Lifecycle"
+   },
+   {
+    "n": 9,
+    "topic": "ASP.NET Core Controllers Explained | Full Stack Backend Development Tutorial"
+   },
+   {
+    "n": 10,
+    "topic": "ASP.NET Core Routing Explained | Conventional, Attribute and Parameter Routing"
+   },
+   {
+    "n": 11,
+    "topic": "ASP.NET Core Action Selectors, Filters, Middleware and Async Actions Explained"
+   },
+   {
+    "n": 12,
+    "topic": "HTML Foundation for ASP.NET Core Explained | Build Strong Web UI Basics for MVC Applications"
+   },
+   {
+    "n": 13,
+    "topic": "ASP.NET Core Layout Pages Explained | Build Reusable UI Structure in MVC Applications"
+   },
+   {
+    "n": 14,
+    "topic": "ASP.NET Core Razor View Pages Explained | Build Dynamic UI in MVC Applications"
+   },
+   {
+    "n": 15,
+    "topic": "Form and Model Binding in ASP.NET Core Explained"
+   },
+   {
+    "n": 16,
+    "topic": "FormCollection in ASP.NET Core Explained"
+   },
+   {
+    "n": 17,
+    "topic": "Validation in ASP.NET Core Explained | Data Annotations and Model Validation"
+   },
+   {
+    "n": 18,
+    "topic": "State Management and Security in ASP.NET Core Explained"
+   },
+   {
+    "n": 19,
+    "topic": "Dependency Injection in ASP.NET Core Part 1 | Understanding DI Foundations for Real Projects"
+   },
+   {
+    "n": 20,
+    "topic": "Dependency Injection in ASP.NET Core Part 2 | Service Lifetimes and Real Implementation"
+   },
+   {
+    "n": 21,
+    "topic": "ASP.NET Core Dependency Injection Explained | Configuration, Service Layer and Clean Architecture"
+   },
+   {
+    "n": 22,
+    "topic": "Dependency Injection in ASP.NET Core Explained | Build Clean and Testable .NET Applications"
+   },
+   {
+    "n": 23,
+    "topic": "Dependency Injection in ASP.NET Core Explained | Implementation and Testing for Beginners"
+   }
+  ]
+ },
+ {
+  "domain": "Agentic AI",
+  "sheetColumn": "D",
+  "sheetHeader": "AgenticAi",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Agentic AI Class"
+   },
+   {
+    "n": 2,
+    "topic": "Evolution of AI From Rule-Based Systems to Autonomous Agents"
+   },
+   {
+    "n": 3,
+    "topic": "AI Real World Use Cases"
+   },
+   {
+    "n": 4,
+    "topic": "Agent Architecture Explained How Agentic AI Systems Work"
+   },
+   {
+    "n": 5,
+    "topic": "Agentic AI Workflow Components Explained Beginner Friendly"
+   },
+   {
+    "n": 6,
+    "topic": "Agentic Workflows Explained Step-Based vs Event-Driven AI Systems"
+   },
+   {
+    "n": 7,
+    "topic": "AI Agents Event-Driven Workflows Explained Tool Integration"
+   },
+   {
+    "n": 8,
+    "topic": "How Prompt Engineering Works in Agentic AI Systems"
+   },
+   {
+    "n": 9,
+    "topic": "Context Handling Strategies Explained How AI Agents Manage Context"
+   },
+   {
+    "n": 11,
+    "topic": "AI Agent Project Problem Statement Explained"
+   },
+   {
+    "n": 12,
+    "topic": "AI Agent Project Problem Statement Explained"
+   },
+   {
+    "n": 13,
+    "topic": "Multi-Agent System Architecture Explained"
+   },
+   {
+    "n": 14,
+    "topic": "Multi-Agent Orchestration Explained"
+   },
+   {
+    "n": 15,
+    "topic": "Multi-Agent Task Delegation Explained"
+   },
+   {
+    "n": 16,
+    "topic": "Agentic AI Practical Hands-on Build Part 1"
+   },
+   {
+    "n": 17,
+    "topic": "Build an AI Agent Practical Part 2"
+   },
+   {
+    "n": 18,
+    "topic": "Agentic AI with n8n Build AI Workflows Step-by-Step"
+   }
+  ]
+ },
+ {
+  "domain": "AI/ML",
+  "sheetColumn": "F",
+  "sheetHeader": "AI\\ML",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to AI, Search, and Course Overview"
+   },
+   {
+    "n": 2,
+    "topic": "Search Continued: Strategies and Techniques"
+   },
+   {
+    "n": 3,
+    "topic": "Search Algorithms: A* and A-Star Search"
+   },
+   {
+    "n": 4,
+    "topic": "A* Algorithm Deep Dive and Analysis"
+   },
+   {
+    "n": 5,
+    "topic": "Proof of Optimality, Heuristics, and Algorithm Analysis"
+   },
+   {
+    "n": 6,
+    "topic": "From Search Algorithms to Neural Networks"
+   },
+   {
+    "n": 7,
+    "topic": "Perceptron Training Algorithm and Neural Foundations"
+   },
+   {
+    "n": 8,
+    "topic": "Computing Power of Perceptrons and Hyperplane Analysis"
+   },
+   {
+    "n": 9,
+    "topic": "Perceptron Capacity, Feedforward Neural Networks (FFNN)"
+   },
+   {
+    "n": 10,
+    "topic": "Backpropagation Algorithm: How AI Detects Patterns"
+   },
+   {
+    "n": 11,
+    "topic": "Sigmoid and Softmax Functions: Deep Learning Foundations"
+   },
+   {
+    "n": 12,
+    "topic": "Sigmoid and Softmax Neurons, Derivatives, and Weight Updates"
+   },
+   {
+    "n": 13,
+    "topic": "Neural Networks Demystified: Backprop and Gradients Deep Dive"
+   },
+   {
+    "n": 14,
+    "topic": "Backpropagation to Logic: Vanishing Gradient and ReLU"
+   },
+   {
+    "n": 15,
+    "topic": "Formal Logic: Hilbert System, Theorems, and Proofs"
+   },
+   {
+    "n": 16,
+    "topic": "Predicate Calculus: Resolution and Refutation"
+   },
+   {
+    "n": 17,
+    "topic": "Predicate Calculus: Logical Inference and WH-Questions"
+   },
+   {
+    "n": 18,
+    "topic": "Interpretation in Predicate Calculus: WH-Questions and Chess AI"
+   },
+   {
+    "n": 19,
+    "topic": "Prolog Programming and Introduction to Support Vector Machines (SVM)"
+   },
+   {
+    "n": 20,
+    "topic": "SVM: Hard and Soft Margins, Slack Variables, and Outlier Handling"
+   },
+   {
+    "n": 21,
+    "topic": "SVM: Primal-Dual Formulation, KKT Conditions, and Kernel Trick"
+   },
+   {
+    "n": 22,
+    "topic": "SVM Implementation and Introduction to Hidden Markov Models (HMM)"
+   },
+   {
+    "n": 23,
+    "topic": "Mastering Sequence Labeling with HMMs and Viterbi Algorithm"
+   },
+   {
+    "n": 24,
+    "topic": "Probability Computation: Forward-Backward, Expectation-Maximization"
+   },
+   {
+    "n": 25,
+    "topic": "Linear Regression: Least Squares and Optimization"
+   },
+   {
+    "n": 26,
+    "topic": "Parameter Estimation with MLE, MAP, and Intro to Logistic Regression"
+   },
+   {
+    "n": 27,
+    "topic": "Multiclass Logistic Regression, Decision Trees, and Entropy"
+   },
+   {
+    "n": 28,
+    "topic": "Decision Trees: Entropy and Information Gain"
+   },
+   {
+    "n": 29,
+    "topic": "Human-Centered AI: Biases, Challenges, and Ethical Considerations"
+   },
+   {
+    "n": 30,
+    "topic": "The Vicious Cycles of AI: Biases in Recommendation Systems"
+   },
+   {
+    "n": 31,
+    "topic": "AI Gets Real: Powering Robots, Logistics, and Finance"
+   }
+  ]
+ },
+ {
+  "domain": "AutoCAD",
+  "sheetColumn": "H",
+  "sheetHeader": "AutoCAD",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to drawing and engineering drawing, types of drawings in AEC"
+   },
+   {
+    "n": 2,
+    "topic": "Types of drawings in AEC, merits and demerits of engineering drawing"
+   },
+   {
+    "n": 3,
+    "topic": "Introduction to AUTOCAD, application, merits and demerits of AUTOCAD"
+   },
+   {
+    "n": 4,
+    "topic": "Introduction to drawing tools"
+   },
+   {
+    "n": 5,
+    "topic": "Line, polyline, circle, arc, rectangle, polygon, ellipse, hatch"
+   },
+   {
+    "n": 6,
+    "topic": "Secondary tool"
+   },
+   {
+    "n": 7,
+    "topic": "Spline, ray, xline, divide, measure, region, wipeout, donut, revision cloud"
+   },
+   {
+    "n": 8,
+    "topic": "Introduction to modification tools"
+   },
+   {
+    "n": 9,
+    "topic": "Move, copy, stretch, rotate, mirror, scale, trim, extend, fillet, chamfer, blend curve"
+   },
+   {
+    "n": 10,
+    "topic": "Array, erase, explode, offset, lengthen, align, break, break at a point, join, reverse"
+   },
+   {
+    "n": 11,
+    "topic": "Introduction to annotation and layers toolsand miscellaneous tools used"
+   },
+   {
+    "n": 12,
+    "topic": "Annotation"
+   },
+   {
+    "n": 13,
+    "topic": "Working with text, dimension, table, leader, markup, annotation scale"
+   },
+   {
+    "n": 14,
+    "topic": "Add layer, delete layer, make current, groups, filters, layer state manager"
+   },
+   {
+    "n": 15,
+    "topic": "Working with floor plan, section, elevation"
+   },
+   {
+    "n": 16,
+    "topic": "Design of stair case, footing, section view and elevation of the project"
+   },
+   {
+    "n": 17,
+    "topic": "Working with insert"
+   },
+   {
+    "n": 18,
+    "topic": "Working with blocks, write block, attributes"
+   },
+   {
+    "n": 19,
+    "topic": "Working with 3d modeling tools, mesh, solid editing,"
+   },
+   {
+    "n": 20,
+    "topic": "Design of components used for our project"
+   }
+  ]
+ },
+ {
+  "domain": "AWS",
+  "sheetColumn": "J",
+  "sheetHeader": "AWS",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "AWS - Introduction"
+   },
+   {
+    "n": 2,
+    "topic": "Client Server Architecture"
+   },
+   {
+    "n": 3,
+    "topic": "Overview"
+   },
+   {
+    "n": 4,
+    "topic": "Data Center"
+   },
+   {
+    "n": 5,
+    "topic": "Data Center Infrastructure"
+   },
+   {
+    "n": 6,
+    "topic": "Management Console & Group Of Service"
+   },
+   {
+    "n": 7,
+    "topic": "3T'S Elasticity Scalability High Availability"
+   },
+   {
+    "n": 8,
+    "topic": "Regions and Availability zones"
+   },
+   {
+    "n": 9,
+    "topic": "Services EC2, Elastic Beanstalk, Light Sail, Lambda"
+   },
+   {
+    "n": 10,
+    "topic": "Storage S3, EBS"
+   },
+   {
+    "n": 11,
+    "topic": "EFS, Data Services"
+   },
+   {
+    "n": 12,
+    "topic": "VPC, Route53, Cloud Front"
+   },
+   {
+    "n": 13,
+    "topic": "IAM, Cloud Watch, Cloud Trail"
+   },
+   {
+    "n": 14,
+    "topic": "IAM Service"
+   },
+   {
+    "n": 15,
+    "topic": "IAM Groups IAM Roles"
+   },
+   {
+    "n": 16,
+    "topic": "IAM TAGS, Trusted Advisor, Inspector"
+   },
+   {
+    "n": 17,
+    "topic": "IAM Practicals and AWS sign in Console"
+   },
+   {
+    "n": 18,
+    "topic": "IAM Roles and Policies"
+   },
+   {
+    "n": 19,
+    "topic": "EC2 Service, EC2 Families⧸Instance Type"
+   },
+   {
+    "n": 20,
+    "topic": "EC2 Volumes, EBS Volumes, Instance Store Volume, EBS Central Storage"
+   },
+   {
+    "n": 21,
+    "topic": "EC2 Instance, EBS Snapshot Standard & Archive Tier, FSR (Fast Snapshot Restore)"
+   },
+   {
+    "n": 22,
+    "topic": "EC2 Instance Key-Pair, Cluster Networking Instance"
+   },
+   {
+    "n": 23,
+    "topic": "EC2 Security Groups, NACL"
+   },
+   {
+    "n": 24,
+    "topic": "EC2 Instance Auto-Scaling, Elastic Load Balancer"
+   },
+   {
+    "n": 25,
+    "topic": "Types of IP's, GA (Global Accelerator)"
+   },
+   {
+    "n": 26,
+    "topic": "EC2 Practicals, AWS Console"
+   },
+   {
+    "n": 27,
+    "topic": "EC2 Practicals 2 = EC2 Instance Console"
+   },
+   {
+    "n": 28,
+    "topic": "EC2 Practicals 3 = EC2 Instance Console"
+   },
+   {
+    "n": 29,
+    "topic": "EC2 Practicals 4 = EC2 Instance Console"
+   },
+   {
+    "n": 30,
+    "topic": "EC2 Instance Load Balancer"
+   },
+   {
+    "n": 31,
+    "topic": "EC2 Practical 5 Load Balancer"
+   },
+   {
+    "n": 32,
+    "topic": "EC2 Practicals 6 = Auto Scaling"
+   },
+   {
+    "n": 33,
+    "topic": "CloudWatch Alarms Events & Logs"
+   },
+   {
+    "n": 34,
+    "topic": "CloudWatch Practicals Alarms Events & Lambda AWS Console"
+   },
+   {
+    "n": 35,
+    "topic": "CloudWatch Logs Practicals AWS Console"
+   },
+   {
+    "n": 36,
+    "topic": "Elastic Beanstalk, Elastic Beanstalk Architecture, Blue Green Deployment"
+   },
+   {
+    "n": 37,
+    "topic": "S3 = Simple Storage Service, S3 Versioning"
+   },
+   {
+    "n": 38,
+    "topic": "S3 Storage Classes, Glacier, LCM Rules, CORS, CRR, SRR, Encryption"
+   },
+   {
+    "n": 39,
+    "topic": "S3 Requester Pay S3 Event Notification S3 Batch operations S3 Access Point S3 Pra"
+   },
+   {
+    "n": 40,
+    "topic": "S3 CORS Bucket"
+   },
+   {
+    "n": 41,
+    "topic": "EFS Service Demo & Practicals AWS Console"
+   },
+   {
+    "n": 42,
+    "topic": "CLI Tutorial & Practical in AWS Console"
+   },
+   {
+    "n": 43,
+    "topic": "Transfer Family Service Tutorial & Practicals"
+   },
+   {
+    "n": 44,
+    "topic": "Storage Gateway Service Tutorial & Practicals"
+   },
+   {
+    "n": 45,
+    "topic": "RDS, RDS Proxy"
+   },
+   {
+    "n": 46,
+    "topic": "RDS Practical"
+   },
+   {
+    "n": 47,
+    "topic": "Elastic Cache Service, Redis Tutorial & Practical"
+   },
+   {
+    "n": 48,
+    "topic": "DynamoDB, Indexes"
+   },
+   {
+    "n": 49,
+    "topic": "DynamoDB Provisioning Capacity Practical in console"
+   },
+   {
+    "n": 50,
+    "topic": "Route53 Introduction Tutorial"
+   },
+   {
+    "n": 51,
+    "topic": "Route53 Practical"
+   },
+   {
+    "n": 52,
+    "topic": "VPC"
+   },
+   {
+    "n": 53,
+    "topic": "VPC Practical in AWS Console"
+   },
+   {
+    "n": 54,
+    "topic": "VPC Peering Practical in AWS Console"
+   }
+  ]
+ },
+ {
+  "domain": "Bioinformatics",
+  "sheetColumn": "L",
+  "sheetHeader": "Bioinformatics",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Course Introduction and Syllabus Overview (CADD, Molecular Modeling, R Programming)"
+   },
+   {
+    "n": 2,
+    "topic": "Introduction to the Linux Operating System (Kernel, Shell, File System, Users)"
+   },
+   {
+    "n": 3,
+    "topic": "Basic Linux Commands (pwd, mkdir, cat, wc, man, Paths, Permissions)"
+   },
+   {
+    "n": 4,
+    "topic": "Navigating the Linux File System (Hands-On 2: mkdir, cd, pwd, ls, rmdir, cat redirection)"
+   },
+   {
+    "n": 5,
+    "topic": "Copying, Moving and Renaming Files and Directories (cp, mv)"
+   },
+   {
+    "n": 6,
+    "topic": "The vi/vim Text Editor (Command and Insert Modes, Hands-On 4)"
+   },
+   {
+    "n": 7,
+    "topic": "Basic Linux Command Practice (whoami, who, date, echo, cat, wc, ls)"
+   },
+   {
+    "n": 8,
+    "topic": "Directory Management (mkdir, rmdir, rm -r, ls options)"
+   },
+   {
+    "n": 9,
+    "topic": "File Handling Practice (cat, cmp, cp, rm, wildcards)"
+   },
+   {
+    "n": 10,
+    "topic": "Absolute and Relative Paths (cd and cp with . and ..)"
+   },
+   {
+    "n": 11,
+    "topic": "Relative Path Navigation Practice (cd and cp across directories)"
+   },
+   {
+    "n": 12,
+    "topic": "Vi Editor Practice and Installing Packages (apt-get, vim)"
+   },
+   {
+    "n": 13,
+    "topic": "Compressing and Archiving Files (Hands-On 5: gzip, gunzip, tar) and Installing Software"
+   },
+   {
+    "n": 14,
+    "topic": "File Permissions (ls -l, chmod) and Process Management (ps, top, kill)"
+   },
+   {
+    "n": 15,
+    "topic": "Archiving and Compression Practice (tar, gzip, gunzip)"
+   },
+   {
+    "n": 16,
+    "topic": "Pattern Searching with grep (options and wildcards)"
+   },
+   {
+    "n": 17,
+    "topic": "Grep with Regular Expressions (anchors, character sets, /etc/passwd)"
+   },
+   {
+    "n": 18,
+    "topic": "Grep Regular Expressions (character ranges) and Package Installation"
+   },
+   {
+    "n": 19,
+    "topic": "Chmod Permission Modes and Introduction to Shell Scripting (if–else)"
+   },
+   {
+    "n": 20,
+    "topic": "File Ownership (chown, chmod) and Basic Networking Commands (ifconfig, ping)"
+   },
+   {
+    "n": 21,
+    "topic": "Disk Usage and File Searching (df, find, scp) with Command Revision"
+   },
+   {
+    "n": 22,
+    "topic": "Linux Internet/Intranet Services (Networking Basics, NIS, Red Hat Installation)"
+   }
+  ]
+ },
+ {
+  "domain": "Blockchain",
+  "sheetColumn": "N",
+  "sheetHeader": "Blockchain",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to Blockchain and Cryptocurrency (history, Satoshi Nakamoto, industry adoption)"
+   },
+   {
+    "n": 2,
+    "topic": "Cryptographic Hashing (SHA-256) and How a Blockchain Works (visual block/chain demo)"
+   },
+   {
+    "n": 3,
+    "topic": "Bitcoin Whitepaper Walkthrough (P2P electronic cash, timestamp server, proof-of-work, mining difficulty)"
+   },
+   {
+    "n": 4,
+    "topic": "Building a Simple Blockchain in Python and Consensus Mechanisms (PoW, PoS, PoA, Sybil resistance)"
+   },
+   {
+    "n": 5,
+    "topic": "Discussion Session: Web3 Careers and LinkedIn Profile/Networking (unclear)"
+   },
+   {
+    "n": 6,
+    "topic": "Introduction to Smart Contracts and Solidity Basics (Remix IDE, data types)"
+   },
+   {
+    "n": 7,
+    "topic": "Solidity Hands-On: User Profile Contract (structs, mappings, modifiers, events) in Remix"
+   },
+   {
+    "n": 8,
+    "topic": "Ethereum Virtual Machine (EVM) Internals and Extending the UserStorage Contract (constructor, owner)"
+   },
+   {
+    "n": 9,
+    "topic": "Solidity Inheritance and Interfaces (Solidity by Example) and Contract Architecture Design"
+   },
+   {
+    "n": 10,
+    "topic": "MetaMask Wallet and Custom Networks (Polygon), Exploring DeFi Contracts (Aave) on GitHub"
+   },
+   {
+    "n": 11,
+    "topic": "Creating an ERC-20 Token with OpenZeppelin (AccessControl, minting) in Hardhat, Alchemy RPC Setup"
+   },
+   {
+    "n": 12,
+    "topic": "Deploying Smart Contracts to a Testnet with Hardhat (network config, Ignition) and Chainlink Overview"
+   },
+   {
+    "n": 13,
+    "topic": "NFTs and the ERC-721 Standard with OpenZeppelin (transfers, safeTransferFrom) in Remix"
+   },
+   {
+    "n": 14,
+    "topic": "NFT Minting Website Project: Hardhat Deployment to Sepolia and Etherscan Verification"
+   },
+   {
+    "n": 15,
+    "topic": "Hackathon Preparation and Web3 Project Ideas (ETHOnline 2024, Superteam Build) (unclear)"
+   }
+  ]
+ },
+ {
+  "domain": "Business Analytics",
+  "sheetColumn": "P",
+  "sheetHeader": "Business Analytics",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to Business Analytics and Course Overview"
+   },
+   {
+    "n": 2,
+    "topic": "Python programming -Data Types and Descriptive Statistics Fundamentals"
+   },
+   {
+    "n": 3,
+    "topic": "Data Visualization and Dashboard Design"
+   },
+   {
+    "n": 4,
+    "topic": "Business Intelligence Concepts and Architecture"
+   },
+   {
+    "n": 5,
+    "topic": "OLAP vs OLTP Systems and Operations"
+   },
+   {
+    "n": 6,
+    "topic": "Data Mining Concepts and Applications"
+   },
+   {
+    "n": 7,
+    "topic": "Predictive Analytics and Regression Analysis"
+   },
+   {
+    "n": 8,
+    "topic": "Machine Learning Fundamentals for Business"
+   },
+   {
+    "n": 9,
+    "topic": "Classification Techniques and Decision Trees"
+   },
+   {
+    "n": 10,
+    "topic": "Clustering Analysis and Customer Segmentation"
+   },
+   {
+    "n": 11,
+    "topic": "Time Series Analysis and Forecasting Methods"
+   },
+   {
+    "n": 12,
+    "topic": "Prescriptive Analytics and Optimization Techniques"
+   },
+   {
+    "n": 13,
+    "topic": "Marketing Analytics and Campaign Optimization"
+   },
+   {
+    "n": 14,
+    "topic": "Financial Analytics and Risk Management"
+   },
+   {
+    "n": 15,
+    "topic": "HR Analytics and Workforce Management"
+   },
+   {
+    "n": 16,
+    "topic": "Supply Chain and Operations Analytics"
+   },
+   {
+    "n": 17,
+    "topic": "Big Data, AI and Future of Business Analytics"
+   }
+  ]
+ },
+ {
+  "domain": "Clinical SAS",
+  "sheetColumn": "R",
+  "sheetHeader": "ClinicalSAS",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Clinical SAS for Beginners - Day 1 Introduction"
+   },
+   {
+    "n": 2,
+    "topic": "Beginner’s Guide to R Programming： R and R Studio Overview"
+   },
+   {
+    "n": 3,
+    "topic": "Mastering Base and Advanced SAS - Demo Class"
+   },
+   {
+    "n": 4,
+    "topic": "SAS Character Functions - SUBSTR and SCAN with Domain Examples"
+   },
+   {
+    "n": 5,
+    "topic": "SDTM Relative Timing Variables - Explained with SAS and ADaM"
+   },
+   {
+    "n": 6,
+    "topic": "SDTM DM Domain - Handling Demographics Date and Time Variables"
+   },
+   {
+    "n": 7,
+    "topic": "SDTM SE Domain - Breaking Down Subject Elements"
+   },
+   {
+    "n": 8,
+    "topic": "SDTM Exposure Domains - EX vs EC Key Differences"
+   },
+   {
+    "n": 9,
+    "topic": "SDTM Trial Design Domains - TI TA TE and TV Explained Part 1"
+   },
+   {
+    "n": 10,
+    "topic": "Clinical SAS Training - Understanding SDTM DM Demographics"
+   },
+   {
+    "n": 11,
+    "topic": "SAS Training for TRTEMFL - Simplifying Adverse Events in Clinical Trials"
+   },
+   {
+    "n": 12,
+    "topic": "Master TRTEMFL in SDTM ADaM and TLF - Complete Coding Guide"
+   },
+   {
+    "n": 13,
+    "topic": "Learn R Programming - Complete Introduction for Beginners"
+   },
+   {
+    "n": 14,
+    "topic": "Comparing R SAS and Python - Key Differences for Data Scientists"
+   },
+   {
+    "n": 15,
+    "topic": "Scope of SAS Macro Variables"
+   },
+   {
+    "n": 16,
+    "topic": "Programming Basics - Numeric and Integer Data Types"
+   },
+   {
+    "n": 17,
+    "topic": "Programming Basics - Logical Data Types Explained"
+   },
+   {
+    "n": 18,
+    "topic": "Learn dplyr in R with tidyverse - Hands-On Project"
+   },
+   {
+    "n": 19,
+    "topic": "R Control Structures - Loops and If-Else Through Mini Project"
+   }
+  ]
+ },
+ {
+  "domain": "Cyber Security",
+  "sheetColumn": "T",
+  "sheetHeader": "CyberSecurity",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Cyber security",
+    "placeholder": true
+   },
+   {
+    "n": 2,
+    "topic": "Cyber security",
+    "placeholder": true
+   },
+   {
+    "n": 3,
+    "topic": "Cyber security",
+    "placeholder": true
+   },
+   {
+    "n": 4,
+    "topic": "Cyber security",
+    "placeholder": true
+   },
+   {
+    "n": 5,
+    "topic": "Cyber security",
+    "placeholder": true
+   },
+   {
+    "n": 6,
+    "topic": "Outcome driven project- Analyze a network & implement encryption"
+   },
+   {
+    "n": 7,
+    "topic": "Outcome Driven Project- Analyze & Detect Malware"
+   },
+   {
+    "n": 8,
+    "topic": "Access Control and Authentication"
+   },
+   {
+    "n": 9,
+    "topic": "Firewall and Intrusion Prevention Systems"
+   },
+   {
+    "n": 10,
+    "topic": "Outcome Driven Project- Implement Firewall & d IPS on a Network"
+   },
+   {
+    "n": 11,
+    "topic": "Web Application Security & Vulnerabilities"
+   },
+   {
+    "n": 12,
+    "topic": "Cloud Security and Virtualization"
+   },
+   {
+    "n": 13,
+    "topic": "Outcome Driven Project- Implement Security Measures for a Cloud Environment"
+   },
+   {
+    "n": 14,
+    "topic": "Mobile Device Security & Management"
+   },
+   {
+    "n": 15,
+    "topic": "Cryptography and Digital Signatures"
+   },
+   {
+    "n": 16,
+    "topic": "Outcome Driven Project- Implement Cryptography and Digital Signatures"
+   },
+   {
+    "n": 17,
+    "topic": "Incident Response and Management"
+   },
+   {
+    "n": 18,
+    "topic": "Outcome Driven Project- Develop an Incident Response Plan"
+   },
+   {
+    "n": 19,
+    "topic": "Outcome Driven Project- Ensure Compliance with Cybersecurity Regulations"
+   },
+   {
+    "n": 20,
+    "topic": "Social Engineering and Phishing Attacks"
+   }
+  ]
+ },
+ {
+  "domain": "Data Analytics",
+  "sheetColumn": "V",
+  "sheetHeader": "Data Analytics",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Foundations of Data Science Understand common careers and industries"
+   },
+   {
+    "n": 2,
+    "topic": "Explain how data professionals preserve data privacy and ethics"
+   },
+   {
+    "n": 3,
+    "topic": "Explain how Python is used by data professionals, Explore basic Python building blocks"
+   },
+   {
+    "n": 4,
+    "topic": "Understand loops, control statements, and string manipulation"
+   },
+   {
+    "n": 5,
+    "topic": "Correlation & Regression"
+   },
+   {
+    "n": 6,
+    "topic": "Data Cleaning Imputation Technique Nora & Chi- square"
+   },
+   {
+    "n": 7,
+    "topic": "Scattered diagram Estimation and hypothesis testing Sampling distribution"
+   },
+   {
+    "n": 8,
+    "topic": "Data Analytics- OVerview Importance of Data Analytics Types of Data Analytics"
+   },
+   {
+    "n": 9,
+    "topic": "Descriptive Analytics Diagnostic analytics Predictive analytics"
+   },
+   {
+    "n": 10,
+    "topic": "Prescriptive analytics & Benefits of Data Analytics"
+   },
+   {
+    "n": 11,
+    "topic": "Maths Functions Pivot Table Conditional Statements Slicers"
+   },
+   {
+    "n": 12,
+    "topic": "Charts Type of Charts Data Analytics package Advance formula for analysis"
+   },
+   {
+    "n": 13,
+    "topic": "Sorting, Filtering Cleaning Data with text function Lookup functions Dashboard Creation"
+   },
+   {
+    "n": 14,
+    "topic": "Basics of Tableau Connecting different file format"
+   },
+   {
+    "n": 15,
+    "topic": "Joining and data blending Tableau report creation Data labels Tableau charts"
+   },
+   {
+    "n": 16,
+    "topic": "Different type of charts creation and building reports"
+   },
+   {
+    "n": 17,
+    "topic": "Cleaning Data with text function Lookup functions"
+   },
+   {
+    "n": 18,
+    "topic": "Dashboard Creation Sorting, Filtering Cleaning Data with text function"
+   },
+   {
+    "n": 19,
+    "topic": "Creation of Dashboard Formatting of Dashboard Create a story Tableau server"
+   },
+   {
+    "n": 20,
+    "topic": "Create a story Tableau server"
+   },
+   {
+    "n": 21,
+    "topic": "Basic of SQL SQL joins SQL aggregation SQL Subqueries and Temporary tables"
+   },
+   {
+    "n": 22,
+    "topic": "SQL data Cleaning Advanced SQL window functions Advantage of SQL joins"
+   },
+   {
+    "n": 23,
+    "topic": "Basics of Tableau Connecting different file format"
+   }
+  ]
+ },
+ {
+  "domain": "Data Engineering",
+  "sheetColumn": "X",
+  "sheetHeader": "Data Engineering",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Fundamentals of Data Engineering"
+   },
+   {
+    "n": 2,
+    "topic": "Understanding Billing Concepts"
+   },
+   {
+    "n": 3,
+    "topic": "IAM and Service Account Concepts"
+   },
+   {
+    "n": 4,
+    "topic": "Cloud Storage Concepts"
+   },
+   {
+    "n": 5,
+    "topic": "Cloud Storage Hands-on with SQL and GCS"
+   },
+   {
+    "n": 6,
+    "topic": "Cloud Storage Transfer from URL to GCS"
+   },
+   {
+    "n": 7,
+    "topic": "Cloud Storage Transfer from Local Machine"
+   },
+   {
+    "n": 8,
+    "topic": "Cloud Storage Data Transfer Job GCS to GCS"
+   },
+   {
+    "n": 9,
+    "topic": "Cloud Storage Object Lifecycle Management"
+   },
+   {
+    "n": 10,
+    "topic": "Cloud Storage CMEK and Signed URLs"
+   },
+   {
+    "n": 11,
+    "topic": "Data Modeling Concepts"
+   },
+   {
+    "n": 12,
+    "topic": "Data Fusion and Cloud Composer"
+   },
+   {
+    "n": 13,
+    "topic": "BigQuery Working with JSON Data Type"
+   },
+   {
+    "n": 14,
+    "topic": "BigQuery Primary and Foreign Keys"
+   },
+   {
+    "n": 15,
+    "topic": "BigQuery Cloud SQL Federated Queries"
+   },
+   {
+    "n": 16,
+    "topic": "BigQuery Extract from GCS using Dataflow and Python"
+   },
+   {
+    "n": 17,
+    "topic": "BigQuery Load Data into Cloud Spanner from GCS"
+   },
+   {
+    "n": 18,
+    "topic": "BigQuery Load JSON from GCS using Cloud Composer"
+   },
+   {
+    "n": 19,
+    "topic": "BigQuery Build Data Pipeline using Dataform"
+   },
+   {
+    "n": 20,
+    "topic": "Azure Synapse Introduction and Architecture"
+   },
+   {
+    "n": 21,
+    "topic": "Azure Synapse Workspaces and SQL Pools"
+   },
+   {
+    "n": 22,
+    "topic": "Azure Synapse Data Integration and Pipelines"
+   },
+   {
+    "n": 23,
+    "topic": "Azure Synapse Spark Pools and Notebooks"
+   },
+   {
+    "n": 24,
+    "topic": "Azure Synapse Data Lake Integration"
+   },
+   {
+    "n": 25,
+    "topic": "Azure Synapse Serverless SQL Pools"
+   },
+   {
+    "n": 26,
+    "topic": "Azure Synapse Security and Access Control"
+   },
+   {
+    "n": 27,
+    "topic": "Azure Synapse Performance Optimization"
+   },
+   {
+    "n": 28,
+    "topic": "Azure Synapse Monitoring and Management"
+   },
+   {
+    "n": 29,
+    "topic": "Azure Synapse Projects and Best Practices"
+   }
+  ]
+ },
+ {
+  "domain": "Data Science",
+  "sheetColumn": "Z",
+  "sheetHeader": "Data Science",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to Data Science and Python Basics"
+   },
+   {
+    "n": 2,
+    "topic": "Python Basics Variables, data types, loops, conditions, & functions"
+   },
+   {
+    "n": 3,
+    "topic": "Data Acquisition Data sources, data formats, Methods to collect and clean data"
+   },
+   {
+    "n": 4,
+    "topic": "Data Exploration Descriptive statistics, data visualization, & correlation analysis"
+   },
+   {
+    "n": 5,
+    "topic": "Data Preparation Data cleaning, feature scaling, encoding categorical data"
+   },
+   {
+    "n": 6,
+    "topic": "Overview of machine learning, types of machine learning algorithms, & supervised learning"
+   },
+   {
+    "n": 7,
+    "topic": "Data cleaning project using Python & Pandas during the live session"
+   },
+   {
+    "n": 8,
+    "topic": "Linear Regression Simple linear regression, multiple linear regression"
+   },
+   {
+    "n": 9,
+    "topic": "Classification Logistic regression, K-Nearest Neighbors, & model evaluation"
+   },
+   {
+    "n": 10,
+    "topic": "Decision Trees Introduction to decision trees, Gini index, & Information gain"
+   },
+   {
+    "n": 11,
+    "topic": "Random Forest Introduction to random forests, bagging, and boosting"
+   },
+   {
+    "n": 12,
+    "topic": "Supervised learning project using scikit-learn during the live session"
+   },
+   {
+    "n": 13,
+    "topic": "Introduction to unsupervised learning, clustering algorithms, and K-Means clustering"
+   },
+   {
+    "n": 14,
+    "topic": "Introduction to principal component analysis (PCA) and t-Distributed (t-SNE)"
+   },
+   {
+    "n": 15,
+    "topic": "Introduction to NLP, tokenization, stemming, & lemmatization"
+   },
+   {
+    "n": 16,
+    "topic": "Introduction to sentiment analysis, preprocessing, feature extraction"
+   },
+   {
+    "n": 17,
+    "topic": "Introduction to text classification, bag-of-words model, and Naive Bayes"
+   },
+   {
+    "n": 18,
+    "topic": "Text classification project using NLP techniques during the live session"
+   },
+   {
+    "n": 19,
+    "topic": "Introduction to artificial neural networks, perceptron"
+   },
+   {
+    "n": 20,
+    "topic": "Neural network project using TensorFlow during the live session"
+   },
+   {
+    "n": 21,
+    "topic": "Introduction to CNN, convolutional layers, & pooling layers"
+   },
+   {
+    "n": 22,
+    "topic": "CNN project using TensorFlow during the live session"
+   },
+   {
+    "n": 23,
+    "topic": "Recurrent Neural Networks (RNN) Introduction to RNN, LSTM, and GRU"
+   },
+   {
+    "n": 24,
+    "topic": "Introduction to time series analysis, trend, seasonality, and autocorrelation"
+   },
+   {
+    "n": 25,
+    "topic": "RNN project using TensorFlow during the live session"
+   },
+   {
+    "n": 26,
+    "topic": "Introduction to forecasting, moving average, exponential smoothing"
+   }
+  ]
+ },
+ {
+  "domain": "Data Structures",
+  "sheetColumn": "AB",
+  "sheetHeader": "Data Structures",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Intro - Course Overview and Arrays Basics"
+   },
+   {
+    "n": 2,
+    "topic": "Arrays - Memory, Time Complexity, Insertion and Traversal"
+   },
+   {
+    "n": 3,
+    "topic": "Arrays - Sum, Max, Count and Concatenation"
+   },
+   {
+    "n": 4,
+    "topic": "Contains Duplicate Brute Force and Logarithms Intro"
+   },
+   {
+    "n": 5,
+    "topic": "Contains Duplicate - Brute Force vs Sorting vs HashSet and Big-O"
+   },
+   {
+    "n": 6,
+    "topic": "Two Sum - Brute Force Approach"
+   },
+   {
+    "n": 7,
+    "topic": "Two Sum - HashMap Optimized and Move Zeroes"
+   },
+   {
+    "n": 8,
+    "topic": "Move Zeroes - Two Pointer and Kth Largest Element Intro"
+   },
+   {
+    "n": 9,
+    "topic": "Valid Anagram - HashMap Frequency Counting"
+   },
+   {
+    "n": 10,
+    "topic": "Time and Space Complexity Deep Dive - Big-O Rules"
+   },
+   {
+    "n": 11,
+    "topic": "Time Complexity Part 2 - Loops, Logs and Growth Rate Comparison"
+   },
+   {
+    "n": 12,
+    "topic": "Time Complexity Part 3 and Binary Search Introduction"
+   },
+   {
+    "n": 13,
+    "topic": "Time and Space Complexity Practice Quiz"
+   },
+   {
+    "n": 14,
+    "topic": "Pattern Programs - Star and Number Patterns"
+   },
+   {
+    "n": 15,
+    "topic": "Pattern Programs - Triangles, Numeric and Alphabet Patterns"
+   },
+   {
+    "n": 16,
+    "topic": "Advanced Patterns - Pyramids, Diamonds and Hollow Shapes"
+   },
+   {
+    "n": 17,
+    "topic": "Two Pointer, Sliding Window, Max Subarray, Reverse Array, Anagram"
+   },
+   {
+    "n": 18,
+    "topic": "Hollow Patterns, Floyds and Pascals Triangle, Math Logic"
+   },
+   {
+    "n": 19,
+    "topic": "Advanced Patterns - Butterfly, X-Pattern and Hourglass"
+   },
+   {
+    "n": 20,
+    "topic": "Pattern Finale - Diagonal, Zigzag and Matrix Logic"
+   },
+   {
+    "n": 21,
+    "topic": "Recursion Intro, Number Logic and OOP Basics"
+   },
+   {
+    "n": 22,
+    "topic": "Maximum Subarray - Kadanes Algorithm"
+   },
+   {
+    "n": 23,
+    "topic": "Remove Duplicates from Sorted Array"
+   },
+   {
+    "n": 24,
+    "topic": "Best Time to Buy and Sell Stock, Valid Palindrome"
+   },
+   {
+    "n": 25,
+    "topic": "Valid Palindrome Recap and Longest Substring Without Repeating Characters"
+   },
+   {
+    "n": 26,
+    "topic": "Container With Most Water and System Design Basics"
+   }
+  ]
+ },
+ {
+  "domain": "DevOps",
+  "sheetColumn": "AD",
+  "sheetHeader": "DevOps",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction"
+   },
+   {
+    "n": 2,
+    "topic": "Software Architecture"
+   },
+   {
+    "n": 3,
+    "topic": "Implementation of Architectures"
+   },
+   {
+    "n": 4,
+    "topic": "Devops Server & Linux Command"
+   },
+   {
+    "n": 5,
+    "topic": "Devops File Commands"
+   },
+   {
+    "n": 6,
+    "topic": "DevOps AWS Account Signup & VIM Commands"
+   },
+   {
+    "n": 7,
+    "topic": "DevOps Grep Commands Filtering"
+   },
+   {
+    "n": 8,
+    "topic": "Devops GIT"
+   },
+   {
+    "n": 9,
+    "topic": "DevOps GIT Practicals EC2 Server GIT Hub"
+   },
+   {
+    "n": 10,
+    "topic": "DevOps GIT Restore"
+   },
+   {
+    "n": 11,
+    "topic": "DevOps GIT Merge Rebase Stash"
+   },
+   {
+    "n": 12,
+    "topic": "DevOps Merge Conflict"
+   },
+   {
+    "n": 13,
+    "topic": "DevOps Maven"
+   },
+   {
+    "n": 14,
+    "topic": "DevOps Jenkins"
+   },
+   {
+    "n": 15,
+    "topic": "DevOps Jenkins Script"
+   },
+   {
+    "n": 16,
+    "topic": "DevOps Jenkins Cronjob"
+   },
+   {
+    "n": 17,
+    "topic": "DevOps Jenkins Master and Slave"
+   },
+   {
+    "n": 18,
+    "topic": "DevOps Jenkins Pipeline"
+   },
+   {
+    "n": 19,
+    "topic": "DevOps Jenkins Pipeline Variables, Post Build Action, RBAC"
+   },
+   {
+    "n": 20,
+    "topic": "DevOps Jenkins Project"
+   },
+   {
+    "n": 21,
+    "topic": "DevOps Ansible"
+   },
+   {
+    "n": 22,
+    "topic": "DevOps Ansible Modules"
+   },
+   {
+    "n": 23,
+    "topic": "DevOps Ansible Shell vs Command vs Raw"
+   },
+   {
+    "n": 24,
+    "topic": "DevOps Ansible Conditions"
+   },
+   {
+    "n": 25,
+    "topic": "DevOps Ansible Lamp Stack"
+   },
+   {
+    "n": 26,
+    "topic": "DevOps Docker"
+   },
+   {
+    "n": 27,
+    "topic": "DevOps Docker OS Level Virtualization"
+   },
+   {
+    "n": 28,
+    "topic": "DevOps Docker Volume"
+   },
+   {
+    "n": 29,
+    "topic": "DevOps Docker Compose"
+   },
+   {
+    "n": 30,
+    "topic": "DevOps Docker Swarm"
+   },
+   {
+    "n": 31,
+    "topic": "DevOps Docker Project"
+   },
+   {
+    "n": 32,
+    "topic": "DevOps Docker Portainer, Network, Resource Management, JFrog"
+   },
+   {
+    "n": 33,
+    "topic": "DevOps Kubernetes"
+   },
+   {
+    "n": 34,
+    "topic": "DevOps Kubernetes Conversation"
+   },
+   {
+    "n": 35,
+    "topic": "DevOps Kubernetes Kops Minikube"
+   },
+   {
+    "n": 36,
+    "topic": "DevOps Kubernetes Kops Cluster Automatically Setups manually"
+   },
+   {
+    "n": 37,
+    "topic": "DevOps Kubernetes Kops Setup Automatic & Kops Automates Infrastructure"
+   },
+   {
+    "n": 38,
+    "topic": "DevOps Kubernetes Prometheus"
+   },
+   {
+    "n": 39,
+    "topic": "DevOps AWS Elastic Load Balancer"
+   },
+   {
+    "n": 40,
+    "topic": "DevOps AWS EBS Volume"
+   },
+   {
+    "n": 41,
+    "topic": "DevOps AWS S3 Buckets"
+   },
+   {
+    "n": 42,
+    "topic": "DevOps AWS IAM"
+   },
+   {
+    "n": 43,
+    "topic": "DevOps AWS VPC Virtual Private Cloud"
+   },
+   {
+    "n": 44,
+    "topic": "DevOps AWS RDS in Real Time SNS & SQS"
+   },
+   {
+    "n": 45,
+    "topic": "DevOps Terraform"
+   },
+   {
+    "n": 46,
+    "topic": "DevOps Terraform Output & Input"
+   },
+   {
+    "n": 47,
+    "topic": "DevOps Terraform Instance"
+   },
+   {
+    "n": 48,
+    "topic": "DevOps Software Installation Project"
+   },
+   {
+    "n": 49,
+    "topic": "DevOps Terraform Locals Workspace Alias and Provider"
+   },
+   {
+    "n": 50,
+    "topic": "DevOps Terraform Life Cycle S3 Remote Backend Dyanamic Block Loops Version Deployment"
+   },
+   {
+    "n": 51,
+    "topic": "DevOps Terraform Deployment Strategies and Terraform Project"
+   }
+  ]
+ },
+ {
+  "domain": "Digital Marketing",
+  "sheetColumn": "AF",
+  "sheetHeader": "Digital Marketing",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introductory session"
+   },
+   {
+    "n": 2,
+    "topic": "Market segmentation"
+   },
+   {
+    "n": 3,
+    "topic": "Understanding the 4 PS of marketing"
+   },
+   {
+    "n": 4,
+    "topic": "Branding"
+   },
+   {
+    "n": 5,
+    "topic": "Core elements of brands"
+   },
+   {
+    "n": 6,
+    "topic": "Keyword research"
+   },
+   {
+    "n": 7,
+    "topic": "Keyword classification by length"
+   },
+   {
+    "n": 8,
+    "topic": "Search engine optimization"
+   },
+   {
+    "n": 9,
+    "topic": "Google ads"
+   },
+   {
+    "n": 10,
+    "topic": "Keyword planner in google ads"
+   },
+   {
+    "n": 11,
+    "topic": "Marketing analytics explained"
+   },
+   {
+    "n": 12,
+    "topic": "Social media optimization deep-dive"
+   },
+   {
+    "n": 13,
+    "topic": "Social media for businesses"
+   },
+   {
+    "n": 14,
+    "topic": "Ads manager"
+   },
+   {
+    "n": 15,
+    "topic": "New awareness ads"
+   },
+   {
+    "n": 16,
+    "topic": "Email marketing"
+   },
+   {
+    "n": 17,
+    "topic": "[ESPs]EMAIL MARKETING TOOLS"
+   },
+   {
+    "n": 18,
+    "topic": "Affiliate marketing"
+   }
+  ]
+ },
+ {
+  "domain": "Embedded Systems",
+  "sheetColumn": "AH",
+  "sheetHeader": "Embedded Systems",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to Embedded Systems What are Embedded Systems"
+   },
+   {
+    "n": 2,
+    "topic": "Outcome-driven Project 1 LED Blinking Setting up the development environment"
+   },
+   {
+    "n": 4,
+    "topic": "Using a push-button to control the LED state Implementing a debounce algorithm"
+   },
+   {
+    "n": 5,
+    "topic": "Memory and I and O Devices Types of Memory (ROM, RAM, Flash)"
+   },
+   {
+    "n": 6,
+    "topic": "Outcome-driven Project 2 Button Control of LED"
+   },
+   {
+    "n": 7,
+    "topic": "Outcome-driven Project 3 Serial Communication with PC"
+   },
+   {
+    "n": 8,
+    "topic": "Configuring a serial communication protocol Sending data from microcontroller to PC"
+   },
+   {
+    "n": 9,
+    "topic": "Interrupts and Timers & Interrupt handling mechanism Types of Interrupts Timer"
+   },
+   {
+    "n": 10,
+    "topic": "Outcome-driven Project 4 Temperature Sensor Readings"
+   },
+   {
+    "n": 11,
+    "topic": "Interfacing a temperature sensor with the microcontroller Reading the sensor data"
+   },
+   {
+    "n": 12,
+    "topic": "Outcome-driven Project 5 Interfacing with an IR Sensor"
+   },
+   {
+    "n": 13,
+    "topic": "Real-Time Operating Systems (RTOS) Introduction to RTOS Tasks"
+   },
+   {
+    "n": 14,
+    "topic": "Debugging and Troubleshooting Techniques Debugging techniques for Embedded Systems"
+   },
+   {
+    "n": 15,
+    "topic": "Traffic Light Controller Controlling a traffic light system using RTOS"
+   },
+   {
+    "n": 16,
+    "topic": "Outcome-driven Project 7 PWM Generation Configuring a Pulse Width Modulation (PWM)"
+   },
+   {
+    "n": 17,
+    "topic": "Communication Protocols Controller Area Network (CAN) Bluetooth Low Energy (BLE), Wi-Fi"
+   },
+   {
+    "n": 18,
+    "topic": "Embedded System Design Considerations Power Management Security, Safety"
+   },
+   {
+    "n": 19,
+    "topic": "Interfacing with a Keypad Interfacing with a keypad Reading keypad inputs"
+   },
+   {
+    "n": 20,
+    "topic": "Minor project - Programming Languages for Embedded Systems C and C++"
+   },
+   {
+    "n": 21,
+    "topic": "DS Store(DOC)"
+   }
+  ]
+ },
+ {
+  "domain": "Entrepreneurship",
+  "sheetColumn": "AJ",
+  "sheetHeader": "Enterpreneurship",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to entrepreneurship & definition of entrepreneurship"
+   },
+   {
+    "n": 2,
+    "topic": "Business Analytics - characteristics of successful entrepreneurs & myths, misconceptions"
+   },
+   {
+    "n": 3,
+    "topic": "Market research and analysis & identifying target customers and their needs"
+   },
+   {
+    "n": 4,
+    "topic": "Business planning & writing a business plan"
+   },
+   {
+    "n": 5,
+    "topic": "Understanding financial statements & developing a sales and marketing strategy"
+   },
+   {
+    "n": 6,
+    "topic": "Legal and regulatory requirements & registering a business"
+   },
+   {
+    "n": 7,
+    "topic": "Understanding tax obligations & protecting intellectual property"
+   },
+   {
+    "n": 8,
+    "topic": "Funding and financing"
+   },
+   {
+    "n": 9,
+    "topic": "Identifying funding source"
+   },
+   {
+    "n": 10,
+    "topic": "Preparing a pitch deck"
+   },
+   {
+    "n": 11,
+    "topic": "Types of funding, including grants, loans, and equity"
+   },
+   {
+    "n": 12,
+    "topic": "Operations and management"
+   },
+   {
+    "n": 13,
+    "topic": "Managing resources"
+   },
+   {
+    "n": 14,
+    "topic": "Building and leading a team"
+   },
+   {
+    "n": 15,
+    "topic": "Developing systems and processes"
+   },
+   {
+    "n": 16,
+    "topic": "Growth strategies"
+   },
+   {
+    "n": 17,
+    "topic": "Scaling a business"
+   },
+   {
+    "n": 18,
+    "topic": "Developing partnerships and collaborations"
+   },
+   {
+    "n": 19,
+    "topic": "Expanding into new markets"
+   },
+   {
+    "n": 20,
+    "topic": "Social and environmental impact"
+   },
+   {
+    "n": 21,
+    "topic": "Corporate social responsibility"
+   },
+   {
+    "n": 22,
+    "topic": "Sustainable business practices"
+   },
+   {
+    "n": 23,
+    "topic": "Measuring impact and success"
+   }
+  ]
+ },
+ {
+  "domain": "Finance",
+  "sheetColumn": "AL",
+  "sheetHeader": "Finance",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to Financial Management (scope, profit vs. wealth maximization, agency problem)"
+   },
+   {
+    "n": 2,
+    "topic": "Time Value of Money (present/future value, compounding, discounting, perpetuity, Rule of 72)"
+   },
+   {
+    "n": 3,
+    "topic": "Financial Markets and the Stock Market (stocks, bonds, stock exchanges, retail investors)"
+   },
+   {
+    "n": 4,
+    "topic": "Introduction to Asset Management (types of assets, digital and financial asset management)"
+   },
+   {
+    "n": 5,
+    "topic": "Goals of the Firm (contd.), Agency Problem, Financial Instruments and Regulators (RBI, SEBI, IRDAI)"
+   },
+   {
+    "n": 6,
+    "topic": "Consolidated Financial Statements, Enterprise Value, Corporate Actions and Mutual Funds"
+   },
+   {
+    "n": 7,
+    "topic": "Collateral Management (types of collateral, credit risk mitigation)"
+   },
+   {
+    "n": 8,
+    "topic": "Mergers and Acquisitions (M & A) and the Role of Investment Banking"
+   },
+   {
+    "n": 9,
+    "topic": "Trade Life Cycle and Types of Financial Risk (brokers, settlement, credit/market/operational risk)"
+   },
+   {
+    "n": 10,
+    "topic": "Banking Regulation: Basel Accords, Anti-Money Laundering (AML), KYC and Sanctions"
+   },
+   {
+    "n": 11,
+    "topic": "Collateral Management (risk mitigation, collateral types)"
+   },
+   {
+    "n": 12,
+    "topic": "Financial Data Extraction from Company Reports: Enterprise Value and Financial Ratios"
+   },
+   {
+    "n": 13,
+    "topic": "Financial Modeling and Valuation: Adjusting Statements (exceptional items, EBITDA, net income)"
+   },
+   {
+    "n": 14,
+    "topic": "Introduction to Accounting (definition, purpose, users of accounting)"
+   },
+   {
+    "n": 15,
+    "topic": "Elements of Financial Accounting (assets, liabilities, equity, income, expenses)"
+   },
+   {
+    "n": 16,
+    "topic": "The Accounting Process (source documents, journal entries, double-entry system)"
+   }
+  ]
+ },
+ {
+  "domain": "Full Stack",
+  "sheetColumn": "AN",
+  "sheetHeader": "Full Stack",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to web development Overview of HTML and CSS"
+   },
+   {
+    "n": 2,
+    "topic": "Basic HTML document structure and syntax Basic CSS syntax"
+   },
+   {
+    "n": 3,
+    "topic": "Advanced HTML tags and attributes Semantic HTML"
+   },
+   {
+    "n": 4,
+    "topic": "CSS layout basics (box model, positioning, etc.)"
+   },
+   {
+    "n": 5,
+    "topic": "Building a simple website with HTML, CSS, and JavaScript"
+   },
+   {
+    "n": 6,
+    "topic": "Introduction to JavaScript Variables, data types, and operators"
+   },
+   {
+    "n": 7,
+    "topic": "Functions and control structures Debugging tools and techniques"
+   },
+   {
+    "n": 8,
+    "topic": "DOM manipulation with JavaScript Events and event listeners"
+   },
+   {
+    "n": 9,
+    "topic": "Creating interactive web pages Introduction to jQuery"
+   },
+   {
+    "n": 10,
+    "topic": "Deploying a website to a web server Introduction to version control with Git and GitHub"
+   },
+   {
+    "n": 11,
+    "topic": "Introduction to backend development Overview of server-side programming languages"
+   },
+   {
+    "n": 12,
+    "topic": "Basic server setup and configuration Handling HTTP requests and responses"
+   },
+   {
+    "n": 13,
+    "topic": "Introduction to databases Relational vs. non-relational databases"
+   },
+   {
+    "n": 14,
+    "topic": "SQL basics (queries, joins, etc.) Setting up a database server"
+   },
+   {
+    "n": 15,
+    "topic": "Introduction to MongoDB with Installation and Configuration"
+   },
+   {
+    "n": 16,
+    "topic": "Hands on Experience with MongoDB"
+   },
+   {
+    "n": 17,
+    "topic": "Connecting a web application to a database CRUD operations (create, read, update, delete)"
+   },
+   {
+    "n": 18,
+    "topic": "Introduction to Object-Relational Mapping (ORM) tools Introduction to web frameworks"
+   },
+   {
+    "n": 19,
+    "topic": "MVC architecture Setting up a web application with a framework"
+   },
+   {
+    "n": 20,
+    "topic": "Basic routing and URL handling Templating and rendering dynamic content"
+   },
+   {
+    "n": 21,
+    "topic": "User authentication and authorization Building a web application with a framework"
+   },
+   {
+    "n": 22,
+    "topic": "Handling state with Redux or other state management libraries Using"
+   },
+   {
+    "n": 23,
+    "topic": "Introduction to APIs and web services RESTful API design principles"
+   },
+   {
+    "n": 24,
+    "topic": "Building a simple API with a framework Consuming an API with JavaScript"
+   },
+   {
+    "n": 25,
+    "topic": "Introduction to front-end frameworks (e.g. React, Angular, Vue.js)"
+   },
+   {
+    "n": 26,
+    "topic": "Components and props Routing and navigation"
+   },
+   {
+    "n": 27,
+    "topic": "Building a web application with a front-end framework Project application session 1"
+   }
+  ]
+ },
+ {
+  "domain": "Generative AI & LLM",
+  "sheetColumn": "AR",
+  "sheetHeader": "Generative AI&LLMs",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Google Gemini AI course for Beginners"
+   },
+   {
+    "n": 2,
+    "topic": "Google's Gemma with Hugging Face - Hands-on Guide ｜ Generative AI ｜ Gemma ｜"
+   },
+   {
+    "n": 3,
+    "topic": "Ollama - Run LLMs Locally - Gemma, LLAMA 3 ｜ Getting Started ｜ Local LLMs"
+   },
+   {
+    "n": 4,
+    "topic": "Accessing GPT-4o with LangChain"
+   },
+   {
+    "n": 5,
+    "topic": "GPT-4o ChatBot using Streamlit in Python ｜ OpenAI"
+   },
+   {
+    "n": 6,
+    "topic": "Building a LLM Chatbot using Google's Gemini Pro with Streamlit Python ｜ Gen AI #geminipro #chatgpt"
+   },
+   {
+    "n": 7,
+    "topic": "LLAMA 3.1. Lightning fast ChatBot using Groq and Streamlit in Python"
+   },
+   {
+    "n": 8,
+    "topic": "Meta's LLAMA 3.1 with Groq and Langchain - Hands-on Guide ｜ Generative AI ｜ LLAMA 3 ｜ LLM"
+   },
+   {
+    "n": 9,
+    "topic": "Chat with Dataframe - Streamlit Chatbot using Langchian Agent and Ollama ｜ Generative AI ｜ LLM"
+   },
+   {
+    "n": 10,
+    "topic": "DataFrame Question & Answers - Langchain Agent ｜ OpenAI ｜ LLM"
+   },
+   {
+    "n": 11,
+    "topic": "Getting Started with AI Agents Using LlamaIndex ｜ Generative AI Hands-On Tutorial"
+   },
+   {
+    "n": 12,
+    "topic": "GPT-4o - Document Question Answering using LangChain - RAG ｜ OpenAI ｜ Retrieval Augmented Generation"
+   },
+   {
+    "n": 13,
+    "topic": "Chat with Document - Streamlit Chatbot with LLAMA 3.1. using Groq ｜ RAG ｜ Langchain ｜ Generative AI"
+   },
+   {
+    "n": 14,
+    "topic": "Document Summarizer with LlamaIndex & Llama 3 ｜ generative AI ｜ LLAMAINDEX ｜ Gen AI"
+   },
+   {
+    "n": 15,
+    "topic": "Translator App with GPT-4o using Streamlit & LangChain ｜ Generative AI Tutorial"
+   },
+   {
+    "n": 16,
+    "topic": "DeepSeek-R1 vs Llama 3 for RAG - Document QA ｜ Groq ｜ DeepSeek ｜ Generative AI"
+   },
+   {
+    "n": 17,
+    "topic": "Build RAG with DeepSeek-R1 70B on Groq & LangChain ｜ Gen AI Doc QA"
+   },
+   {
+    "n": 18,
+    "topic": "Meta LLAMA 3.1. 70B for RAG - Groq - ChromaDB - Langchain ｜ Retrieval Augmented Generation ｜ Doc Q & A"
+   },
+   {
+    "n": 19,
+    "topic": "Multi Document - Question Answering - RAG with Groq & Langchain using LLAMA 3.1. 70B ｜ ChromaDB"
+   },
+   {
+    "n": 20,
+    "topic": "Multi Document RAG Chatbot - Streamlit Langchain Groq ChromaDB - LLAMA 3.1 ｜ Generative AI"
+   },
+   {
+    "n": 21,
+    "topic": "Unleash the Power of Local Llama 3 RAG with Streamlit & Ollama!"
+   },
+   {
+    "n": 22,
+    "topic": "Deploy Large Language Model (LLM) using Gradio as API ｜ LLM Deployment"
+   },
+   {
+    "n": 23,
+    "topic": "Deploy LLAMA 2 on AWS SageMaker - Production-Ready ｜ LLMOps"
+   }
+  ]
+ },
+ {
+  "domain": "Genetic Engineering",
+  "sheetColumn": "AP",
+  "sheetHeader": "Genetic Engineering",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to Mendelian Genetics"
+   },
+   {
+    "n": 2,
+    "topic": "Deviation Mendelian Genetics, X linked inheritance, Pedigree analysis"
+   },
+   {
+    "n": 3,
+    "topic": "Ploidy, Cell Division - Mitosis and Meiosis"
+   },
+   {
+    "n": 4,
+    "topic": "Introduction to rDNA technology"
+   },
+   {
+    "n": 5,
+    "topic": "Restriction Enzymes and Vectors"
+   },
+   {
+    "n": 6,
+    "topic": "Plasmid Map Analysis"
+   },
+   {
+    "n": 7,
+    "topic": "Gene Transfer Technology"
+   },
+   {
+    "n": 8,
+    "topic": "Nucleic Acid Amplification and Gel Electrophoresis, Blotting Techniques"
+   },
+   {
+    "n": 9,
+    "topic": "Mutation and Variation, Mutagenesis"
+   },
+   {
+    "n": 10,
+    "topic": "Gene expression techniques- Real Time PCR, Micro arrays, Yeast two hybrid"
+   },
+   {
+    "n": 11,
+    "topic": "Transgene and Transgenic Technology; RNAi and PTGS"
+   },
+   {
+    "n": 12,
+    "topic": "Target Gene Replacement- CRISPR-cas technique"
+   },
+   {
+    "n": 13,
+    "topic": "Application of GE in Agriculture- Plant Genetic Engineering and Transgenic Plants"
+   },
+   {
+    "n": 14,
+    "topic": "Application of GE in Forensic- DNA Fingerprinting"
+   },
+   {
+    "n": 15,
+    "topic": "Application of GE in Medical and diagnostic- Genetic Defects and detection"
+   }
+  ]
+ },
+ {
+  "domain": "HR",
+  "sheetColumn": "AT",
+  "sheetHeader": "HR",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Personality and the Big Five Personality Test (likely)"
+   },
+   {
+    "n": 2,
+    "topic": "Big Five Personality Traits Review and Fundamentals of HRM"
+   },
+   {
+    "n": 3,
+    "topic": "Objectives, Importance and Techniques of HRM (Wipro example)"
+   },
+   {
+    "n": 4,
+    "topic": "Undetermined: no screen share or captions",
+    "placeholder": true
+   },
+   {
+    "n": 5,
+    "topic": "Introduction to Management and HRM (organisations, definitions, HR specialties)"
+   },
+   {
+    "n": 6,
+    "topic": "Human Resource Planning: Process and Demand Forecasting"
+   },
+   {
+    "n": 7,
+    "topic": "HR Supply Forecasting (workload analysis, Markov analysis, skills inventory, HRIS)"
+   },
+   {
+    "n": 8,
+    "topic": "Case Study: \"A System's Migration to New Skills\" (training needs)"
+   },
+   {
+    "n": 9,
+    "topic": "Recruitment: Sources of Recruitment (internal and external)"
+   },
+   {
+    "n": 10,
+    "topic": "Selection: Criteria, Testing and Interview Methods"
+   },
+   {
+    "n": 11,
+    "topic": "Selection Methods, continued (structured and unstructured interviews)"
+   },
+   {
+    "n": 12,
+    "topic": "Case Study: \"Choice of Criteria for Selection\" (unusual interview questions, group games)"
+   },
+   {
+    "n": 13,
+    "topic": "Compensation Management (job evaluation, incentives, allowances, factors affecting pay)"
+   },
+   {
+    "n": 14,
+    "topic": "Undetermined: no screen share or captions",
+    "placeholder": true
+   },
+   {
+    "n": 15,
+    "topic": "Undetermined: no screen share or captions",
+    "placeholder": true
+   },
+   {
+    "n": 16,
+    "topic": "Undetermined: no screen share or captions",
+    "placeholder": true
+   },
+   {
+    "n": 17,
+    "topic": "Case Study Discussion (the document shown is too small to read)"
+   },
+   {
+    "n": 18,
+    "topic": "Training and Development (training cycle, training policy, training needs analysis)"
+   },
+   {
+    "n": 19,
+    "topic": "Training Methods (on-the-job and off-the-job) and a Case on Prejudice at the Workplace"
+   },
+   {
+    "n": 20,
+    "topic": "Performance Management (video: \"Good vs Bad Performance Management\")"
+   },
+   {
+    "n": 21,
+    "topic": "Performance Appraisal Methods (MBO, forced distribution, confidential report)"
+   },
+   {
+    "n": 22,
+    "topic": "Closing Case: Otis Elevator's 360-Degree Feedback System"
+   }
+  ]
+ },
+ {
+  "domain": "Hybrid Electric Vehicles",
+  "sheetColumn": "AW",
+  "sheetHeader": "Hybrid Electric Vehicles",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "History of Electrical Vehicle"
+   },
+   {
+    "n": 2,
+    "topic": "Dynamics of Electric and Hybrid Vehicles"
+   },
+   {
+    "n": 3,
+    "topic": "Architecture of Hybrid and Electric Vehicles"
+   },
+   {
+    "n": 4,
+    "topic": "EV Architecture"
+   },
+   {
+    "n": 5,
+    "topic": "Basics of Power Electronics"
+   },
+   {
+    "n": 6,
+    "topic": "DC DC Converter"
+   },
+   {
+    "n": 7,
+    "topic": "DC AC Converter"
+   },
+   {
+    "n": 8,
+    "topic": "AC Electrical Machines for Hybrid and Electric Vehicles"
+   },
+   {
+    "n": 9,
+    "topic": "Permanent Magnet Machines for HEV"
+   },
+   {
+    "n": 10,
+    "topic": "Design of H and EV"
+   },
+   {
+    "n": 11,
+    "topic": "Battery management system"
+   },
+   {
+    "n": 12,
+    "topic": "Control System of HEV"
+   },
+   {
+    "n": 13,
+    "topic": "Regenerative Braking"
+   },
+   {
+    "n": 14,
+    "topic": "Design of HEV"
+   },
+   {
+    "n": 15,
+    "topic": "Class 15",
+    "placeholder": true
+   },
+   {
+    "n": 16,
+    "topic": "Class 16",
+    "placeholder": true
+   }
+  ]
+ },
+ {
+  "domain": "Internet of Things (IoT)",
+  "sheetColumn": "AY",
+  "sheetHeader": "IOT",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to Robotics and IoT (motors, power supply, Arduino basics on whiteboard)"
+   },
+   {
+    "n": 2,
+    "topic": "Getting Started with Tinkercad and Arduino (LED blink, block coding, microcontrollers, project ideas)"
+   },
+   {
+    "n": 3,
+    "topic": "Arduino Interfacing: Servo Motor, Keypad and Ultrasonic Sensor (Tinkercad and Arduino IDE)"
+   },
+   {
+    "n": 4,
+    "topic": "Interfacing a Temperature Sensor and LCD Display with Arduino; Automatic Door Lock System"
+   },
+   {
+    "n": 5,
+    "topic": "Breadboard Basics and DC Motor Control with L293D Motor Driver (robot car)"
+   },
+   {
+    "n": 6,
+    "topic": "Line-Following Robot and Electronic Voting Machine (EVM) with LCD in Tinkercad"
+   },
+   {
+    "n": 7,
+    "topic": "Building an IoT Application with Cloud Integration (ESP32/ESP8266 and Arduino Cloud IoT)"
+   },
+   {
+    "n": 8,
+    "topic": "Types of Electric Motors: DC, Servo and Stepper Motors"
+   },
+   {
+    "n": 9,
+    "topic": "Soil Moisture Sensor and Automatic Watering System with Arduino; Intro to PCB Design"
+   },
+   {
+    "n": 10,
+    "topic": "Face Detection Using Python and OpenCV (Jupyter, video capture, Haar cascade)"
+   },
+   {
+    "n": 11,
+    "topic": "Introduction to ROS (Robot Operating System): Installation, Catkin Workspace, Publisher/Subscriber Nodes"
+   },
+   {
+    "n": 12,
+    "topic": "IoT Wireless and Wired Communication Protocols (Wi-Fi, RFID, NFC, Bluetooth, ZigBee, SPI)"
+   },
+   {
+    "n": 13,
+    "topic": "How Bluetooth Works; Forward and Inverse Kinematics of a 2-DOF Robot Arm"
+   },
+   {
+    "n": 14,
+    "topic": "PCB Schematic Design in EasyEDA: Home Automation Circuit (AC-to-DC conversion)"
+   },
+   {
+    "n": 15,
+    "topic": "PCB Schematic Design in EasyEDA, continued (comparator with MOSFET and relay, component library)"
+   },
+   {
+    "n": 16,
+    "topic": "PCB Layout and Routing in EasyEDA (converting the home automation schematic to a PCB)"
+   }
+  ]
+ },
+ {
+  "domain": "Investment Banking",
+  "sheetColumn": "BA",
+  "sheetHeader": "Investment Banking",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introductions, Goal setting"
+   },
+   {
+    "n": 2,
+    "topic": "Investment Banking Primer + Types of Deals"
+   },
+   {
+    "n": 3,
+    "topic": "Types of Banks, Teams, Roles + Assignment Handout"
+   },
+   {
+    "n": 4,
+    "topic": "Financial Statement Analysis - Income Statement"
+   },
+   {
+    "n": 5,
+    "topic": "Financial Statement Analysis - Balance Sheet"
+   },
+   {
+    "n": 6,
+    "topic": "Financial Statement Analysis - Cash Flow Statement"
+   },
+   {
+    "n": 7,
+    "topic": "Financial Statement Analysis - Financial Ratios"
+   },
+   {
+    "n": 8,
+    "topic": "Projections - Revenue and Cost Drivers"
+   },
+   {
+    "n": 9,
+    "topic": "Projections - Interest and Asset schedules"
+   },
+   {
+    "n": 10,
+    "topic": "Financial Modelling - DCF (Cash Flows Projection)"
+   },
+   {
+    "n": 11,
+    "topic": "Financial Modelling - DCF (WACC Attack)"
+   },
+   {
+    "n": 12,
+    "topic": "Financial Modelling - DCF (EV Equity Bridge)"
+   },
+   {
+    "n": 13,
+    "topic": "Financial Modelling - Comparable Valuation"
+   },
+   {
+    "n": 14,
+    "topic": "Financial Modelling - Comparable Valuation"
+   },
+   {
+    "n": 15,
+    "topic": "Financial Modelling - Comparable Valuation"
+   },
+   {
+    "n": 16,
+    "topic": "Football Field - Tying the Analysis Together"
+   },
+   {
+    "n": 17,
+    "topic": "Leveraged Buyout Modelling"
+   },
+   {
+    "n": 18,
+    "topic": "Leveraged Buyout Modelling"
+   },
+   {
+    "n": 19,
+    "topic": "Marketing collaterals - Preparing a Pitch"
+   },
+   {
+    "n": 20,
+    "topic": "Marketing collaterals - Preparing a Pitch"
+   },
+   {
+    "n": 21,
+    "topic": "Industry & Company Overview Deep-Dive"
+   },
+   {
+    "n": 22,
+    "topic": "Positioning and Equity Story-Boarding"
+   },
+   {
+    "n": 23,
+    "topic": "Soft skills for IB Interviews"
+   }
+  ]
+ },
+ {
+  "domain": "Java Full Stack",
+  "sheetColumn": "BC",
+  "sheetHeader": "Java Full Stack",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to Java - History, Features, JDK Setup & First Program"
+   },
+   {
+    "n": 2,
+    "topic": "Java Basics - Variables, Data Types, Operators & Expressions"
+   },
+   {
+    "n": 3,
+    "topic": "Control Flow - If-Else, Switch, Loops (for, while, do-while)"
+   },
+   {
+    "n": 4,
+    "topic": "Arrays, Strings & String Handling Methods"
+   },
+   {
+    "n": 5,
+    "topic": "OOP Concepts - Classes, Objects, Constructors & Methods"
+   },
+   {
+    "n": 6,
+    "topic": "OOP Deep Dive - Inheritance, Method Overriding & Polymorphism"
+   },
+   {
+    "n": 7,
+    "topic": "Encapsulation, Abstraction, Access Modifiers & Static Members"
+   },
+   {
+    "n": 8,
+    "topic": "Interfaces, Abstract Classes & final Keyword"
+   },
+   {
+    "n": 9,
+    "topic": "Exception Handling - try-catch-finally, throw, throws & Custom Exceptions"
+   },
+   {
+    "n": 10,
+    "topic": "Java Collections Framework - List, Set, Queue & Iterator"
+   },
+   {
+    "n": 11,
+    "topic": "Collections Deep Dive - HashMap, LinkedList, TreeSet & Sorting"
+   },
+   {
+    "n": 12,
+    "topic": "Multithreading - Thread Lifecycle, Runnable Interface & Synchronization"
+   },
+   {
+    "n": 13,
+    "topic": "Java 8 Features - Lambda Expressions, Streams API & Functional Interfaces"
+   },
+   {
+    "n": 14,
+    "topic": "File Handling - IO Streams, BufferedReader & Serialization"
+   },
+   {
+    "n": 15,
+    "topic": "Java Generics, Wrapper Classes & Date-Time API"
+   },
+   {
+    "n": 16,
+    "topic": "JDBC Introduction - Architecture, Driver Types & Database Connectivity"
+   },
+   {
+    "n": 17,
+    "topic": "JDBC Operations - Statement, PreparedStatement, ResultSet & Batch Processing"
+   },
+   {
+    "n": 18,
+    "topic": "Web Fundamentals - HTTP, Tomcat Setup & Introduction to Servlets"
+   },
+   {
+    "n": 19,
+    "topic": "Servlet Lifecycle - Request & Response Handling, Servlet Mapping"
+   },
+   {
+    "n": 20,
+    "topic": "Session Tracking - Cookies, HttpSession & URL Rewriting"
+   },
+   {
+    "n": 21,
+    "topic": "JSP Fundamentals - Lifecycle, Implicit Objects & Scripting Elements"
+   },
+   {
+    "n": 22,
+    "topic": "JSP Advanced - JSTL, Expression Language, JSP Beans & MVC Pattern |"
+   },
+   {
+    "n": 23,
+    "topic": "Servlet + JDBC Integration - CRUD Operations with Database"
+   },
+   {
+    "n": 24,
+    "topic": "Maven Build Tool - POM.xml, Dependencies, Build Lifecycle & Plugins"
+   },
+   {
+    "n": 25,
+    "topic": "Hibernate Introduction - ORM Concepts, Configuration & SessionFactory"
+   },
+   {
+    "n": 26,
+    "topic": "Hibernate CRUD - Entity Mapping, Annotations & HQL"
+   },
+   {
+    "n": 27,
+    "topic": "Hibernate Relationships - OneToOne, OneToMany & ManyToMany Mapping"
+   },
+   {
+    "n": 28,
+    "topic": "JPA (Java Persistence API) - EntityManager, JPQL & Named Queries"
+   },
+   {
+    "n": 29,
+    "topic": "Hibernate Caching, Lazy Loading & Criteria API"
+   },
+   {
+    "n": 30,
+    "topic": "Spring Core - IoC Container, Bean Configuration & Dependency Injection"
+   },
+   {
+    "n": 31,
+    "topic": "Spring Beans - Scopes, Lifecycle, Annotations & Java Config"
+   },
+   {
+    "n": 32,
+    "topic": "Spring AOP - Aspect Oriented Programming, Advice Types & Pointcuts"
+   },
+   {
+    "n": 33,
+    "topic": "Spring MVC - DispatcherServlet, Controllers, Views & ModelAndView"
+   },
+   {
+    "n": 34,
+    "topic": "Spring MVC Forms - Validation, BindingResult & Spring Security Basics"
+   },
+   {
+    "n": 35,
+    "topic": "Spring ORM - Hibernate Integration with Spring & Transaction Management"
+   },
+   {
+    "n": 36,
+    "topic": "Spring Boot Introduction - Auto-Configuration, Starter Dependencies & Embedded Tomcat"
+   },
+   {
+    "n": 37,
+    "topic": "Spring Boot REST API - HTTP Methods, @RestController & Request Mapping"
+   },
+   {
+    "n": 38,
+    "topic": "Spring Data JPA with Spring Boot - Repositories, CRUD & Custom Queries"
+   },
+   {
+    "n": 39,
+    "topic": "Spring Boot REST - Full CRUD Application with MySQL Database"
+   },
+   {
+    "n": 40,
+    "topic": "Spring Boot Security - Authentication, Authorization & JWT Basics"
+   },
+   {
+    "n": 41,
+    "topic": "RESTful API Best Practices - Pagination, Sorting, Exception Handling & DTOs"
+   },
+   {
+    "n": 42,
+    "topic": "Microservices Architecture - Introduction, Design Principles & Spring Cloud"
+   },
+   {
+    "n": 43,
+    "topic": "Microservices - Eureka Service Registry, API Gateway & Load Balancing"
+   },
+   {
+    "n": 44,
+    "topic": "DevOps Tools - Git, GitHub, Maven, Jenkins & CI-CD Pipeline"
+   },
+   {
+    "n": 45,
+    "topic": "Docker Fundamentals - Containers, Images, Dockerfile & Docker Compose"
+   },
+   {
+    "n": 46,
+    "topic": "HTML5 & CSS3 Basics - Structure, Selectors, Box Model & Responsive Design"
+   },
+   {
+    "n": 47,
+    "topic": "JavaScript Basics - Variables, Functions, DOM Manipulation & Events"
+   },
+   {
+    "n": 48,
+    "topic": "JavaScript Advanced - ES6 Features, Promises, Async-Await & Fetch API"
+   },
+   {
+    "n": 49,
+    "topic": "Bootstrap & Responsive UI - Grid System, Components & Flexbox"
+   },
+   {
+    "n": 50,
+    "topic": "React JS Introduction - Components, JSX, Props & State Management"
+   },
+   {
+    "n": 51,
+    "topic": "React Hooks - useState, useEffect, useContext & Custom Hooks"
+   },
+   {
+    "n": 52,
+    "topic": "React Router, Forms, Validation & API Integration with Spring Boot"
+   },
+   {
+    "n": 53,
+    "topic": "Full Stack Java Real-Time Project - Session 1"
+   }
+  ]
+ },
+ {
+  "domain": "Java Programming",
+  "sheetColumn": "BE",
+  "sheetHeader": "Java Programming",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction To Java JDK & Eclipse Installation"
+   },
+   {
+    "n": 2,
+    "topic": "Working with Java Variables and Data Types Java & Selenium"
+   },
+   {
+    "n": 3,
+    "topic": "Working with Java Operators and Expressions"
+   },
+   {
+    "n": 4,
+    "topic": "Working with Java Conditional Statements Java & Selenium"
+   },
+   {
+    "n": 5,
+    "topic": "Working with Java Loops & Jump Statements Java & Selenium"
+   },
+   {
+    "n": 6,
+    "topic": "Working with Java Arrays Single & two dimensional Java & Selenium"
+   },
+   {
+    "n": 7,
+    "topic": "Working with Java Arrays Coding Examples on Arrays Java & Selenium"
+   },
+   {
+    "n": 8,
+    "topic": "Java Strings String Immutability String, StringBuilder, StringBuffer (1)"
+   },
+   {
+    "n": 9,
+    "topic": "Java Strings String Immutability String, StringBuilder, StringBuffer"
+   },
+   {
+    "n": 10,
+    "topic": "Java OOPS Concepts - Class, Object & Methods Java & Selenium"
+   },
+   {
+    "n": 11,
+    "topic": "Java OOPS Concepts - Java Methods & Constructors Java & Selenium"
+   },
+   {
+    "n": 12,
+    "topic": "Java OOPS Concepts - Polymorphism & Encapsulation Overloading"
+   },
+   {
+    "n": 13,
+    "topic": "Java OOPS Concepts - Usage of this and static keywords in Java"
+   },
+   {
+    "n": 14,
+    "topic": "Java OOPS Concepts - Inheritance and Types of Inheritance in Java"
+   },
+   {
+    "n": 15,
+    "topic": "Java OOPS Concepts - Method Overriding, final & super keywords in java"
+   },
+   {
+    "n": 16,
+    "topic": "Java OOPS Concepts - Data Abstraction Interface Concept in Java"
+   },
+   {
+    "n": 17,
+    "topic": "Wrapper Classes Data Conversion Packages Access Modifiers"
+   },
+   {
+    "n": 18,
+    "topic": "Exception Handling in Java Try..Catch..Finally Blocks"
+   },
+   {
+    "n": 19,
+    "topic": "Type Casting in Java Up Casting & Down Casting in Java"
+   },
+   {
+    "n": 20,
+    "topic": "Collections in Java ArrayList HashSet HashMap"
+   }
+  ]
+ },
+ {
+  "domain": "Nano Science & Nanotechnology",
+  "sheetColumn": "BG",
+  "sheetHeader": "Nano Science&NanoTechnology",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to Nanoscience and Nanotechnology"
+   },
+   {
+    "n": 2,
+    "topic": "Fundamentals of nanotechnology, History of nanoparticles, Size Matters, etc"
+   },
+   {
+    "n": 3,
+    "topic": "Solid State Physics basics Crystallography, Scattering Experiments"
+   },
+   {
+    "n": 4,
+    "topic": "Electron Waves in Crystals, Superconductivity, Magnetism, etc"
+   },
+   {
+    "n": 5,
+    "topic": "Advanced Tools for Nanoscience"
+   },
+   {
+    "n": 6,
+    "topic": "Nanoscale Measurement"
+   },
+   {
+    "n": 7,
+    "topic": "Nano material"
+   },
+   {
+    "n": 8,
+    "topic": "Nano material synthesis"
+   },
+   {
+    "n": 9,
+    "topic": "Nano biomaterials part 1"
+   },
+   {
+    "n": 10,
+    "topic": "Nano biomaterials part 2"
+   },
+   {
+    "n": 11,
+    "topic": "Nano biomaterials part 2"
+   },
+   {
+    "n": 12,
+    "topic": "MicroNano electromechanical system"
+   },
+   {
+    "n": 13,
+    "topic": "Nano fabrications Techniques"
+   },
+   {
+    "n": 14,
+    "topic": "Class 14",
+    "placeholder": true
+   },
+   {
+    "n": 15,
+    "topic": "Devices physics"
+   },
+   {
+    "n": 16,
+    "topic": "Nano optics Theory and practice"
+   },
+   {
+    "n": 17,
+    "topic": "Quantum Science"
+   },
+   {
+    "n": 18,
+    "topic": "Class 18",
+    "placeholder": true
+   }
+  ]
+ },
+ {
+  "domain": "Python Full Stack Development",
+  "sheetColumn": "BI",
+  "sheetHeader": "Python Full Stack",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to Python, History, Features, Applications and Environment Setup"
+   },
+   {
+    "n": 2,
+    "topic": "Python Basics: Variables, Data Types, Type Casting and User Input"
+   },
+   {
+    "n": 3,
+    "topic": "Operators and Expressions in Python"
+   },
+   {
+    "n": 4,
+    "topic": "Conditional Statements: if, if-else, elif and Nested Conditions"
+   },
+   {
+    "n": 5,
+    "topic": "Looping Statements: for Loop, while Loop and Loop Control Statements"
+   },
+   {
+    "n": 6,
+    "topic": "Operations, Methods and String Formatting"
+   },
+   {
+    "n": 7,
+    "topic": "Lists: Creation, Operations and Methods"
+   },
+   {
+    "n": 8,
+    "topic": "Tuples, Sets and Dictionary Data Structures"
+   },
+   {
+    "n": 9,
+    "topic": "Functions: Definition, Parameters, Return Values and Scope"
+   },
+   {
+    "n": 10,
+    "topic": "Advanced Functions: Lambda, Recursion and Built-in Functions"
+   },
+   {
+    "n": 11,
+    "topic": "Modules, Packages and Import Statements"
+   },
+   {
+    "n": 12,
+    "topic": "Exception Handling: try, except, finally, raise and Custom Exceptions"
+   },
+   {
+    "n": 13,
+    "topic": "File Handling: Reading, Writing and File Operations"
+   },
+   {
+    "n": 14,
+    "topic": "Working with CSV, JSON and Text Files"
+   },
+   {
+    "n": 15,
+    "topic": "OOP Concepts: Classes, Objects, Attributes and Methods"
+   },
+   {
+    "n": 16,
+    "topic": "Constructors, Instance Variables and Object Lifecycle"
+   },
+   {
+    "n": 17,
+    "topic": "Inheritance and Method Overriding"
+   },
+   {
+    "n": 18,
+    "topic": "Polymorphism, Encapsulation and Abstraction"
+   },
+   {
+    "n": 19,
+    "topic": "Special Methods (*init, **str, **repr*) and Magic Methods"
+   },
+   {
+    "n": 20,
+    "topic": "Python Iterators, Generators and Decorators"
+   },
+   {
+    "n": 21,
+    "topic": "Regular Expressions (Regex)"
+   },
+   {
+    "n": 22,
+    "topic": "DateTime Module and Time Handling"
+   },
+   {
+    "n": 23,
+    "topic": "Collections Module and Named Tuples"
+   },
+   {
+    "n": 24,
+    "topic": "Multithreading and Multiprocessing"
+   },
+   {
+    "n": 26,
+    "topic": "Python Logging and Debugging Techniques"
+   },
+   {
+    "n": 27,
+    "topic": "Virtual Environments and Package Management (pip)"
+   },
+   {
+    "n": 28,
+    "topic": "MySQL Installation and Database Design"
+   },
+   {
+    "n": 29,
+    "topic": "SQL Commands: DDL, DML, DCL and TCL"
+   },
+   {
+    "n": 30,
+    "topic": "SELECT Queries, Filtering and Sorting"
+   },
+   {
+    "n": 31,
+    "topic": "Aggregate Functions, GROUP BY and HAVING"
+   },
+   {
+    "n": 32,
+    "topic": "SQL Joins and Relationships"
+   },
+   {
+    "n": 33,
+    "topic": "Subqueries, Views and Stored Procedures"
+   },
+   {
+    "n": 34,
+    "topic": "Python MySQL Connectivity using mysql-connector"
+   },
+   {
+    "n": 35,
+    "topic": "CRUD Operations using Python and MySQL"
+   },
+   {
+    "n": 36,
+    "topic": "Internet Fundamentals, Client-Server Architecture and HTTP Protocol"
+   },
+   {
+    "n": 37,
+    "topic": "HTML5 Basics: Structure, Elements and Formatting"
+   },
+   {
+    "n": 38,
+    "topic": "HTML Forms, Tables and Semantic Elements"
+   },
+   {
+    "n": 39,
+    "topic": "CSS3 Fundamentals: Selectors, Properties and Styling"
+   },
+   {
+    "n": 40,
+    "topic": "CSS Layouts, Flexbox and Grid"
+   },
+   {
+    "n": 41,
+    "topic": "Responsive Web Design and Media Queries"
+   },
+   {
+    "n": 42,
+    "topic": "Bootstrap Framework and UI Components"
+   },
+   {
+    "n": 43,
+    "topic": "JavaScript Introduction, Variables and Data Types"
+   },
+   {
+    "n": 44,
+    "topic": "Operators, Conditions and Loops in JavaScript"
+   },
+   {
+    "n": 45,
+    "topic": "Functions, Arrays and Objects"
+   },
+   {
+    "n": 46,
+    "topic": "DOM Manipulation and Events"
+   },
+   {
+    "n": 47,
+    "topic": "DOM Manipulation and Events"
+   },
+   {
+    "n": 48,
+    "topic": "Asynchronous JavaScript: Callbacks, Promises and Async Await"
+   },
+   {
+    "n": 49,
+    "topic": "Fetch API and AJAX"
+   },
+   {
+    "n": 50,
+    "topic": "JavaScript Mini Project"
+   },
+   {
+    "n": 51,
+    "topic": "Introduction to Django and Project Setup"
+   },
+   {
+    "n": 52,
+    "topic": "Django Project Structure and Applications"
+   },
+   {
+    "n": 53,
+    "topic": "URL Routing and Views"
+   },
+   {
+    "n": 54,
+    "topic": "Templates and Template Inheritance"
+   },
+   {
+    "n": 55,
+    "topic": "Models and Database Integration"
+   },
+   {
+    "n": 56,
+    "topic": "Django ORM and QuerySets"
+   },
+   {
+    "n": 57,
+    "topic": "Forms and User Input Handling"
+   },
+   {
+    "n": 58,
+    "topic": "CRUD Operations using Django"
+   },
+   {
+    "n": 59,
+    "topic": "Django Admin Panel Customization"
+   },
+   {
+    "n": 60,
+    "topic": "Static Files and Media Files Management"
+   },
+   {
+    "n": 61,
+    "topic": "User Authentication and Authorization"
+   },
+   {
+    "n": 62,
+    "topic": "Sessions, Cookies and Middleware"
+   },
+   {
+    "n": 63,
+    "topic": "Django Class-Based Views"
+   },
+   {
+    "n": 64,
+    "topic": "Django Signals and Advanced Features"
+   },
+   {
+    "n": 65,
+    "topic": "Introduction to REST APIs and DRF"
+   },
+   {
+    "n": 66,
+    "topic": "Serializers and API Views"
+   },
+   {
+    "n": 67,
+    "topic": "Function-Based APIs and Class-Based APIs"
+   },
+   {
+    "n": 68,
+    "topic": "ViewSets and Routers"
+   },
+   {
+    "n": 69,
+    "topic": "Authentication and Permissions in APIs"
+   },
+   {
+    "n": 70,
+    "topic": "Building RESTful CRUD APIs"
+   },
+   {
+    "n": 71,
+    "topic": "Git Fundamentals: Version Control and Repository Management"
+   },
+   {
+    "n": 72,
+    "topic": "GitHub Collaboration, Branching and Pull Requests"
+   },
+   {
+    "n": 73,
+    "topic": "Deployment Fundamentals and Environment Configuration"
+   },
+   {
+    "n": 74,
+    "topic": "Docker Basics for Python Applications"
+   },
+   {
+    "n": 75,
+    "topic": "React JS Introduction: Components, JSX and Props"
+   },
+   {
+    "n": 76,
+    "topic": "State Management, Hooks and Event Handling"
+   },
+   {
+    "n": 77,
+    "topic": "React Router, Forms and API Integration"
+   },
+   {
+    "n": 78,
+    "topic": "Full Stack Python Project Planning and Database Design"
+   },
+   {
+    "n": 79,
+    "topic": "Backend + Frontend Integration and Testing"
+   },
+   {
+    "n": 80,
+    "topic": "Project Deployment, Interview Preparation and Industry Best Practices"
+   }
+  ]
+ },
+ {
+  "domain": "Python Programming",
+  "sheetColumn": "BK",
+  "sheetHeader": "Python Programming",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to Python (history, features, installation, variables and data types)"
+   },
+   {
+    "n": 2,
+    "topic": "Variables (deleting with del) and Python Operators"
+   },
+   {
+    "n": 3,
+    "topic": "Control Statements: Conditionals, Loops, range() and Jumping Statements"
+   },
+   {
+    "n": 4,
+    "topic": "Python Collections: Lists and Tuples"
+   },
+   {
+    "n": 5,
+    "topic": "Python Collections: Sets and Dictionaries"
+   },
+   {
+    "n": 6,
+    "topic": "Functions: Definition, Parameter Types and Variable Scope"
+   },
+   {
+    "n": 7,
+    "topic": "Object-Oriented Programming: Classes, Objects, Methods and Variables (instance, static, local)"
+   },
+   {
+    "n": 8,
+    "topic": "OOP, continued: Constructors, Inheritance, Overriding and Overloading"
+   },
+   {
+    "n": 9,
+    "topic": "Modules and Packages"
+   },
+   {
+    "n": 10,
+    "topic": "Exception Handling and File Handling"
+   }
+  ]
+ },
+ {
+  "domain": "Quantum Computing",
+  "sheetColumn": "BM",
+  "sheetHeader": "Quntum Computiing",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to Quantum Computing and Physics Fundamentals"
+   },
+   {
+    "n": 2,
+    "topic": "Quantum Computing Basics Superposition Entanglement and Interference"
+   },
+   {
+    "n": 3,
+    "topic": "Bra-Ket Notation and Linear Algebra for Quantum Computing"
+   },
+   {
+    "n": 4,
+    "topic": "Quantum Hardware and Physical Architectures of Quantum Computers"
+   },
+   {
+    "n": 5,
+    "topic": "Qubits Bloch Sphere and Quantum States"
+   },
+   {
+    "n": 6,
+    "topic": "Single Qubit Quantum Gates and Operations"
+   },
+   {
+    "n": 7,
+    "topic": "Multi Qubit Systems and Tensor Products"
+   },
+   {
+    "n": 8,
+    "topic": "Bell States Quantum Entanglement and No Cloning Theorem"
+   },
+   {
+    "n": 9,
+    "topic": "Quantum Circuits Lab Session with Qiskit"
+   },
+   {
+    "n": 10,
+    "topic": "Deutsch Algorithm Theory Circuit Analysis and Qiskit Implementation"
+   },
+   {
+    "n": 11,
+    "topic": "Deutsch Jozsa Algorithm Derivation and Quantum Circuit Analysis"
+   },
+   {
+    "n": 12,
+    "topic": "Bernstein Vazirani Algorithm and Introduction to Simons Algorithm"
+   },
+   {
+    "n": 13,
+    "topic": "Simons Algorithm Theory Circuit and Qiskit Implementation"
+   },
+   {
+    "n": 14,
+    "topic": "Quantum Algorithm Roadmap QFT QPE Shors VQA and QKD Overview"
+   },
+   {
+    "n": 15,
+    "topic": "Quantum Key Distribution QKD and BB84 Protocol"
+   },
+   {
+    "n": 16,
+    "topic": "Quantum Fourier Transform QFT Mathematical Foundations"
+   },
+   {
+    "n": 17,
+    "topic": "Quantum Fourier Transform QFT Circuit Design and Qiskit Implementation"
+   },
+   {
+    "n": 18,
+    "topic": "Quantum Phase Estimation QPE Theory and Algorithm"
+   },
+   {
+    "n": 19,
+    "topic": "Quantum Phase Estimation QPE Qiskit Implementation and Shors Algorithm Intro"
+   },
+   {
+    "n": 20,
+    "topic": "Shors Algorithm Period Finding and Quantum Circuit Construction"
+   },
+   {
+    "n": 21,
+    "topic": "Variational Quantum Eigensolver VQE and Hybrid Quantum Classical Algorithms"
+   },
+   {
+    "n": 22,
+    "topic": "Grovers Search Algorithm and Amplitude Amplification"
+   }
+  ]
+ },
+ {
+  "domain": "Robotics",
+  "sheetColumn": "BO",
+  "sheetHeader": "Robotics",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to Robotics and IoT"
+   },
+   {
+    "n": 2,
+    "topic": "Robotics vs IoT Fundamentals"
+   },
+   {
+    "n": 3,
+    "topic": "Electronic Components and Microcontrollers"
+   },
+   {
+    "n": 4,
+    "topic": "L293D Motor Driver Interfacing"
+   },
+   {
+    "n": 5,
+    "topic": "Sensors and Actuators Programming"
+   },
+   {
+    "n": 6,
+    "topic": "Minor Project Submission Guidelines"
+   },
+   {
+    "n": 7,
+    "topic": "Face Detection and Computer Vision"
+   },
+   {
+    "n": 8,
+    "topic": "Advanced Robotics Applications"
+   },
+   {
+    "n": 9,
+    "topic": "IoT Setup and Cloud Integration"
+   },
+   {
+    "n": 10,
+    "topic": "Communication Protocols WiFi RFID"
+   },
+   {
+    "n": 11,
+    "topic": "IoT Protocols and Cloud Platforms"
+   },
+   {
+    "n": 12,
+    "topic": "Major Project Requirements"
+   },
+   {
+    "n": 13,
+    "topic": "Practical Project Demonstrations"
+   },
+   {
+    "n": 14,
+    "topic": "Advanced IoT Applications"
+   },
+   {
+    "n": 15,
+    "topic": "Course Summary and Projects"
+   },
+   {
+    "n": 16,
+    "topic": "Course Summary and Projects"
+   }
+  ]
+ },
+ {
+  "domain": "Salesforce",
+  "sheetColumn": "BQ",
+  "sheetHeader": "Saleforce",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to Salesforce and Cloud Computing (CRM, SaaS, multi-tenant architecture)"
+   },
+   {
+    "n": 2,
+    "topic": "Salesforce Org Types and Setting Up a Developer Edition and Trailhead Account"
+   },
+   {
+    "n": 3,
+    "topic": "Navigating Salesforce Setup and Personal Settings (likely)"
+   },
+   {
+    "n": 4,
+    "topic": "Salesforce Data Model: Standard vs Custom Objects (creating a Student object)"
+   },
+   {
+    "n": 5,
+    "topic": "Creating Fields and Records (field types, picklist vs global picklist)"
+   },
+   {
+    "n": 6,
+    "topic": "Object Relationships: Master-Detail, Lookup and Roll-Up Summary Fields"
+   },
+   {
+    "n": 7,
+    "topic": "User Management: Users, Licenses and Creating Users"
+   },
+   {
+    "n": 8,
+    "topic": "Profiles and Permission Sets"
+   },
+   {
+    "n": 9,
+    "topic": "Record-Level Security: Organization-Wide Defaults (OWD) and Role Hierarchy"
+   },
+   {
+    "n": 10,
+    "topic": "Sharing Rules, Public Groups and Manual Sharing"
+   },
+   {
+    "n": 11,
+    "topic": "Page Layouts and Record Types"
+   },
+   {
+    "n": 12,
+    "topic": "Data Management with Data Loader (insert, update, delete)"
+   },
+   {
+    "n": 13,
+    "topic": "Data Import Wizard (importing CSV data, field mapping)"
+   },
+   {
+    "n": 14,
+    "topic": "Reports and App Navigation Items (likely)"
+   },
+   {
+    "n": 15,
+    "topic": "Dashboards (dashboard folders, components, filters)"
+   },
+   {
+    "n": 16,
+    "topic": "Introduction to Automation Tools and Workflow Rules"
+   },
+   {
+    "n": 17,
+    "topic": "Workflow Actions: Email Templates, Email Alerts, Field Updates, Time-Dependent Actions"
+   },
+   {
+    "n": 18,
+    "topic": "Process Builder"
+   },
+   {
+    "n": 19,
+    "topic": "Approval Process (leave approval scenario)"
+   },
+   {
+    "n": 20,
+    "topic": "Workflow Rules (revision and practice)"
+   },
+   {
+    "n": 21,
+    "topic": "Workflow Email Alerts and Time-Dependent Actions (practice)"
+   },
+   {
+    "n": 22,
+    "topic": "Process Builder (possible duplicate of video 18)"
+   },
+   {
+    "n": 23,
+    "topic": "Approval Process (possible duplicate of video 19)"
+   },
+   {
+    "n": 24,
+    "topic": "Validation Rules and Formula Fields"
+   },
+   {
+    "n": 25,
+    "topic": "Salesforce Mobile App and Lightning App Builder (record pages)"
+   }
+  ]
+ },
+ {
+  "domain": "SAP",
+  "sheetColumn": "BS",
+  "sheetHeader": "SAP",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 2,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 3,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 4,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 5,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 6,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 7,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 8,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 9,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 10,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 11,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 12,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 13,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 14,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 15,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 16,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 17,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 18,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 19,
+    "topic": "Sap fico",
+    "placeholder": true
+   },
+   {
+    "n": 20,
+    "topic": "Sap fico",
+    "placeholder": true
+   }
+  ]
+ },
+ {
+  "domain": "Selenium Testing with Java",
+  "sheetColumn": "BU",
+  "sheetHeader": "Selenium Testing",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction To Java JDK & Eclipse Installation Java & Selenium"
+   },
+   {
+    "n": 2,
+    "topic": "Working with Java Variables and Data Types Java & Selenium"
+   },
+   {
+    "n": 3,
+    "topic": "Working with Java Operators and Expressions Java & Selenium"
+   },
+   {
+    "n": 4,
+    "topic": "Working with Java Conditional Statements Java & Selenium"
+   },
+   {
+    "n": 5,
+    "topic": "Working with Java Loops & Jump Statements Java & Selenium"
+   },
+   {
+    "n": 6,
+    "topic": "Working with Java Arrays Single & two dimensional Java & Selenium"
+   },
+   {
+    "n": 7,
+    "topic": "Working with Java Arrays Coding Examples on Arrays Java & Selenium"
+   },
+   {
+    "n": 8,
+    "topic": "Working with Java Strings String Methods Java & Selenium"
+   },
+   {
+    "n": 9,
+    "topic": "Java Strings String Immutability String, StringBuilder, StringBuffer"
+   },
+   {
+    "n": 10,
+    "topic": "Java OOPS Concepts - Class, Object & Methods Java & Selenium"
+   },
+   {
+    "n": 11,
+    "topic": "Java OOPS Concepts - Java Methods & Constructors Java & Selenium"
+   },
+   {
+    "n": 12,
+    "topic": "Java OOPS Concepts - Polymorphism & Encapsulation Overloading"
+   },
+   {
+    "n": 13,
+    "topic": "Java OOPS Concepts - Usage of this and static keywords in Java"
+   },
+   {
+    "n": 14,
+    "topic": "Java OOPS Concepts - Inheritance and Types of Inheritance in Java"
+   },
+   {
+    "n": 15,
+    "topic": "Java OOPS Concepts - Method Overriding, final & super keywords in java"
+   },
+   {
+    "n": 16,
+    "topic": "Java OOPS Concepts - Data Abstraction Interface Concept in Java"
+   },
+   {
+    "n": 17,
+    "topic": "Wrapper Classes Data Conversion Packages Access Modifiers"
+   },
+   {
+    "n": 18,
+    "topic": "Exception Handling in Java Try..Catch..Finally Blocks"
+   },
+   {
+    "n": 19,
+    "topic": "Type Casting in Java Up Casting & Down Casting in Java"
+   },
+   {
+    "n": 20,
+    "topic": "Collections in Java ArrayList HashSet HashMap"
+   },
+   {
+    "n": 21,
+    "topic": "Selenium with Java Introduction & Environment Setup"
+   },
+   {
+    "n": 22,
+    "topic": "Selenium with Java Locators(ID, Name, LinkText, PartialLinkText, Class & Tag)"
+   },
+   {
+    "n": 23,
+    "topic": "Selenium with Java Locators - CSS Selector"
+   },
+   {
+    "n": 24,
+    "topic": "Selenium with Java Locators - XPath XPath Functions XPath Types"
+   },
+   {
+    "n": 25,
+    "topic": "Selenium with Java Locators - XPath Axes SelectorsHub"
+   },
+   {
+    "n": 26,
+    "topic": "Selenium with Java WebDriver Methods"
+   },
+   {
+    "n": 27,
+    "topic": "Selenium with Java WebDriver Waiting Methods"
+   },
+   {
+    "n": 28,
+    "topic": "Selenium with Java WebDriver Methods Browser & Navigation Commands"
+   },
+   {
+    "n": 29,
+    "topic": "Selenium with Java Handling Check Boxes, Different Types of Alerts"
+   },
+   {
+    "n": 30,
+    "topic": "Selenium with Java Handling Frames iFrames & Nested iFrames"
+   },
+   {
+    "n": 31,
+    "topic": "Selenium with Java Handling Different Types of Drop-downs"
+   },
+   {
+    "n": 32,
+    "topic": "Selenium with Java Handling Auto-suggest Dropdown & Static Web Table"
+   },
+   {
+    "n": 33,
+    "topic": "Selenium with Java Handling Dynamic Pagination Web Table"
+   },
+   {
+    "n": 34,
+    "topic": "Selenium with Java Handling Date Pickers"
+   },
+   {
+    "n": 35,
+    "topic": "Selenium with Java Mouse Actions Action Vs Actions"
+   },
+   {
+    "n": 36,
+    "topic": "Selenium with Java Keyboard Actions Sliders Tabs & Windows"
+   },
+   {
+    "n": 37,
+    "topic": "Selenium with Java JavascriptExecutor Scrolling Pages Upload Files"
+   },
+   {
+    "n": 38,
+    "topic": "Selenium with Java Screenshots, Headless, SSL, Ad Block, Extensions"
+   },
+   {
+    "n": 39,
+    "topic": "Selenium with Java Handling Broken Links, SVG Elements, Shadow DOM"
+   },
+   {
+    "n": 40,
+    "topic": "Selenium with Java Data Driven Testing Working with MS-Excel"
+   },
+   {
+    "n": 41,
+    "topic": "Selenium with Java Data Driven Testing with MS-Excel"
+   },
+   {
+    "n": 42,
+    "topic": "Selenium with Java TestNG Integration & Setup @Test annotation"
+   },
+   {
+    "n": 43,
+    "topic": "Selenium with Java TestNG Annotations Types Of Assertions"
+   },
+   {
+    "n": 44,
+    "topic": "Selenium with Java TestNG Dependency Methods Grouping Tests"
+   },
+   {
+    "n": 45,
+    "topic": "Selenium with Java TestNG DataProviders Parallel Testing"
+   },
+   {
+    "n": 46,
+    "topic": "Selenium with Java TestNG Listeners Extent Report Generation"
+   },
+   {
+    "n": 47,
+    "topic": "Selenium with Java TestNG Page Object Model Pattern"
+   },
+   {
+    "n": 48,
+    "topic": "Selenium with Java Hybrid Automation Framework Project POM"
+   },
+   {
+    "n": 49,
+    "topic": "Selenium with Java Hybrid Automation Framework Page Object Model"
+   },
+   {
+    "n": 50,
+    "topic": "Selenium with Java Hybrid Framework Logs, Properties, Cross Browser"
+   },
+   {
+    "n": 51,
+    "topic": "Selenium with Java Hybrid Framework Data Driven Tests Apache POI"
+   },
+   {
+    "n": 52,
+    "topic": "Selenium with Java Hybrid Framework Grouping Tests, Extent Reports"
+   },
+   {
+    "n": 53,
+    "topic": "Selenium with Java Hybrid Framework Run Tests on Selenium Grid"
+   },
+   {
+    "n": 54,
+    "topic": "Selenium with Java Hybrid Framework Docker Integration with SeleniumGrid"
+   },
+   {
+    "n": 55,
+    "topic": "Selenium with Java Hybrid Framework Git & GitHub Workflow"
+   },
+   {
+    "n": 56,
+    "topic": "Selenium with Java Hybrid Framework Jenkins CI Setup (Final Session)"
+   }
+  ]
+ },
+ {
+  "domain": "ServiceNow",
+  "sheetColumn": "BW",
+  "sheetHeader": "Service Now",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Value - Service - SVC - SVS"
+   },
+   {
+    "n": 2,
+    "topic": "ITIL Practices - Cloud Computing - ServiceNow Introduction"
+   },
+   {
+    "n": 3,
+    "topic": "ServiceNow Capabilities - Foundation Data"
+   },
+   {
+    "n": 4,
+    "topic": "PDI - User -Group Management - Homework"
+   },
+   {
+    "n": 5,
+    "topic": "Platform Navigation - User Menu - Banner Frame"
+   },
+   {
+    "n": 6,
+    "topic": "List View Search - Table - Base - Core"
+   },
+   {
+    "n": 7,
+    "topic": "Table - Fields - Form - Link Type"
+   },
+   {
+    "n": 8,
+    "topic": "Form Overview - SLA Introduction"
+   },
+   {
+    "n": 9,
+    "topic": "SLA Configuration - Retroactive SLA"
+   },
+   {
+    "n": 10,
+    "topic": "Import Set - Transform Map - Coalesce"
+   },
+   {
+    "n": 11,
+    "topic": "Service Portal Configurations"
+   },
+   {
+    "n": 12,
+    "topic": "Catalog - Category - Item and Flow Designer"
+   },
+   {
+    "n": 13,
+    "topic": "Flow Designer Use Case - Order Guide"
+   },
+   {
+    "n": 14,
+    "topic": "Order Guide - Record Producer - Catalog Builder"
+   },
+   {
+    "n": 15,
+    "topic": "Email Notifications"
+   },
+   {
+    "n": 16,
+    "topic": "Inbound Actions - Priority - Data Lookup"
+   },
+   {
+    "n": 17,
+    "topic": "CMDB - Classes Introduction"
+   },
+   {
+    "n": 18,
+    "topic": "Asset - Relationship - Field - Status Mapping"
+   },
+   {
+    "n": 19,
+    "topic": "Csdm 5.0"
+   },
+   {
+    "n": 20,
+    "topic": "Update Set Movement - Data Migration - Data Visualization"
+   },
+   {
+    "n": 21,
+    "topic": "Scripting Introduction - Classes - UI Policy"
+   },
+   {
+    "n": 22,
+    "topic": "Client Scripts - Template"
+   },
+   {
+    "n": 23,
+    "topic": "Business Rule - UI Action - ACL - Access Analyzer - VTB"
+   },
+   {
+    "n": 24,
+    "topic": "Metrics - Database view - Plugins - Application Manager"
+   },
+   {
+    "n": 25,
+    "topic": "ServiceNow Architecture - System Properties"
+   },
+   {
+    "n": 26,
+    "topic": "Clone - Upgrade - Upgrade Management"
+   },
+   {
+    "n": 27,
+    "topic": "Delegation - Dictionary Override - Inc-Prb- Change Relationship"
+   },
+   {
+    "n": 28,
+    "topic": "ServiceNow Integration - LDAP - Course Closure"
+   }
+  ]
+ },
+ {
+  "domain": "Supply Chain Management",
+  "sheetColumn": "BY",
+  "sheetHeader": "Supplychain Management",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to Supply Chain Management and Transportation"
+   },
+   {
+    "n": 2,
+    "topic": "Warehousing in Supply Chain and Impact of Online Sales"
+   },
+   {
+    "n": 3,
+    "topic": "Sourcing and Vendor Selection in Supply Chain"
+   },
+   {
+    "n": 4,
+    "topic": "Managing Inventory in Supply Chain"
+   },
+   {
+    "n": 5,
+    "topic": "Designing Distribution Networks in Supply Chain"
+   },
+   {
+    "n": 6,
+    "topic": "Inventory Management - EOQ and ABC Analysis"
+   },
+   {
+    "n": 7,
+    "topic": "Supply Chain Management Case Studies"
+   },
+   {
+    "n": 8,
+    "topic": "Lean Thinking and Lean Sigma in Supply Chain"
+   },
+   {
+    "n": 9,
+    "topic": "SCM Case Study - McDonald's and Real World Applications"
+   },
+   {
+    "n": 10,
+    "topic": "Theory of Constraints (TOC) in Supply Chain"
+   },
+   {
+    "n": 11,
+    "topic": "Six Sigma Problem Solving Methodology - DMAIC"
+   },
+   {
+    "n": 12,
+    "topic": "Managing Inventory, EOQ and Safety Stock Calculations"
+   },
+   {
+    "n": 13,
+    "topic": "Just-In-Time (JIT) Methodology and Kanban System"
+   },
+   {
+    "n": 14,
+    "topic": "Six Sigma Quality Levels and Statistical Process Control"
+   },
+   {
+    "n": 15,
+    "topic": "Introduction to Management and Development of Management Thought"
+   },
+   {
+    "n": 16,
+    "topic": "Demand Forecasting in Supply Chain Management"
+   },
+   {
+    "n": 17,
+    "topic": "Forecasting Methods - Naive Seasonal and Trend-Based Techniques"
+   },
+   {
+    "n": 18,
+    "topic": "Supply Chain Management Assessment and Evaluation"
+   },
+   {
+    "n": 19,
+    "topic": "Supply Chain Management Mini Project - Practical Application"
+   },
+   {
+    "n": 20,
+    "topic": "Supply Chain Management Major Project - Comprehensive Capstone"
+   },
+   {
+    "n": 21,
+    "topic": "Forecasting Formulas and Regression Analysis Methods"
+   },
+   {
+    "n": 22,
+    "topic": "Break Even Analysis in Supply Chain Management"
+   },
+   {
+    "n": 23,
+    "topic": "SCM and Logistics Interview Questions and Answers"
+   },
+   {
+    "n": 24,
+    "topic": "Classical Management Thought - Henri Fayol and Administrative Management"
+   }
+  ]
+ },
+ {
+  "domain": "UI/UX Design",
+  "sheetColumn": "CA",
+  "sheetHeader": "UI\\UX",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to UI and UX Good and Bad UX Notion & Figma Setup"
+   },
+   {
+    "n": 2,
+    "topic": "Design Thinking Team Design Sprint Reading Empathy Field Guide (Book)"
+   },
+   {
+    "n": 3,
+    "topic": "User Research How to identify stakeholders Defining Stakeholders Figma Basics"
+   },
+   {
+    "n": 4,
+    "topic": "How to identify user needs User Research Reading Interaction Design (Book)"
+   },
+   {
+    "n": 5,
+    "topic": "User Journeys Mapping the user journey User Journey Maps + HMW Figma Grayscales"
+   },
+   {
+    "n": 6,
+    "topic": "Finding solutions & constraint cards Sketch + Revise Reading Don’t Make Me Think(Book)"
+   },
+   {
+    "n": 7,
+    "topic": "Grayscales & User Testing UX Principles Blocking Grayscales + User Flow Figma Prototype"
+   },
+   {
+    "n": 8,
+    "topic": "Understanding user testing Grayscales + Usability Testing Reading"
+   },
+   {
+    "n": 9,
+    "topic": "UI Principles I Principles UI Analysis Figma UI Part 1"
+   },
+   {
+    "n": 10,
+    "topic": "Color and Font UI Design in 3 Sprints Reading Refactoring UI (Book)"
+   },
+   {
+    "n": 11,
+    "topic": "UI and UX Introduction Non-Traditional UI Find UI in other Technologies Figma UI Part 2"
+   },
+   {
+    "n": 12,
+    "topic": "UI Special Topics Create UI for other Technologies Reading Creating UI Design (Book)"
+   },
+   {
+    "n": 13,
+    "topic": "Topics in UI UI Components Style Guide Analysis Figma Advanced"
+   },
+   {
+    "n": 14,
+    "topic": "Responsive Design Style Guide for Responsive UI Reading"
+   },
+   {
+    "n": 15,
+    "topic": "Basics of Illustrator"
+   },
+   {
+    "n": 16,
+    "topic": "Basics of Photoshop and Creating CV"
+   },
+   {
+    "n": 17,
+    "topic": "How to Apply For Jobs"
+   }
+  ]
+ },
+ {
+  "domain": "VLSI",
+  "sheetColumn": "CC",
+  "sheetHeader": "VLSI",
+  "sessions": [
+   {
+    "n": 1,
+    "topic": "Introduction to VLSI Design and IC Technology"
+   },
+   {
+    "n": 2,
+    "topic": "Semiconductor Physics and Device Fundamentals"
+   },
+   {
+    "n": 3,
+    "topic": "MOS Transistor Operation and Characteristics"
+   },
+   {
+    "n": 4,
+    "topic": "CMOS Inverter Design and Analysis"
+   },
+   {
+    "n": 5,
+    "topic": "CMOS Logic Gates and Design Styles"
+   },
+   {
+    "n": 6,
+    "topic": "Combinational Logic Circuits"
+   },
+   {
+    "n": 7,
+    "topic": "Sequential Logic and Flip-Flops"
+   },
+   {
+    "n": 8,
+    "topic": "Registers and Counters Design"
+   },
+   {
+    "n": 9,
+    "topic": "Finite State Machines (FSM)"
+   },
+   {
+    "n": 10,
+    "topic": "Timing Analysis and Clock Distribution"
+   },
+   {
+    "n": 11,
+    "topic": "Arithmetic Building Blocks - Adders"
+   },
+   {
+    "n": 12,
+    "topic": "Multipliers and Shifters Design"
+   },
+   {
+    "n": 13,
+    "topic": "Memory Architecture - SRAM Design"
+   },
+   {
+    "n": 14,
+    "topic": "DRAM and ROM Architecture"
+   },
+   {
+    "n": 15,
+    "topic": "Hardware Description Languages - Verilog Basics"
+   },
+   {
+    "n": 16,
+    "topic": "Verilog HDL - Behavioral Modeling"
+   },
+   {
+    "n": 17,
+    "topic": "Verilog HDL - Structural and Gate Level Modeling"
+   },
+   {
+    "n": 18,
+    "topic": "Digital Design Synthesis and Optimization"
+   },
+   {
+    "n": 19,
+    "topic": "VLSI Physical Design Flow"
+   },
+   {
+    "n": 20,
+    "topic": "Floorplanning and Placement"
+   },
+   {
+    "n": 21,
+    "topic": "Routing and Clock Tree Synthesis"
+   },
+   {
+    "n": 22,
+    "topic": "Power Dissipation and Low Power Design"
+   },
+   {
+    "n": 23,
+    "topic": "Design for Testability and BIST"
+   },
+   {
+    "n": 24,
+    "topic": "FPGA and ASIC Design Methodologies"
+   },
+   {
+    "n": 25,
+    "topic": "VLSI Design Verification and Sign-off"
+   }
+  ]
+ }
+]

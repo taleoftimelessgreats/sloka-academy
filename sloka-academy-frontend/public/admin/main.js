@@ -8,6 +8,7 @@ import { viewCertificateDetail, viewCertificates, viewSessionDetail, viewSession
 import { $app, ApiError, api, canAny, ensureMeta, errorText, go, h, mount, onNavigate, parseHash, renderChrome, state } from './core.js';
 import { viewDetail, viewList, viewNew } from './enquiries.js';
 import { viewOverview } from './overview.js';
+import { viewProjects } from './projects.js';
 import { viewFlags, viewRegistrationForm, viewRegistrations, viewStudentRegistrations } from './registrations.js';
 import { viewRoles } from './roles.js';
 import { viewOfferTemplateEditor, viewSettings, viewTemplateEditor } from './settings.js';
@@ -30,6 +31,7 @@ const ROUTES = [
   // Certificates list participants: their personal data needs Participant (student) data → View too.
   [/^\/certificates$/, ['certificates.view+students.view'], (m, p, stale) => viewCertificates(p, stale)],
   [/^\/certificates\/(\d+)$/, ['certificates.view+students.view'], (m, p, stale) => viewCertificateDetail(Number(m[1]), stale)],
+  [/^\/projects$/, ['projects.view'], (m, p, stale) => viewProjects(p, stale)],
   [/^\/students$/, ['students.view'], (m, p, stale) => viewStudents(p, stale)],
   [/^\/students\/verifications$/, ['students.view'], (m, p, stale) => viewVerifications(p, stale)],
   [/^\/students\/(\d+)$/, ['students.view'], (m, p, stale) => viewStudentDetail(Number(m[1]), stale)],

@@ -597,6 +597,49 @@ const MIGRATIONS = [
       "DELETE FROM settings WHERE `key` IN ('program_cert_signatory1_name', 'program_cert_signatory1_designation', 'program_cert_signatory2_name', 'program_cert_signatory2_designation')",
     ],
   },
+  {
+    // Internship projects (src/projects.js): the catalogue itself is repo data; what is stored is which project a
+    // registration was given. One project per registration, replaced if it is changed.
+    version: 12,
+    statements: [
+      `CREATE TABLE IF NOT EXISTS project_assignments (
+        id            BIGINT       NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        enrollment_id BIGINT       NOT NULL,
+        project_code  VARCHAR(40)  NOT NULL,  -- e.g. DSCI-2, from src/data/projects.json
+        domain        VARCHAR(150) NOT NULL,  -- the course domain it came from, as assigned
+        title         VARCHAR(255) NOT NULL,  -- the title as assigned, kept if the catalogue changes
+        -- The student's own download link: the code names the assignment, the token authorises it. Only the
+        -- token's SHA-256 is kept, as for certificate downloads (src/certIds.js).
+        share_code    VARCHAR(40),
+        download_token_hash VARCHAR(64),
+        email_status  VARCHAR(10),            -- sent | failed (the last email); NULL = not emailed
+        email_error   TEXT,
+        sent_at       ${TS},
+        assigned_by   BIGINT,
+        assigned_at   ${TS}        NOT NULL,
+        updated_at    ${TS}        NOT NULL,
+        UNIQUE KEY uq_project_assignments_enrollment (enrollment_id),
+        UNIQUE KEY uq_project_assignments_share (share_code),
+        CONSTRAINT fk_project_assignments_enrollment FOREIGN KEY (enrollment_id) REFERENCES enrollments (id) ON DELETE CASCADE,
+        CONSTRAINT fk_project_assignments_assigned_by FOREIGN KEY (assigned_by) REFERENCES users (id) ON DELETE SET NULL
+      ) ${TABLE}`,
+    ],
+    async up(db) {
+      // Admins assign and send; the BD team and Accounts browse the library and download briefs.
+      const grants = {
+        super_admin: ['projects.view', 'projects.create'],
+        admin: ['projects.view', 'projects.create'],
+        bd_manager: ['projects.view'],
+        bd_associate: ['projects.view'],
+        accounts: ['projects.view'],
+        manager: ['projects.view'],
+      };
+      for (const [role, permissions] of Object.entries(grants)) {
+        if (!(await db.get('SELECT role_key FROM roles WHERE role_key = ?', [role]))) continue;
+        for (const p of permissions) await db.run('INSERT IGNORE INTO role_permissions (role_key, permission) VALUES (?, ?)', [role, p]);
+      }
+    },
+  },
 ];
 
 // The website's internship domains (sloka-academy-frontend/src/data/domains.ts) when the course master was added.

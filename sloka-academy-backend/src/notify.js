@@ -226,6 +226,38 @@ function createNotifier(config, { logger = console, quota = null, transport = nu
     },
 
     /**
+     * The internship project brief, as a PDF attachment and a personal download link.
+     * p: { to, name, projectId, title, domain, pdf, filename, downloadUrl }
+     */
+    async sendProjectBrief(p) {
+      if (!smtpReady) throw new Error('Email is not configured on the server.');
+      const text = [
+        `Dear ${p.name},`,
+        '',
+        `Congratulations on completing your classes in ${p.domain}. Your internship project has been assigned.`,
+        '',
+        `Project: ${p.title} (${p.projectId})`,
+        '',
+        'The full brief is attached as a PDF. It sets out the objective, the scope of work, the deliverables, the class sessions the project draws on, and how to submit it.',
+        ...(p.downloadUrl
+          ? ['', 'You can download the brief again here (a personal link, please do not share it):', p.downloadUrl]
+          : []),
+        '',
+        'Everything the project asks for is covered by the sessions listed in the brief. If anything is unclear, ask your mentor before you start.',
+        '',
+        'Warm regards,',
+        'Sloka Academy',
+      ].join('\n');
+      await send({
+        from: config.notifyFrom,
+        to: p.to,
+        subject: `Your Sloka Academy internship project: ${p.title} (${p.projectId})`,
+        text,
+        attachments: [{ filename: p.filename, content: p.pdf, contentType: 'application/pdf' }],
+      });
+    },
+
+    /**
      * A completion certificate of an internship registration, as a PDF attachment.
      * c: { to, name, title, programme, domain, startDate, certificateId, verifyUrl, pdf, filename }
      */

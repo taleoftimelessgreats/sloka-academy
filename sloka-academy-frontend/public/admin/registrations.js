@@ -7,6 +7,7 @@ import {
   addDays, api, can, canAny, clearErrors, ensureMeta, errorText, field, fieldMessage, fmtDate, fmtDateTime, fmtMoney, go, h, label, mount, newId, pagerEl,
   selectEl, showErrors, staffFilterOptions, staffOptions, state, toast,
 } from './core.js';
+import { projectSection } from './projects.js';
 
 const LIST_FILTERS = ['q', 'courseId', 'bdAssociateId', 'status', 'regFrom', 'regTo', 'dueFrom', 'dueTo', 'view', 'sort'];
 const VIEWS = [
@@ -1220,8 +1221,9 @@ function enrollmentCard(e, { reload, focus }) {
     );
   }
 
-  // ---- completion certificates (undefined: the user may not see them)
+  // ---- completion certificates and the internship project (undefined: the user may not see them)
   const certSection = e.certificates ? certificatesSection(e, reload) : null;
+  const projectPanel = e.project ? projectSection(e, reload) : null;
 
   let del = null;
   if (can('registrations.delete')) {
@@ -1253,6 +1255,7 @@ function enrollmentCard(e, { reload, focus }) {
     payForm,
     invoiceSection,
     offerSection,
+    projectPanel,
     certSection,
   );
 }

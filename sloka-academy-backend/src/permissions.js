@@ -43,6 +43,14 @@ const MODULES = [
     },
   },
   {
+    id: 'projects',
+    label: 'Internship projects',
+    actions: {
+      view: 'Browse the project library, download briefs and see what each student was assigned',
+      create: 'Assign a project to a student and email them the brief',
+    },
+  },
+  {
     id: 'offerTemplates',
     label: 'Offer letter templates',
     actions: {
@@ -167,6 +175,7 @@ const DEFAULT_ROLES = [
       'registrations.view', 'registrations.create', 'registrations.export',
       'offerLetters.view', 'offerLetters.create',
       'programCertificates.view',
+      'projects.view',
       'courses.view',
       'enquiries.view', 'enquiries.create', 'enquiries.edit',
     ],
@@ -181,6 +190,7 @@ const DEFAULT_ROLES = [
       'registrations.view', 'registrations.create',
       'offerLetters.view', 'offerLetters.create',
       'programCertificates.view',
+      'projects.view',
       'courses.view',
       'enquiries.view', 'enquiries.create', 'enquiries.edit',
     ],
@@ -191,7 +201,7 @@ const DEFAULT_ROLES = [
     description: 'Sees every registration, records and corrects payments and fees, exports.',
     scope: 'all',
     system: true,
-    permissions: ['registrations.view', 'registrations.edit', 'registrations.export', 'payments.create', 'offerLetters.view', 'programCertificates.view', 'courses.view'],
+    permissions: ['registrations.view', 'registrations.edit', 'registrations.export', 'payments.create', 'offerLetters.view', 'programCertificates.view', 'projects.view', 'courses.view'],
   },
   {
     key: 'manager',
@@ -205,6 +215,7 @@ const DEFAULT_ROLES = [
       'sessions.create', 'sessions.edit',
       'certificates.edit',
       'certTemplates.create', 'certTemplates.edit',
+      'projects.view',
       'settings.view',
       'associates.view', 'associates.create', 'associates.edit',
     ],
